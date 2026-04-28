@@ -1,0 +1,3095 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>16FP - PREPARATORIA Y LICENCIATURA</title>
+    <style>
+/*FILA MAXIMA*/
+/*COLUMNA 2*/
+.max-row {
+  background-color: #ffa372;
+  font-weight: bold;
+}
+/*COLUMNA 1*/
+.max-col {
+  background-color:#81c9fa;
+  font-weight: bold;
+  color:black;
+}
+/*FILA MAXIMA*/
+
+
+  /* Encabezado columna 1 */
+  #tablaResultados th:first-child {
+    background-color: #101d61;
+    color: white;
+  }
+
+  /* Encabezado columna 2 */
+  #tablaResultados th:nth-child(2) {
+    background-color: #d0112b;
+    color: white;
+  }
+
+
+
+  .seccion {
+    display: none; /* Oculta todas las secciones por defecto */
+    padding: 20px;
+    border: 1px solid #ccc;
+    margin-bottom: 20px;
+  }
+  .seccion.activa {
+    display: block; /* Muestra la sección activa */
+  }
+       body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    	}
+        .pregunta {
+            margin: 5px 0;
+        }
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+            padding: 5px;
+            text-align: center;
+        }
+        table {
+            margin-bottom: 20px;
+        }
+    .bloque {
+        border: 1px solid #ccc;
+        padding: 10px;
+        margin-bottom: 20px;
+        border-radius: 10px;
+        background-color: #ffffff;
+        
+    }
+    .pregunta {
+        margin-bottom: 8px;
+	background-color: #ffffff 
+  
+    }
+.seccion {
+      display: none;
+      padding: 40px 20px;
+      text-align: left;
+    }
+/*ADD*/
+
+  #tablaResultados {
+    margin-left: auto;
+    margin-right: auto;
+    border-collapse: collapse;
+    text-align: center;
+    border: 1px solid #ccc; /* opcional para borde */
+  }
+
+  #tablaResultados th, #tablaResultados td {
+    padding: 8px 12px;
+    border: 1px solid #ccc; /* opcional para borde */
+  }
+#resultado table {
+  margin-left: auto;
+  margin-right: auto;
+}
+.escala-con-labels {
+  text-align: center;
+  margin-bottom: 20px;
+}
+    .escala {
+    display: flex;
+    justify-content: left;
+    gap: 15px;
+    margin-top: 10px;
+    flex-wrap: wrap; 
+  }
+
+  .puntito {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 4px;
+    background: #D3D3D3;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: lighter;
+    min-width: 40px; 
+  }
+
+
+  input[type="radio"]:checked + .puntito {
+    background: #3C6996; 
+    color: white; /* Cambiamos la letra a blanco para que resalte */
+    box-shadow: 0 0 5px #3574BA;
+  }
+    
+
+  .puntito:hover {
+    background: #99CAEA;
+  }
+
+
+h1 {
+  font-size: 4rem;
+  color: #FFFFFF; /*COlor de letra */
+  margin-bottom: 20px;
+  background-color: #101d61; /* color de fondo */
+  padding: 20px 40px;
+  border-radius: 12px;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1); /* opcional: sombra suave */
+}
+ha{
+font-size: 4rem;
+  color: #000000; /*COlor de letra */
+  margin-bottom: 20px;
+  padding: 20px 40px;
+  border-radius: 12px;
+}
+center{
+
+  text-align: center;
+
+}
+    h3 {
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+      color: #000000;
+      background-color: #d0d0d0; /* color de fondo */
+    }
+  pr {
+    position: relative;
+    top: 4px; /* Desplaza el elemento 4px hacia abajo */
+  }
+ .logo-esquina {
+      position: fixed;
+      top: 100px;
+      left: 100px;
+      width: 800px; /* Ajusta el tamaño según necesites */
+      height: auto;
+      z-index: 1000;
+    }
+
+p {
+  text-align: center;
+  max-width: 800px;
+  color: #333;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-left: auto;
+  margin-right: auto;
+  background-color: #f0f0f0; /* gris clarito */
+  padding: 20px 40px;
+  border-radius: 12px;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1); /* opcional: sombra suave */
+  
+}
+
+    button {
+      margin-top: 30px;
+      padding: 12px 24px;
+      font-size: 1rem;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      background-color: #2c3e50;
+      color: white;
+      transition: background-color 0.3s ease;
+      text-align: left;
+    }
+
+    button:hover {
+      background-color: #1a242f;
+    }
+
+
+    </style>
+</head>
+<body>
+ <img src="https://drive.google.com/uc?export=view&id=1SdEm3WEGVWy1eb-Z00XB5mwn0PDRoI83">
+<center>
+<ha>
+UNIVERSIDAD LA SALLE
+</ha>
+</center>
+
+ <div id="seccion0" class="seccion activa">
+
+    <h1>16FP ADOLESCENTES Y ADULTOS </h1>
+
+    <h3>¡Vamos a Empezar!</h3>
+
+<div id="datosGenerales" style="margin-bottom:30px; text-align:center;">
+  
+  <h2>Datos Generales</h2>
+
+  <div style="margin:10px;">
+    <label><strong>Nombre:</strong></label><br>
+    <input type="text" id="nombreEvaluado" style="padding:5px; width:300px;">
+  </div>
+
+  <div style="margin:10px;">
+    <label><strong>Fecha:</strong></label><br>
+    <input type="date" id="fechaEvaluacion" style="padding:5px;">
+  </div>
+
+  <div style="margin:10px ">
+  <label><strong>Carrera a la que aspira:</strong></label>
+  <br>
+<input type="text" id="nombreCarrera">
+</div>
+
+</div> 
+
+    <p>
+A continuación hay cierto número de preguntas. Con ellas se requiere conocer sus actitudes e intereses. <strong>No hay respuestas “buenas” ni “malas”</strong> porque cada quien puede poseer sus propios puntos de vista. Para que se pueda obtener la mayor cantidad de información de sus resultados, usted deberá tratar de responder exacta y sinceramente.<br>
+
+      Primero lea y conteste las preguntas de ejemplo que se encuentran a continuación, seleccionando la opcion que contenga la letra correspondiente a la respuesta que usted considere, si tiene algún problema con ellas, por favor dígalo.<br>
+
+    <button onclick="mostrarSeccion('seccion')"><strong>EMPEZAR</strong></button>
+  </div>
+
+  <div id="seccion" class="seccion">
+<h1>LINEAMIENTOS</h1>
+	<h3>BLOQUE 0 (Preguntas de Tutorial)</h3>
+ <div class="bloque">
+
+        <div class="pregunta">
+        <label><strong>1.- Me gusta ver juegos deportivos entre equipos.</strong></label>
+        <div class="escala">
+     <input type="radio" id="pt1-0" name="preguntat1" value="0">
+    <label for="pt1-0" class="puntito"><pr>a) Si</pr></label>
+
+    <input type="radio" id="pt1-1" name="preguntat1" value="0">
+    <label for="pt1-1" class="puntito"><pr>b) En ocaciones</pr></label>
+
+    <input type="radio" id="pt1-2" name="preguntat1" value="0">
+    <label for="pt1-2" class="puntito"><pr>c) No</pr></label>
+</div>
+</div>
+
+    <div class="pregunta">
+        <label><strong>2.- Prefiero a la gente que es...</strong></label>
+        <div class="escala">
+    <input type="radio" id="pt2-0" name="preguntat2" value="0">
+    <label for="pt2-0" class="puntito"><pr>a) Reservada</pr></label>
+
+    <input type="radio" id="pt2-1" name="preguntat2" value="0">
+    <label for="pt2-1" class="puntito"><pr>b) Intermedio</pr></label>
+
+    <input type="radio" id="pt2-2" name="preguntat2" value="0">
+    <label for="p2t-2" class="puntito"><pr>c) Hace amigos rápidamente</pr></label>
+  </div>
+    </div>
+
+    <div class="pregunta">
+        <label><strong>3.- El dinero no trae la felicidad.</strong></label>
+       <div class="escala">
+  <input type="radio" id="pt3-0" name="preguntat3" value="0">
+  <label for="pt3-0" class="puntito"><pr>a) Si (cierto)</pr></label>
+
+  <input type="radio" id="pt3-1" name="preguntat3" value="0">
+  <label for="pt3-1" class="puntito"><pr>b) Intermedio</pr></label>
+
+  <input type="radio" id="pt3-2" name="preguntat3" value="0">
+  <label for="pt3-2" class="puntito"><pr>c) No (Falso)</pr></label>
+</div>
+    </div>
+
+    <div class="pregunta">
+        <label><strong>4.- Mujer es a niña como gato es a...</strong></label>
+       <div class="escala">
+  <input type="radio" id="pt4-0" name="preguntat4" value="0">
+  <label for="pt4-0" class="puntito"><pr>a) Gatito</pr></label>
+
+  <input type="radio" id="pt4-1" name="preguntat4" value="0">
+  <label for="pt4-1" class="puntito"><pr>b) Perro</pr></label>
+
+  <input type="radio" id="pt4-2" name="preguntat4" value="0">
+  <label for="pt4-2" class="puntito"><pr>c) Niño</pr></label>
+</div>
+    </div>
+ 
+<p>
+      Lee cada pregunta y anota el valor correspondiente conforme a la siguiente escala:<br><br>
+      El inciso <strong>B)</strong> indica, por lo general que usted está dudando acerca de lo que se plantea. Hemos puesto varias frases y palabras distintas dentro de esta letra, pero todas tienen ese mismo significado.
+Si algo no está claro, pregúntelo ahora. Dentro de un momento el examinador le dirá que lea el cuestionario y comience a responder.<br><br>
+
+<strong>AL CONTESTAR RECUERDE ESTOS 4 PUNTOS:</strong><br><br>
+
+
+      <strong>1</strong> .- No se le pide que medite sus respuestas. Dé la primera respuesta que más pronto le venga a la mente, de un modo natural. Aunque las preguntas son demasiado cortas para darle todos los datos que usted desearía tener, trate de dar siempre la mejor respuesta a un ritmo de alrededor de 5 contestaciones por minuto; haciéndolo así usted terminará aproximadamente en 35 o 45 minutos..<br><br>
+      <strong>2</strong> .- Trate de no caer en el centro, en la letra (b), que son las respuestas de indecisión o de duda, excepto cuando le sea realmente imposible escoger cualquier otra opción..<br><br>
+<strong>3</strong> .- Asegúrese de no saltarse ninguna pregunta. Responda de manera apropiada a cada una de las preguntas. Algunas puede ser que no encajen con su situación. Algunas preguntas pueden parecerle demasiado personales, pero recuerde que sus respuestas quedarán en las manos confidenciales de un experto y que no se trata de localizar ciertas respuestas especiales, sino de apreciarlas en conjunto.<br><br>
+<strong>4</strong> .- Responda con <strong>TODA HONESTIDAD POSIBLE</strong> lo que sea cierto para usted.<br><br>  
+
+<!--<button onclick=" mostrarSeccion('resultado');mostrarResultadosFinal();generarCasoPrueba();">Generar caso de prueba</button>-->
+
+<button onclick="mostrarSeccion('seccion1')"><strong>EMPEZAR TEST</strong></button>
+
+      
+
+    </div>
+</div>
+        
+
+
+<div id="seccion1" class="seccion">
+<h1>16FP ADOLESCENTES</h1>
+
+<h3>Recuerda responder con HONESTIDAD</h3>
+ <div class="bloque">
+<!-- PREGUNTAS -->
+
+ <div class="pregunta">
+  <label><strong>1.- Entendí perfectamente las instrucciones de este cuestionario.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p1-0" name="pregunta1" value="0">
+    <label for="p1-0" class="puntito"><pr>a) Sí</pr></label>
+
+    <input type="radio" id="p1-1" name="pregunta1" value="0">
+    <label for="p1-1" class="puntito"><pr>b) En duda</pr></label>
+
+    <input type="radio" id="p1-2" name="pregunta1" value="0">
+    <label for="p1-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>2.- Estoy dispuesto a contestar cada pregunta tan sinceramente como me sea posible.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p2-0" name="pregunta2" value="0">
+    <label for="p2-0" class="puntito"><pr>a) Sí</pr></label>
+
+    <input type="radio" id="p2-1" name="pregunta2" value="0">
+    <label for="p2-1" class="puntito"><pr>b) En duda</pr></label>
+
+    <input type="radio" id="p2-2" name="pregunta2" value="0">
+    <label for="p2-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>3.- Preferiría tener una casa:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p3-0" name="pregunta3" value="2">
+    <label for="p3-0" class="puntito"><pr>a) En una zona poblada</pr></label>
+
+    <input type="radio" id="p3-1" name="pregunta3" value="1">
+    <label for="p3-1" class="puntito"><pr>b) Intermedio</pr></label>
+
+    <input type="radio" id="p3-2" name="pregunta3" value="0">
+    <label for="p3-2" class="puntito"><pr>c) Aislada en un bosque</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>4.- Yo tengo la energía suficiente para enfrentarme a mis dificultades.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p4-0" name="pregunta4" value="2">
+    <label for="p4-0" class="puntito"><pr>a) Siempre</pr></label>
+
+    <input type="radio" id="p4-1" name="pregunta4" value="1">
+    <label for="p4-1" class="puntito"><pr>b) Generalmente</pr></label>
+
+    <input type="radio" id="p4-2" name="pregunta4" value="0">
+    <label for="p4-2" class="puntito"><pr>c) Pocas veces</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>5.- Me siento un poco nervioso ante los animales salvajes, aunque estén enjaulados.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p5-0" name="pregunta5" value="0">
+    <label for="p5-0" class="puntito"><pr>a) Sí</pr></label>
+
+    <input type="radio" id="p5-1" name="pregunta5" value="1">
+    <label for="p5-1" class="puntito"><pr>b) Indeciso</pr></label>
+
+    <input type="radio" id="p5-2" name="pregunta5" value="2">
+    <label for="p5-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>6.- Evito criticar a las personas y a sus ideas.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p6-0" name="pregunta6" value="0">
+    <label for="p6-0" class="puntito"><pr>a) Siempre</pr></label>
+
+    <input type="radio" id="p6-1" name="pregunta6" value="1">
+    <label for="p6-1" class="puntito"><pr>b) A veces</pr></label>
+
+    <input type="radio" id="p6-2" name="pregunta6" value="2">
+    <label for="p6-2" class="puntito"><pr>c) Nunca</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>7.- Yo hago observaciones sarcásticas a las personas que creo que se las merecen.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p7-0" name="pregunta7" value="2">
+    <label for="p7-0" class="puntito"><pr>a) Siempre</pr></label>
+
+    <input type="radio" id="p7-1" name="pregunta7" value="1">
+    <label for="p7-1" class="puntito"><pr>b) A veces</pr></label>
+
+    <input type="radio" id="p7-2" name="pregunta7" value="0">
+    <label for="p7-2" class="puntito"><pr>c) Nunca</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>8.- Yo prefiero la música semiclásica que las canciones populares.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p8-0" name="pregunta8" value="0">
+    <label for="p8-0" class="puntito"><pr>a) Cierto</pr></label>
+
+    <input type="radio" id="p8-1" name="pregunta8" value="1">
+    <label for="p8-1" class="puntito"><pr>b) Intermedio</pr></label>
+
+    <input type="radio" id="p8-2" name="pregunta8" value="2">
+    <label for="p8-2" class="puntito"><pr>c) Falso</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>9.- Si yo viera pelear a los niños de mi vecino:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p9-0" name="pregunta9" value="0">
+    <label for="p9-0" class="puntito"><pr>a) Dejaría que se arreglaran solos</pr></label>
+
+    <input type="radio" id="p9-1" name="pregunta9" value="1">
+    <label for="p9-1" class="puntito"><pr>b) No sabría qué hacer</pr></label>
+
+    <input type="radio" id="p9-2" name="pregunta9" value="2">
+    <label for="p9-2" class="puntito"><pr>c) Intentaría reconciliarlos</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>10.- En las reuniones sociales:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p10-0" name="pregunta10" value="2">
+    <label for="p10-0" class="puntito"><pr>a) Me hago notar</pr></label>
+
+    <input type="radio" id="p10-1" name="pregunta10" value="1">
+    <label for="p10-1" class="puntito"><pr>b) No sé</pr></label>
+
+    <input type="radio" id="p10-2" name="pregunta10" value="0">
+    <label for="p10-2" class="puntito"><pr>c) Prefiero permanecer a distancia</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>11.- Yo preferiría ser:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p11-0" name="pregunta11" value="0">
+    <label for="p11-0" class="puntito"><pr>a) Ingeniero constructor</pr></label>
+
+    <input type="radio" id="p11-1" name="pregunta11" value="1">
+    <label for="p11-1" class="puntito"><pr>b) Indeciso</pr></label>
+
+    <input type="radio" id="p11-2" name="pregunta11" value="2">
+    <label for="p11-2" class="puntito"><pr>c) Escritor de guiones (dramaturgo)</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>12.- Yo prefiero detenerme a observar a un artista pintando que a escuchar a algunas personas discutiendo violentamente.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p12-0" name="pregunta12" value="2">
+    <label for="p12-0" class="puntito"><pr>a) Cierto</pr></label>
+
+    <input type="radio" id="p12-1" name="pregunta12" value="1">
+    <label for="p12-1" class="puntito"><pr>b) No sé</pr></label>
+
+    <input type="radio" id="p12-2" name="pregunta12" value="0">
+    <label for="p12-2" class="puntito"><pr>c) Falso</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>13.- Casi siempre puedo tolerar a la gente vanidosa que se cree la gran cosa.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p13-0" name="pregunta13" value="0">
+    <label for="p13-0" class="puntito"><pr>a) Sí</pr></label>
+
+    <input type="radio" id="p13-1" name="pregunta13" value="1">
+    <label for="p13-1" class="puntito"><pr>b) En duda</pr></label>
+
+    <input type="radio" id="p13-2" name="pregunta13" value="2">
+    <label for="p13-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>14.- Cuando un hombre es deshonesto, casi siempre lo puedes notar en su cara.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p14-0" name="pregunta14" value="0">
+    <label for="p14-0" class="puntito"><pr>a) Sí</pr></label>
+
+    <input type="radio" id="p14-1" name="pregunta14" value="1">
+    <label for="p14-1" class="puntito"><pr>b) En duda</pr></label>
+
+    <input type="radio" id="p14-2" name="pregunta14" value="2">
+    <label for="p14-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>15.- Sería mejor que las vacaciones fueran más largas y que todos tuvieran que tomarlas.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p15-0" name="pregunta15" value="0">
+    <label for="p15-0" class="puntito"><pr>a) De acuerdo</pr></label>
+
+    <input type="radio" id="p15-1" name="pregunta15" value="1">
+    <label for="p15-1" class="puntito"><pr>b) Indeciso</pr></label>
+
+    <input type="radio" id="p15-2" name="pregunta15" value="2">
+    <label for="p15-2" class="puntito"><pr>c) En desacuerdo</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>16.- Preferiría correr el riesgo de un trabajo con un sueldo elevado aunque irregular, que un trabajo con un sueldo menor y constante.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p16-0" name="pregunta16" value="0">
+    <label for="p16-0" class="puntito"><pr>a) Sí</pr></label>
+
+    <input type="radio" id="p16-1" name="pregunta16" value="1">
+    <label for="p16-1" class="puntito"><pr>b) En duda</pr></label>
+
+    <input type="radio" id="p16-2" name="pregunta16" value="2">
+    <label for="p16-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>17.- Yo hablo sobre mis sentimientos:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p17-0" name="pregunta17" value="2">
+    <label for="p17-0" class="puntito"><pr>a) Sólo si es necesario</pr></label>
+
+    <input type="radio" id="p17-1" name="pregunta17" value="1">
+    <label for="p17-1" class="puntito"><pr>b) Intermedio</pr></label>
+
+    <input type="radio" id="p17-2" name="pregunta17" value="0">
+    <label for="p17-2" class="puntito"><pr>c) Cada vez que tengo la oportunidad</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>18.- En ocasiones tengo la sensación de un vago peligro, o un miedo súbito por razones que no comprendo.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p18-0" name="pregunta18" value="2">
+    <label for="p18-0" class="puntito"><pr>a) Sí</pr></label>
+
+    <input type="radio" id="p18-1" name="pregunta18" value="1">
+    <label for="p18-1" class="puntito"><pr>b) Intermedio</pr></label>
+
+    <input type="radio" id="p18-2" name="pregunta18" value="0">
+    <label for="p18-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>19.- Cuando me regañan por algo que no hice, no me siento culpable.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p19-0" name="pregunta19" value="0">
+    <label for="p19-0" class="puntito"><pr>a) Cierto</pr></label>
+
+    <input type="radio" id="p19-1" name="pregunta19" value="1">
+    <label for="p19-1" class="puntito"><pr>b) Intermedio</pr></label>
+
+    <input type="radio" id="p19-2" name="pregunta19" value="2">
+    <label for="p19-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>20.- Con dinero puedo comprar casi todo.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p20-0" name="pregunta20" value="2">
+    <label for="p20-0" class="puntito"><pr>a) Sí</pr></label>
+
+    <input type="radio" id="p20-1" name="pregunta20" value="1">
+    <label for="p20-1" class="puntito"><pr>b) Dudoso</pr></label>
+
+    <input type="radio" id="p20-2" name="pregunta20" value="0">
+    <label for="p20-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+
+<button onclick="mostrarSeccion('seccion2')"><strong>Siguientes preguntas </strong></button>
+
+      
+
+    </div>
+</div>
+        
+
+
+<div id="seccion2" class="seccion">
+
+<div class="pregunta">
+  <label><strong>21.- En mis decisiones influyen más:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p21-0" name="pregunta21" value="0">
+    <label for="p21-0" class="puntito"><pr>a) Mis emociones</pr></label>
+
+    <input type="radio" id="p21-1" name="pregunta21" value="1">
+    <label for="p21-1" class="puntito"><pr>b) Mis sentimientos y razón por igual</pr></label>
+
+    <input type="radio" id="p21-2" name="pregunta21" value="2">
+    <label for="p21-2" class="puntito"><pr>c) Mis razonamientos</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>22.- La mayoría de las personas serían más felices si se relacionaran más con sus semejantes e hicieran lo mismo que otros.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p22-0" name="pregunta22" value="0">
+    <label for="p22-0" class="puntito"><pr>a) Sí</pr></label>
+
+    <input type="radio" id="p22-1" name="pregunta22" value="1">
+    <label for="p22-1" class="puntito"><pr>b) Intermedio</pr></label>
+
+    <input type="radio" id="p22-2" name="pregunta22" value="2">
+    <label for="p22-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>23.- Cuando me veo en un espejo, algunas veces confundo cuál es la derecha y cuál es la izquierda.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p23-0" name="pregunta23" value="0">
+    <label for="p23-0" class="puntito"><pr>a) Cierto</pr></label>
+
+    <input type="radio" id="p23-1" name="pregunta23" value="1">
+    <label for="p23-1" class="puntito"><pr>b) En duda</pr></label>
+
+    <input type="radio" id="p23-2" name="pregunta23" value="2">
+    <label for="p23-2" class="puntito"><pr>c) Falso</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>24.- Cuando estoy platicando me gusta:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p24-0" name="pregunta24" value="0">
+    <label for="p24-0" class="puntito"><pr>a) Decir las cosas tal y como se me ocurren</pr></label>
+
+    <input type="radio" id="p24-1" name="pregunta24" value="1">
+    <label for="p24-1" class="puntito"><pr>b) Intermedio</pr></label>
+
+    <input type="radio" id="p24-2" name="pregunta24" value="2">
+    <label for="p24-2" class="puntito"><pr>c) Organizar primero mis pensamientos</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>25.- Cuando algo en verdad me pone furioso, por lo general me calmo rápidamente.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p25-0" name="pregunta25" value="0">
+    <label for="p25-0" class="puntito"><pr>a) Sí</pr></label>
+
+    <input type="radio" id="p25-1" name="pregunta25" value="1">
+    <label for="p25-1" class="puntito"><pr>b) Intermedio</pr></label>
+
+    <input type="radio" id="p25-2" name="pregunta25" value="2">
+    <label for="p25-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>26.- Si yo tuviera el mismo sueldo y horario me gustaría más trabajar como:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p26-0" name="pregunta26" value="0">
+    <label for="p26-0" class="puntito"><pr>a) Carpintero o cocinero</pr></label>
+
+    <input type="radio" id="p26-1" name="pregunta26" value="1">
+    <label for="p26-1" class="puntito"><pr>b) Indeciso</pr></label>
+
+    <input type="radio" id="p26-2" name="pregunta26" value="2">
+    <label for="p26-2" class="puntito"><pr>c) Mesero en un buen restaurante</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>27.- Yo soy apto para:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p27-0" name="pregunta27" value="0">
+    <label for="p27-0" class="puntito"><pr>a) Algunos pocos empleos</pr></label>
+
+    <input type="radio" id="p27-1" name="pregunta27" value="1">
+    <label for="p27-1" class="puntito"><pr>b) Varios empleos</pr></label>
+
+    <input type="radio" id="p27-2" name="pregunta27" value="2">
+    <label for="p27-2" class="puntito"><pr>c) Muchos empleos</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>28.- "Pala" es a "cavar" como "cuchillo" es a:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p28-0" name="pregunta28" value="0">
+    <label for="p28-0" class="puntito"><pr>a) Afilado</pr></label>
+
+    <input type="radio" id="p28-1" name="pregunta28" value="1">
+    <label for="p28-1" class="puntito"><pr>b) Cortar</pr></label>
+
+    <input type="radio" id="p28-2" name="pregunta28" value="0">
+    <label for="p28-2" class="puntito"><pr>c) Puntiagudo</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>29.- A veces no puedo dormir porque una idea me da vueltas en la cabeza.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p29-0" name="pregunta29" value="0">
+    <label for="p29-0" class="puntito"><pr>a) Cierto</pr></label>
+
+    <input type="radio" id="p29-1" name="pregunta29" value="1">
+    <label for="p29-1" class="puntito"><pr>b) Dudoso</pr></label>
+
+    <input type="radio" id="p29-2" name="pregunta29" value="2">
+    <label for="p29-2" class="puntito"><pr>c) Falso</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>30.- En mi vida privada, casi siempre alcanzo las metas que me propongo.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p30-0" name="pregunta30" value="2">
+    <label for="p30-0" class="puntito"><pr>a) Cierto</pr></label>
+
+    <input type="radio" id="p30-1" name="pregunta30" value="1">
+    <label for="p30-1" class="puntito"><pr>b) Dudoso</pr></label>
+
+    <input type="radio" id="p30-2" name="pregunta30" value="0">
+    <label for="p30-2" class="puntito"><pr>c) Falso</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>31.- Cuando una ley es anticuada debe ser cambiada:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p31-0" name="pregunta31" value="0">
+    <label for="p31-0" class="puntito"><pr>a) Sólo después de una discusión considerable</pr></label>
+
+    <input type="radio" id="p31-1" name="pregunta31" value="1">
+    <label for="p31-1" class="puntito"><pr>b) Intermedio</pr></label>
+
+    <input type="radio" id="p31-2" name="pregunta31" value="2">
+    <label for="p31-2" class="puntito"><pr>c) Rápidamente</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>32.- Me disgusta trabajar en un proyecto en el que se toman medidas rápidas que afectan a otros.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p32-0" name="pregunta32" value="0">
+    <label for="p32-0" class="puntito"><pr>a) Cierto</pr></label>
+
+    <input type="radio" id="p32-1" name="pregunta32" value="1">
+    <label for="p32-1" class="puntito"><pr>b) Intermedio</pr></label>
+
+    <input type="radio" id="p32-2" name="pregunta32" value="2">
+    <label for="p32-2" class="puntito"><pr>c) Falso</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>33.- La mayoría de la gente que conozco me considera como un conversador agradable.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p33-0" name="pregunta33" value="2">
+    <label for="p33-0" class="puntito"><pr>a) Sí</pr></label>
+
+    <input type="radio" id="p33-1" name="pregunta33" value="1">
+    <label for="p33-1" class="puntito"><pr>b) Indeciso</pr></label>
+
+    <input type="radio" id="p33-2" name="pregunta33" value="0">
+    <label for="p33-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>34.- Cuando veo a personas desaliñadas y desaseadas, yo:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p34-0" name="pregunta34" value="0">
+    <label for="p34-0" class="puntito"><pr>a) Las acepto</pr></label>
+
+    <input type="radio" id="p34-1" name="pregunta34" value="1">
+    <label for="p34-1" class="puntito"><pr>b) Intermedio</pr></label>
+
+    <input type="radio" id="p34-2" name="pregunta34" value="2">
+    <label for="p34-2" class="puntito"><pr>c) Me disgusto</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>35.- Me siento un poco apenado si de repente me convierto en el centro de atención en una reunión social.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p35-0" name="pregunta35" value="0">
+    <label for="p35-0" class="puntito"><pr>a) Sí</pr></label>
+
+    <input type="radio" id="p35-1" name="pregunta35" value="1">
+    <label for="p35-1" class="puntito"><pr>b) Intermedio</pr></label>
+
+    <input type="radio" id="p35-2" name="pregunta35" value="2">
+    <label for="p35-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>36.- Siempre me gusta participar en reuniones concurridas, por ejemplo: una fiesta, un mitin.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p36-0" name="pregunta36" value="2">
+    <label for="p36-0" class="puntito"><pr>a) Sí</pr></label>
+
+    <input type="radio" id="p36-1" name="pregunta36" value="1">
+    <label for="p36-1" class="puntito"><pr>b) Intermedio</pr></label>
+
+    <input type="radio" id="p36-2" name="pregunta36" value="0">
+    <label for="p36-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>37.- En la escuela prefiero (o preferí):</strong></label>
+  <div class="escala">
+    <input type="radio" id="p37-0" name="pregunta37" value="2">
+    <label for="p37-0" class="puntito"><pr>a) La música</pr></label>
+
+    <input type="radio" id="p37-1" name="pregunta37" value="1">
+    <label for="p37-1" class="puntito"><pr>b) Indeciso</pr></label>
+
+    <input type="radio" id="p37-2" name="pregunta37" value="0">
+    <label for="p37-2" class="puntito"><pr>c) Los trabajos manuales</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>38.- Cuando estoy encargado de hacer algo, yo insisto en que se sigan mis instrucciones o bien renuncio:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p38-0" name="pregunta38" value="2">
+    <label for="p38-0" class="puntito"><pr>a) Sí</pr></label>
+
+    <input type="radio" id="p38-1" name="pregunta38" value="1">
+    <label for="p38-1" class="puntito"><pr>b) A veces</pr></label>
+
+    <input type="radio" id="p38-2" name="pregunta38" value="0">
+    <label for="p38-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>39.- Para los padres es más importante:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p39-0" name="pregunta39" value="2">
+    <label for="p39-0" class="puntito"><pr>a) Ayudar a sus niños a desarrollar sus afectos</pr></label>
+
+    <input type="radio" id="p39-1" name="pregunta39" value="1">
+    <label for="p39-1" class="puntito"><pr>b) Intermedio</pr></label>
+
+    <input type="radio" id="p39-2" name="pregunta39" value="0">
+    <label for="p39-2" class="puntito"><pr>c) Enseñar a sus niños cómo controlar sus emociones</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>40.- En una tarea de grupo, yo más bien trataría de:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p40-0" name="pregunta40" value="2">
+    <label for="p40-0" class="puntito"><pr>a) Imponer acuerdos</pr></label>
+
+    <input type="radio" id="p40-1" name="pregunta40" value="1">
+    <label for="p40-1" class="puntito"><pr>b) Intermedio</pr></label>
+
+    <input type="radio" id="p40-2" name="pregunta40" value="0">
+    <label for="p40-2" class="puntito"><pr>c) Hacer apuntes y hacer que se obedezcan las reglas</pr></label>
+ </div>
+</div>
+
+<button onclick="mostrarSeccion('seccion3')"><strong>Siguientes preguntas </strong></button>
+
+      
+
+    </div>
+</div>
+        
+
+
+<div id="seccion3" class="seccion">
+
+<div class="pregunta">
+  <label><strong>41.- De vez en cuando siento la necesidad de realizar actividades físicas rudas o pesadas.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p41-0" name="pregunta41" value="0">
+    <label for="p41-0" class="puntito"><pr>a) Sí</pr></label>
+
+    <input type="radio" id="p41-1" name="pregunta41" value="1">
+    <label for="p41-1" class="puntito"><pr>b) Indeciso</pr></label>
+
+    <input type="radio" id="p41-2" name="pregunta41" value="2">
+    <label for="p41-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>42.- Preferiría juntarme con gente bien educada a juntarme con individuos toscos y rebeldes.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p42-0" name="pregunta42" value="2">
+    <label for="p42-0" class="puntito"><pr>a) Sí</pr></label>
+
+    <input type="radio" id="p42-1" name="pregunta42" value="1">
+    <label for="p42-1" class="puntito"><pr>b) Intermedio</pr></label>
+
+    <input type="radio" id="p42-2" name="pregunta42" value="0">
+    <label for="p42-2" class="puntito"><pr>c) Falso</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>43.- Me siento muy afligido cuando la gente me critica en público.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p43-0" name="pregunta43" value="2">
+    <label for="p43-0" class="puntito"><pr>a) Cierto</pr></label>
+
+    <input type="radio" id="p43-1" name="pregunta43" value="1">
+    <label for="p43-1" class="puntito"><pr>b) Intermedio</pr></label>
+
+    <input type="radio" id="p43-2" name="pregunta43" value="0">
+    <label for="p43-2" class="puntito"><pr>c) Falso</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>44.- Cuando el jefe (o el maestro) me llama:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p44-0" name="pregunta44" value="0">
+    <label for="p44-0" class="puntito"><pr>a) Veo una oportunidad para hablar de cosas que me interesan</pr></label>
+
+    <input type="radio" id="p44-1" name="pregunta44" value="1">
+    <label for="p44-1" class="puntito"><pr>b) Indeciso</pr></label>
+
+    <input type="radio" id="p44-2" name="pregunta44" value="2">
+    <label for="p44-2" class="puntito"><pr>c) Temo haber hecho algo malo</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>45.- Lo que este mundo necesita son:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p45-0" name="pregunta45" value="0">
+    <label for="p45-0" class="puntito"><pr>a) Ciudadanos firmes y serios</pr></label>
+
+    <input type="radio" id="p45-1" name="pregunta45" value="1">
+    <label for="p45-1" class="puntito"><pr>b) No sé</pr></label>
+
+    <input type="radio" id="p45-2" name="pregunta45" value="2">
+    <label for="p45-2" class="puntito"><pr>c) "Idealistas" con planes para mejorarlo</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>46.- En todo lo que leo, estoy siempre pendiente de las intenciones propagandistas.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p46-0" name="pregunta46" value="2">
+    <label for="p46-0" class="puntito"><pr>a) Sí</pr></label>
+
+    <input type="radio" id="p46-1" name="pregunta46" value="1">
+    <label for="p46-1" class="puntito"><pr>b) Indeciso</pr></label>
+
+    <input type="radio" id="p46-2" name="pregunta46" value="0">
+    <label for="p46-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>47.- De adolescente participé en los deportes escolares:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p47-0" name="pregunta47" value="2">
+    <label for="p47-0" class="puntito"><pr>a) Pocas veces</pr></label>
+
+    <input type="radio" id="p47-1" name="pregunta47" value="1">
+    <label for="p47-1" class="puntito"><pr>b) Frecuentemente</pr></label>
+
+    <input type="radio" id="p47-2" name="pregunta47" value="0">
+    <label for="p47-2" class="puntito"><pr>c) Muy frecuentemente</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>48.- Yo conservo mi cuarto bien arreglado, con cada cosa en su lugar.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p48-0" name="pregunta48" value="2">
+    <label for="p48-0" class="puntito"><pr>a) Sí</pr></label>
+
+    <input type="radio" id="p48-1" name="pregunta48" value="1">
+    <label for="p48-1" class="puntito"><pr>b) Algunas veces</pr></label>
+
+    <input type="radio" id="p48-2" name="pregunta48" value="0">
+    <label for="p48-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>49.- A veces me pongo tenso e inquieto cuando pienso en los sucesos del día.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p49-0" name="pregunta49" value="2">
+    <label for="p49-0" class="puntito"><pr>a) Sí</pr></label>
+
+    <input type="radio" id="p49-1" name="pregunta49" value="1">
+    <label for="p49-1" class="puntito"><pr>b) Intermedio</pr></label>
+
+    <input type="radio" id="p49-2" name="pregunta49" value="0">
+    <label for="p49-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>50.- A veces dudo que la gente con la que hablo se interese realmente en lo que digo.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p50-0" name="pregunta50" value="2">
+    <label for="p50-0" class="puntito"><pr>a) Sí</pr></label>
+
+    <input type="radio" id="p50-1" name="pregunta50" value="1">
+    <label for="p50-1" class="puntito"><pr>b) Intermedio</pr></label>
+
+    <input type="radio" id="p50-2" name="pregunta50" value="0">
+    <label for="p50-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>51.- Si tuviera que escoger, preferiría ser:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p51-0" name="pregunta51" value="0">
+    <label for="p51-0" class="puntito"><pr>a) Guardabosques</pr></label>
+
+    <input type="radio" id="p51-1" name="pregunta51" value="1">
+    <label for="p51-1" class="puntito"><pr>b) Indeciso</pr></label>
+
+    <input type="radio" id="p51-2" name="pregunta51" value="2">
+    <label for="p51-2" class="puntito"><pr>c) Maestro de escuela</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>52.- En santos y cumpleaños:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p52-0" name="pregunta52" value="2">
+    <label for="p52-0" class="puntito"><pr>a) Me gusta hacer regalos personales</pr></label>
+
+    <input type="radio" id="p52-1" name="pregunta52" value="1">
+    <label for="p52-1" class="puntito"><pr>b) Indeciso</pr></label>
+
+    <input type="radio" id="p52-2" name="pregunta52" value="0">
+    <label for="p52-2" class="puntito"><pr>c) Creo que es un poco molesto comprar regalos</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>53.- "Cansado" es a "trabajo" como "orgullo" es a:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p53-0" name="pregunta53" value="0">
+    <label for="p53-0" class="puntito"><pr>a) Sonrisa</pr></label>
+
+    <input type="radio" id="p53-1" name="pregunta53" value="1">
+    <label for="p53-1" class="puntito"><pr>b) Éxito</pr></label>
+
+    <input type="radio" id="p53-2" name="pregunta53" value="0">
+    <label for="p53-2" class="puntito"><pr>c) Felicidad</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>54.- ¿Cuál de las siguientes palabras es de clase distinta a las otras dos?</strong></label>
+  <div class="escala">
+    <input type="radio" id="p54-0" name="pregunta54" value="0">
+    <label for="p54-0" class="puntito"><pr>a) Vela</pr></label>
+
+    <input type="radio" id="p54-1" name="pregunta54" value="1">
+    <label for="p54-1" class="puntito"><pr>b) Luna</pr></label>
+
+    <input type="radio" id="p54-2" name="pregunta54" value="0">
+    <label for="p54-2" class="puntito"><pr>c) Luz eléctrica</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>55.- He sido abandonado por mis amigos:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p55-0" name="pregunta55" value="2">
+    <label for="p55-0" class="puntito"><pr>a) Casi nunca</pr></label>
+
+    <input type="radio" id="p55-1" name="pregunta55" value="1">
+    <label for="p55-1" class="puntito"><pr>b) Ocasionalmente</pr></label>
+
+    <input type="radio" id="p55-2" name="pregunta55" value="0">
+    <label for="p55-2" class="puntito"><pr>c) Muy a menudo</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>56.- Yo tengo algunas cualidades por lo que me siento superior a la mayoría de la gente.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p56-0" name="pregunta56" value="2">
+    <label for="p56-0" class="puntito"><pr>a) Sí</pr></label>
+
+    <input type="radio" id="p56-1" name="pregunta56" value="1">
+    <label for="p56-1" class="puntito"><pr>b) Dudoso</pr></label>
+
+    <input type="radio" id="p56-2" name="pregunta56" value="0">
+    <label for="p56-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>57.- Cuando me enojo, yo me esfuerzo por ocultar mis sentimientos a los demás.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p57-0" name="pregunta57" value="0">
+    <label for="p57-0" class="puntito"><pr>a) Cierto</pr></label>
+
+    <input type="radio" id="p57-1" name="pregunta57" value="1">
+    <label for="p57-1" class="puntito"><pr>b) A veces</pr></label>
+
+    <input type="radio" id="p57-2" name="pregunta57" value="2">
+    <label for="p57-2" class="puntito"><pr>c) Falso</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>58.- Me gusta asistir a espectáculos, o ir a fiestas:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p58-0" name="pregunta58" value="2">
+    <label for="p58-0" class="puntito"><pr>a) Más de una vez a la semana (más de lo normal)</pr></label>
+
+    <input type="radio" id="p58-1" name="pregunta58" value="1">
+    <label for="p58-1" class="puntito"><pr>b) Una vez a la semana (lo normal)</pr></label>
+
+    <input type="radio" id="p58-2" name="pregunta58" value="0">
+    <label for="p58-2" class="puntito"><pr>c) Menos de una vez a la semana (menos de lo normal)</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>59.- Pienso que suficiente libertad es más importante que las buenas costumbres y el respeto a la ley.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p59-0" name="pregunta59" value="0">
+    <label for="p59-0" class="puntito"><pr>a) Cierto</pr></label>
+
+    <input type="radio" id="p59-1" name="pregunta59" value="1">
+    <label for="p59-1" class="puntito"><pr>b) Indeciso</pr></label>
+
+    <input type="radio" id="p59-2" name="pregunta59" value="2">
+    <label for="p59-2" class="puntito"><pr>c) Falso</pr></label>
+  </div>
+</div>
+<div class="pregunta">
+  <label><strong>60.- En presencia de personas de mayor experiencia, edad o posición, tiendo a permanecer callado.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p60-0" name="pregunta60" value="0"><label for="p60-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p60-1" name="pregunta60" value="1"><label for="p60-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p60-2" name="pregunta60" value="2"><label for="p60-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<button onclick="mostrarSeccion('seccion4')"><strong>Siguientes preguntas </strong></button>
+
+      
+
+    </div>
+</div>
+        
+
+
+<div id="seccion4" class="seccion">
+
+<div class="pregunta">
+  <label><strong>61.- Se me hace difícil hablar o recitar frente a un grupo numeroso.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p61-0" name="pregunta61" value="0">
+    <label for="p61-0" class="puntito"><pr>a) Sí</pr></label>
+
+    <input type="radio" id="p61-1" name="pregunta61" value="1">
+    <label for="p61-1" class="puntito"><pr>b) Intermedio</pr></label>
+
+    <input type="radio" id="p61-2" name="pregunta61" value="2">
+    <label for="p61-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>62.- Cuando estoy en un lugar extraño, tengo un buen sentido de la orientación.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p62-0" name="pregunta62" value="0">
+    <label for="p62-0" class="puntito"><pr>a) Sí</pr></label>
+
+    <input type="radio" id="p62-1" name="pregunta62" value="1">
+    <label for="p62-1" class="puntito"><pr>b) Intermedio</pr></label>
+
+    <input type="radio" id="p62-2" name="pregunta62" value="2">
+    <label for="p62-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>63.- Si alguien se enoja conmigo, yo:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p63-0" name="pregunta63" value="0">
+    <label for="p63-0" class="puntito"><pr>a) Trato de calmarlo</pr></label>
+
+    <input type="radio" id="p63-1" name="pregunta63" value="1">
+    <label for="p63-1" class="puntito"><pr>b) Indeciso</pr></label>
+
+    <input type="radio" id="p63-2" name="pregunta63" value="2">
+    <label for="p63-2" class="puntito"><pr>c) Me irrito</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>64.- Cuando leo un artículo tendencioso o injusto en una revista tiendo a olvidarlo.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p64-0" name="pregunta64" value="0">
+    <label for="p64-0" class="puntito"><pr>a) Cierto</pr></label>
+
+    <input type="radio" id="p64-1" name="pregunta64" value="1">
+    <label for="p64-1" class="puntito"><pr>b) Dudoso</pr></label>
+
+    <input type="radio" id="p64-2" name="pregunta64" value="2">
+    <label for="p64-2" class="puntito"><pr>c) Falso</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>65.- Tiendo a olvidar muchas cosas triviales y sin importancia.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p65-0" name="pregunta65" value="2">
+    <label for="p65-0" class="puntito"><pr>a) Sí</pr></label>
+
+    <input type="radio" id="p65-1" name="pregunta65" value="1">
+    <label for="p65-1" class="puntito"><pr>b) Algunas veces</pr></label>
+
+    <input type="radio" id="p65-2" name="pregunta65" value="0">
+    <label for="p65-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>66.- Me gustaría llevar la vida de un veterinario.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p66-0" name="pregunta66" value="0">
+    <label for="p66-0" class="puntito"><pr>a) Sí</pr></label>
+
+    <input type="radio" id="p66-1" name="pregunta66" value="1">
+    <label for="p66-1" class="puntito"><pr>b) Intermedio</pr></label>
+
+    <input type="radio" id="p66-2" name="pregunta66" value="2">
+    <label for="p66-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>67.- Yo como mis alimentos con placer.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p67-0" name="pregunta67" value="0">
+    <label for="p67-0" class="puntito"><pr>a) Cierto</pr></label>
+
+    <input type="radio" id="p67-1" name="pregunta67" value="1">
+    <label for="p67-1" class="puntito"><pr>b) Intermedio</pr></label>
+
+    <input type="radio" id="p67-2" name="pregunta67" value="2">
+    <label for="p67-2" class="puntito"><pr>c) Falso</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>68.- Algunas veces no tengo ganas de ver a nadie:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p68-0" name="pregunta68" value="0">
+    <label for="p68-0" class="puntito"><pr>a) Raras veces</pr></label>
+
+    <input type="radio" id="p68-1" name="pregunta68" value="1">
+    <label for="p68-1" class="puntito"><pr>b) Intermedio</pr></label>
+
+    <input type="radio" id="p68-2" name="pregunta68" value="2">
+    <label for="p68-2" class="puntito"><pr>c) Muy frecuentemente</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>69.- A veces las personas me dicen que muestro de manera demasiado clara mi agitación.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p69-0" name="pregunta69" value="2">
+    <label for="p69-0" class="puntito"><pr>a) Sí</pr></label>
+
+    <input type="radio" id="p69-1" name="pregunta69" value="1">
+    <label for="p69-1" class="puntito"><pr>b) Intermedio</pr></label>
+
+    <input type="radio" id="p69-2" name="pregunta69" value="0">
+    <label for="p69-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>70.- De adolescente, si mi opinión era distinta a la de mis padres, yo por lo general:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p70-0" name="pregunta70" value="2">
+    <label for="p70-0" class="puntito"><pr>a) La mantenía</pr></label>
+
+    <input type="radio" id="p70-1" name="pregunta70" value="1">
+    <label for="p70-1" class="puntito"><pr>b) Indeciso</pr></label>
+
+    <input type="radio" id="p70-2" name="pregunta70" value="0">
+    <label for="p70-2" class="puntito"><pr>c) Aceptaba la autoridad de mis padres</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>71.- Me gustaría tener una oficina para mí, que no fuera compartida con otra persona.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p71-0" name="pregunta71" value="2">
+    <label for="p71-0" class="puntito"><pr>a) Sí</pr></label>
+
+    <input type="radio" id="p71-1" name="pregunta71" value="1">
+    <label for="p71-1" class="puntito"><pr>b) Indeciso</pr></label>
+
+    <input type="radio" id="p71-2" name="pregunta71" value="0">
+    <label for="p71-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>72.- Preferiría disfrutar la vida discretamente a mi manera, más que ser admirado por mis éxitos.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p72-0" name="pregunta72" value="2">
+    <label for="p72-0" class="puntito"><pr>a) Cierto</pr></label>
+
+    <input type="radio" id="p72-1" name="pregunta72" value="1">
+    <label for="p72-1" class="puntito"><pr>b) Indeciso</pr></label>
+
+    <input type="radio" id="p72-2" name="pregunta72" value="0">
+    <label for="p72-2" class="puntito"><pr>c) Falso</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>73.- Me siento maduro en la mayoría de mis actos:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p73-0" name="pregunta73" value="2">
+    <label for="p73-0" class="puntito"><pr>a) Verdadero</pr></label>
+
+    <input type="radio" id="p73-1" name="pregunta73" value="1">
+    <label for="p73-1" class="puntito"><pr>b) Dudoso</pr></label>
+
+    <input type="radio" id="p73-2" name="pregunta73" value="0">
+    <label for="p73-2" class="puntito"><pr>c) Falso</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>74.- Cuando la gente me critica me enojo, en vez de sentirme ayudado.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p74-0" name="pregunta74" value="2">
+    <label for="p74-0" class="puntito"><pr>a) Frecuentemente</pr></label>
+
+    <input type="radio" id="p74-1" name="pregunta74" value="1">
+    <label for="p74-1" class="puntito"><pr>b) Ocasionalmente</pr></label>
+
+    <input type="radio" id="p74-2" name="pregunta74" value="0">
+    <label for="p74-2" class="puntito"><pr>c) Nunca</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>75.- Estoy dispuesto a expresar mis sentimientos sólo bajo mi estricto control.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p75-0" name="pregunta75" value="0">
+    <label for="p75-0" class="puntito"><pr>a) Sí</pr></label>
+
+    <input type="radio" id="p75-1" name="pregunta75" value="1">
+    <label for="p75-1" class="puntito"><pr>b) Intermedio</pr></label>
+
+    <input type="radio" id="p75-2" name="pregunta75" value="2">
+    <label for="p75-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>76.- Al inventar algo útil, preferiría:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p76-0" name="pregunta76" value="0">
+    <label for="p76-0" class="puntito"><pr>a) Perfeccionarlo en el laboratorio</pr></label>
+
+    <input type="radio" id="p76-1" name="pregunta76" value="1">
+    <label for="p76-1" class="puntito"><pr>b) Indeciso</pr></label>
+
+    <input type="radio" id="p76-2" name="pregunta76" value="2">
+    <label for="p76-2" class="puntito"><pr>c) Vendérselo a la gente</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>77.- "Sorpresa" es a "extraño" como "miedo" es a:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p77-0" name="pregunta77" value="0">
+    <label for="p77-0" class="puntito"><pr>a) Valiente</pr></label>
+
+    <input type="radio" id="p77-1" name="pregunta77" value="0">
+    <label for="p77-1" class="puntito"><pr>b) Ansioso</pr></label>
+
+    <input type="radio" id="p77-2" name="pregunta77" value="1">
+    <label for="p77-2" class="puntito"><pr>c) Terrible</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>78.- ¿Cuál de las siguientes fracciones es distinta a las otras dos?</strong></label>
+  <div class="escala">
+    <input type="radio" id="p78-0" name="pregunta78" value="0">
+    <label for="p78-0" class="puntito"><pr>a) 3/7</pr></label>
+
+    <input type="radio" id="p78-1" name="pregunta78" value="1">
+    <label for="p78-1" class="puntito"><pr>b) 3/9</pr></label>
+
+    <input type="radio" id="p78-2" name="pregunta78" value="0">
+    <label for="p78-2" class="puntito"><pr>c) 3/11</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>79.- Yo no sé por qué, pero algunas personas como que me ignoran o me evitan.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p79-0" name="pregunta79" value="0">
+    <label for="p79-0" class="puntito"><pr>a) Cierto</pr></label>
+
+    <input type="radio" id="p79-1" name="pregunta79" value="1">
+    <label for="p79-1" class="puntito"><pr>b) Indeciso</pr></label>
+
+    <input type="radio" id="p79-2" name="pregunta79" value="2">
+    <label for="p79-2" class="puntito"><pr>c) Falso</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>80.- Las personas me tratan con menos consideración de lo que merecen mis buenas intenciones.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p80-0" name="pregunta80" value="0">
+    <label for="p80-0" class="puntito"><pr>a) A menudo</pr></label>
+
+    <input type="radio" id="p80-1" name="pregunta80" value="1">
+    <label for="p80-1" class="puntito"><pr>b) En ocasiones</pr></label>
+
+    <input type="radio" id="p80-2" name="pregunta80" value="2">
+    <label for="p80-2" class="puntito"><pr>c) Nunca</pr></label>
+  </div>
+</div>
+
+<button onclick="mostrarSeccion('seccion5')"><strong>Siguientes preguntas </strong></button>
+
+      
+
+    </div>
+</div>
+        
+
+
+<div id="seccion5" class="seccion">
+
+<div class="pregunta">
+  <label><strong>81.- En un grupo, me molesta que se digan albures o groserías aun cuando no haya mujeres delante.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p81-0" name="pregunta81" value="0">
+    <label for="p81-0" class="puntito"><pr>a) Cierto</pr></label>
+
+    <input type="radio" id="p81-1" name="pregunta81" value="1">
+    <label for="p81-1" class="puntito"><pr>b) Intermedio</pr></label>
+
+    <input type="radio" id="p81-2" name="pregunta81" value="2">
+    <label for="p81-2" class="puntito"><pr>c) Falso</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>82.- Yo tengo indudablemente menos amigos que la mayoría de la gente.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p82-0" name="pregunta82" value="0">
+    <label for="p82-0" class="puntito"><pr>a) Sí</pr></label>
+
+    <input type="radio" id="p82-1" name="pregunta82" value="1">
+    <label for="p82-1" class="puntito"><pr>b) En duda</pr></label>
+
+    <input type="radio" id="p82-2" name="pregunta82" value="2">
+    <label for="p82-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>83.- Detestaría estar en un lugar donde no hubiera muchas personas con quien platicar.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p83-0" name="pregunta83" value="2">
+    <label for="p83-0" class="puntito"><pr>a) Cierto</pr></label>
+
+    <input type="radio" id="p83-1" name="pregunta83" value="1">
+    <label for="p83-1" class="puntito"><pr>b) Indeciso</pr></label>
+
+    <input type="radio" id="p83-2" name="pregunta83" value="0">
+    <label for="p83-2" class="puntito"><pr>c) Falso</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>84.- Las personas dicen que soy descuidado a veces, aunque ellas me consideren simpático.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p84-0" name="pregunta84" value="0">
+    <label for="p84-0" class="puntito"><pr>a) Sí</pr></label>
+
+    <input type="radio" id="p84-1" name="pregunta84" value="1">
+    <label for="p84-1" class="puntito"><pr>b) Intermedio</pr></label>
+
+    <input type="radio" id="p84-2" name="pregunta84" value="2">
+    <label for="p84-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>85.- En distintas ocasiones de mi vida social, he experimentado miedo al público.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p85-0" name="pregunta85" value="0"><label for="p85-0" class="puntito"><pr>a) Frecuentemente</pr></label>
+    <input type="radio" id="p85-1" name="pregunta85" value="1"><label for="p85-1" class="puntito"><pr>b) En ocasiones</pr></label>
+    <input type="radio" id="p85-2" name="pregunta85" value="2"><label for="p85-2" class="puntito"><pr>c) Casi nunca</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>86.- Cuando estoy en un grupo pequeño, me agrada permanecer en silencio y mejor dejar que otros hablen.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p86-0" name="pregunta86" value="0"><label for="p86-0" class="puntito"><pr>a) Cierto</pr></label>
+    <input type="radio" id="p86-1" name="pregunta86" value="1"><label for="p86-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p86-2" name="pregunta86" value="2"><label for="p86-2" class="puntito"><pr>c) Falso</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>87.- Yo prefiero leer:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p87-0" name="pregunta87" value="0"><label for="p87-0" class="puntito"><pr>a) Una narración realista de batallas militares o políticas</pr></label>
+    <input type="radio" id="p87-1" name="pregunta87" value="1"><label for="p87-1" class="puntito"><pr>b) Indeciso</pr></label>
+    <input type="radio" id="p87-2" name="pregunta87" value="2"><label for="p87-2" class="puntito"><pr>c) Una novela sentimental e imaginativa</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>88.- Cuando la gente mandona trata de imponerse, yo hago exactamente lo contrario de lo que ellas quieren.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p88-0" name="pregunta88" value="2"><label for="p88-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p88-1" name="pregunta88" value="1"><label for="p88-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p88-2" name="pregunta88" value="0"><label for="p88-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>89.- Es una regla que mis jefes o los miembros de mi familia me consideren culpable sólo si existe una razón real.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p89-0" name="pregunta89" value="0"><label for="p89-0" class="puntito"><pr>a) Cierto</pr></label>
+    <input type="radio" id="p89-1" name="pregunta89" value="1"><label for="p89-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p89-2" name="pregunta89" value="2"><label for="p89-2" class="puntito"><pr>c) Falso</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>90.- Me desagrada la manera como algunas personas observan con descaro o sin recato a otras, en las calles o en las tiendas.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p90-0" name="pregunta90" value="0"><label for="p90-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p90-1" name="pregunta90" value="1"><label for="p90-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p90-2" name="pregunta90" value="2"><label for="p90-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>91.- En un viaje largo, preferiría:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p91-0" name="pregunta91" value="2"><label for="p91-0" class="puntito"><pr>a) Leer algo serio pero interesante</pr></label>
+    <input type="radio" id="p91-1" name="pregunta91" value="1"><label for="p91-1" class="puntito"><pr>b) Indeciso</pr></label>
+    <input type="radio" id="p91-2" name="pregunta91" value="0"><label for="p91-2" class="puntito"><pr>c) Platicar con el pasajero de junto</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>92.- En una situación que puede volverse peligrosa, yo creo conveniente hacer ruido y escándalo.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p92-0" name="pregunta92" value="0"><label for="p92-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p92-1" name="pregunta92" value="1"><label for="p92-1" class="puntito"><pr>b) Indeciso</pr></label>
+    <input type="radio" id="p92-2" name="pregunta92" value="2"><label for="p92-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>93.- Si mis conocidos me tratan mal y me demuestran que les disgusto:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p93-0" name="pregunta93" value="0"><label for="p93-0" class="puntito"><pr>a) Me importa poco</pr></label>
+    <input type="radio" id="p93-1" name="pregunta93" value="1"><label for="p93-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p93-2" name="pregunta93" value="2"><label for="p93-2" class="puntito"><pr>c) Me pongo triste</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>94.- Las alabanzas y los cumplidos que me dicen, me desagradan.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p94-0" name="pregunta94" value="2"><label for="p94-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p94-1" name="pregunta94" value="1"><label for="p94-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p94-2" name="pregunta94" value="0"><label for="p94-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>95.- Me gustaría más bien tener un trabajo con:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p95-0" name="pregunta95" value="0"><label for="p95-0" class="puntito"><pr>a) Un sueldo fijo y seguro</pr></label>
+    <input type="radio" id="p95-1" name="pregunta95" value="1"><label for="p95-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p95-2" name="pregunta95" value="2"><label for="p95-2" class="puntito"><pr>c) Un sueldo bastante alto que dependiera de mi constante persuasión</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>96.- Para mantenerme informado, yo prefiero:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p96-0" name="pregunta96" value="0"><label for="p96-0" class="puntito"><pr>a) Discutir los asuntos con las personas</pr></label>
+    <input type="radio" id="p96-1" name="pregunta96" value="1"><label for="p96-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p96-2" name="pregunta96" value="2"><label for="p96-2" class="puntito"><pr>c) Leer los reportes noticiosos diarios</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>97.- Me gusta tomar parte activa en asuntos sociales, comités, etc.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p97-0" name="pregunta97" value="0"><label for="p97-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p97-1" name="pregunta97" value="1"><label for="p97-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p97-2" name="pregunta97" value="2"><label for="p97-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>98.- En el desempeño de una tarea, no estoy satisfecho hasta que no se ha realizado con atención el más mínimo detalle.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p98-0" name="pregunta98" value="2"><label for="p98-0" class="puntito"><pr>a) Cierto</pr></label>
+    <input type="radio" id="p98-1" name="pregunta98" value="1"><label for="p98-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p98-2" name="pregunta98" value="0"><label for="p98-2" class="puntito"><pr>c) Falso</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>99.- A veces pequeñas contrariedades me irritan demasiado.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p99-0" name="pregunta99" value="2"><label for="p99-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p99-1" name="pregunta99" value="1"><label for="p99-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p99-2" name="pregunta99" value="0"><label for="p99-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>100.- Yo siempre duermo profundo, nunca hablo ni camino durmiendo.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p100-0" name="pregunta100" value="0">
+    <label for="p100-0" class="puntito"><pr>a) Sí</pr></label>
+
+    <input type="radio" id="p100-1" name="pregunta100" value="1">
+    <label for="p100-1" class="puntito"><pr>b) Intermedio</pr></label>
+
+    <input type="radio" id="p100-2" name="pregunta100" value="2">
+    <label for="p100-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<button onclick="mostrarSeccion('seccion6')"><strong>Siguientes preguntas </strong></button>
+
+      
+
+    </div>
+</div>
+        
+
+
+<div id="seccion6" class="seccion">
+
+<div class="pregunta">
+  <label><strong>101.- Sería muy interesante trabajar en una empresa:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p101-0" name="pregunta101" value="2"><label for="p101-0" class="puntito"><pr>a) Hablando con los clientes</pr></label>
+    <input type="radio" id="p101-1" name="pregunta101" value="1"><label for="p101-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p101-2" name="pregunta101" value="0"><label for="p101-2" class="puntito"><pr>c) Llevando las cuentas y el archivo</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>102.- "Tamaño" es a "longitud" como "deshonestidad" es a:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p102-0" name="pregunta102" value="0"><label for="p102-0" class="puntito"><pr>a) Prisión</pr></label>
+    <input type="radio" id="p102-1" name="pregunta102" value="0"><label for="p102-1" class="puntito"><pr>b) Pecado</pr></label>
+    <input type="radio" id="p102-2" name="pregunta102" value="1"><label for="p102-2" class="puntito"><pr>c) Robo</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>103.- AB es a dc como SR es a:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p103-0" name="pregunta103" value="0"><label for="p103-0" class="puntito"><pr>a) qp</pr></label>
+    <input type="radio" id="p103-1" name="pregunta103" value="1"><label for="p103-1" class="puntito"><pr>b) pq</pr></label>
+    <input type="radio" id="p103-2" name="pregunta103" value="0"><label for="p103-2" class="puntito"><pr>c) tu</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>104.- Cuando la gente no es razonable:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p104-0" name="pregunta104" value="2"><label for="p104-0" class="puntito"><pr>a) Me quedo callado</pr></label>
+    <input type="radio" id="p104-1" name="pregunta104" value="1"><label for="p104-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p104-2" name="pregunta104" value="0"><label for="p104-2" class="puntito"><pr>c) Los desprecio</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>105.- Si alguien habla en voz alta cuando estoy escuchando música:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p105-0" name="pregunta105" value="2"><label for="p105-0" class="puntito"><pr>a) Puedo concentrarme en la música y no me molesta</pr></label>
+    <input type="radio" id="p105-1" name="pregunta105" value="1"><label for="p105-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p105-2" name="pregunta105" value="0"><label for="p105-2" class="puntito"><pr>c) Acaban con mi placer y me molesta</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>106.- Creo que soy bien descrito como:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p106-0" name="pregunta106" value="0"><label for="p106-0" class="puntito"><pr>a) Educado y tranquilo</pr></label>
+    <input type="radio" id="p106-1" name="pregunta106" value="1"><label for="p106-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p106-2" name="pregunta106" value="2"><label for="p106-2" class="puntito"><pr>c) Enérgico</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>107.- Asisto a reuniones sociales sólo cuando tengo que hacerlo.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p107-0" name="pregunta107" value="0"><label for="p107-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p107-1" name="pregunta107" value="1"><label for="p107-1" class="puntito"><pr>b) Indeciso</pr></label>
+    <input type="radio" id="p107-2" name="pregunta107" value="2"><label for="p107-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>108.- Ser precavido y esperar poco es mejor que ser optimista y esperar siempre el éxito.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p108-0" name="pregunta108" value="0"><label for="p108-0" class="puntito"><pr>a) Cierto</pr></label>
+    <input type="radio" id="p108-1" name="pregunta108" value="1"><label for="p108-1" class="puntito"><pr>b) Indeciso</pr></label>
+    <input type="radio" id="p108-2" name="pregunta108" value="2"><label for="p108-2" class="puntito"><pr>c) Falso</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>109.- Cuando pienso en las dificultades de mi trabajo:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p109-0" name="pregunta109" value="2"><label for="p109-0" class="puntito"><pr>a) Trato de planearlas anticipadamente</pr></label>
+    <input type="radio" id="p109-1" name="pregunta109" value="1"><label for="p109-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p109-2" name="pregunta109" value="0"><label for="p109-2" class="puntito"><pr>c) Supongo que podré manejarlas cuando se presenten</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>110.- Para mí, es fácil incorporarme con las personas en una reunión social.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p110-0" name="pregunta110" value="2"><label for="p110-0" class="puntito"><pr>a) Cierto</pr></label>
+    <input type="radio" id="p110-1" name="pregunta110" value="1"><label for="p110-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p110-2" name="pregunta110" value="0"><label for="p110-2" class="puntito"><pr>c) Falso</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>111.- Cuando un poco de diplomacia y persuasión son necesarias para que la gente actúe, yo generalmente soy el primero en fomentarlas.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p111-0" name="pregunta111" value="2"><label for="p111-0" class="puntito"><pr>a) Cierto</pr></label>
+    <input type="radio" id="p111-1" name="pregunta111" value="1"><label for="p111-1" class="puntito"><pr>b) Indeciso</pr></label>
+    <input type="radio" id="p111-2" name="pregunta111" value="0"><label for="p111-2" class="puntito"><pr>c) Falso</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>112.- Sería muy interesante ser:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p112-0" name="pregunta112" value="2"><label for="p112-0" class="puntito"><pr>a) Orientador vocacional de muchachos que tratan de encontrar su carrera</pr></label>
+    <input type="radio" id="p112-1" name="pregunta112" value="1"><label for="p112-1" class="puntito"><pr>b) Indeciso</pr></label>
+    <input type="radio" id="p112-2" name="pregunta112" value="0"><label for="p112-2" class="puntito"><pr>c) Ingeniero mecánico industrial</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>113.- Si estoy completamente seguro de que una persona es injusta o es egoísta, se lo digo, aunque me traiga problemas.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p113-0" name="pregunta113" value="2"><label for="p113-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p113-1" name="pregunta113" value="1"><label for="p113-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p113-2" name="pregunta113" value="0"><label for="p113-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>114.- A veces yo hago observaciones tontas en broma, sólo para que las personas se sorprendan y ver qué es lo que dicen.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p114-0" name="pregunta114" value="2"><label for="p114-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p114-1" name="pregunta114" value="1"><label for="p114-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p114-2" name="pregunta114" value="0"><label for="p114-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>115.- Me gustaría ser reportero de teatro, ópera, conciertos.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p115-0" name="pregunta115" value="2"><label for="p115-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p115-1" name="pregunta115" value="1"><label for="p115-1" class="puntito"><pr>b) Indeciso</pr></label>
+    <input type="radio" id="p115-2" name="pregunta115" value="0"><label for="p115-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>116.- Yo nunca siento la necesidad de hacer garabatos ni ponerme nervioso cuando estoy en una reunión.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p116-0" name="pregunta116" value="2"><label for="p116-0" class="puntito"><pr>a) Cierto</pr></label>
+    <input type="radio" id="p116-1" name="pregunta116" value="1"><label for="p116-1" class="puntito"><pr>b) Indeciso</pr></label>
+    <input type="radio" id="p116-2" name="pregunta116" value="0"><label for="p116-2" class="puntito"><pr>c) Falso</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>117.- Si alguien me dice algo, que sé que es falso, yo muy probablemente me diga:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p117-0" name="pregunta117" value="2"><label for="p117-0" class="puntito"><pr>a) "Él es un mentiroso"</pr></label>
+    <input type="radio" id="p117-1" name="pregunta117" value="1"><label for="p117-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p117-2" name="pregunta117" value="0"><label for="p117-2" class="puntito"><pr>c) "Aparentemente él está mal informado"</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>118.- Yo siento que me van a castigar, aun cuando no haya hecho nada malo:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p118-0" name="pregunta118" value="2"><label for="p118-0" class="puntito"><pr>a) A menudo</pr></label>
+    <input type="radio" id="p118-1" name="pregunta118" value="1"><label for="p118-1" class="puntito"><pr>b) Ocasionalmente</pr></label>
+    <input type="radio" id="p118-2" name="pregunta118" value="0"><label for="p118-2" class="puntito"><pr>c) Nunca</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>119.- La idea de que las enfermedades tienen causas tanto físicas como mentales es muy exagerada.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p119-0" name="pregunta119" value="2"><label for="p119-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p119-1" name="pregunta119" value="1"><label for="p119-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p119-2" name="pregunta119" value="0"><label for="p119-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>120.- La pompa y el esplendor de cualquier ceremonia estatal son cosas que deben conservarse.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p120-0" name="pregunta120" value="0"><label for="p120-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p120-1" name="pregunta120" value="1"><label for="p120-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p120-2" name="pregunta120" value="2"><label for="p120-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<button onclick="mostrarSeccion('seccion7')"><strong>Siguientes preguntas </strong></button>
+
+      
+
+    </div>
+</div>
+        
+
+
+<div id="seccion7" class="seccion">
+
+<div class="pregunta">
+  <label><strong>121.- Me molesta que las personas piensen que soy demasiado diferente o muy poco convencional.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p121-0" name="pregunta121" value="0"><label for="p121-0" class="puntito"><pr>a) Mucho</pr></label>
+    <input type="radio" id="p121-1" name="pregunta121" value="1"><label for="p121-1" class="puntito"><pr>b) Algo</pr></label>
+    <input type="radio" id="p121-2" name="pregunta121" value="2"><label for="p121-2" class="puntito"><pr>c) Nada</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>122.- En la elaboración de alguna cosa, más bien yo trabajaría:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p122-0" name="pregunta122" value="0"><label for="p122-0" class="puntito"><pr>a) En equipo</pr></label>
+    <input type="radio" id="p122-1" name="pregunta122" value="1"><label for="p122-1" class="puntito"><pr>b) Indeciso</pr></label>
+    <input type="radio" id="p122-2" name="pregunta122" value="2"><label for="p122-2" class="puntito"><pr>c) Por mi cuenta</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>123.- En algunos momentos me es difícil evitar un sentimiento de lástima hacia mí mismo.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p123-0" name="pregunta123" value="0"><label for="p123-0" class="puntito"><pr>a) A menudo</pr></label>
+    <input type="radio" id="p123-1" name="pregunta123" value="1"><label for="p123-1" class="puntito"><pr>b) En ocasiones</pr></label>
+    <input type="radio" id="p123-2" name="pregunta123" value="2"><label for="p123-2" class="puntito"><pr>c) Nunca</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>124.- A menudo me enojo demasiado rápido con la gente.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p124-0" name="pregunta124" value="2"><label for="p124-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p124-1" name="pregunta124" value="1"><label for="p124-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p124-2" name="pregunta124" value="0"><label for="p124-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>125.- Yo puedo cambiar viejos hábitos sin dificultad, y sin volver a ellos.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p125-0" name="pregunta125" value="0"><label for="p125-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p125-1" name="pregunta125" value="1"><label for="p125-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p125-2" name="pregunta125" value="2"><label for="p125-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>126.- Si los salarios fueran los mismos, preferiría ser:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p126-0" name="pregunta126" value="2"><label for="p126-0" class="puntito"><pr>a) Abogado</pr></label>
+    <input type="radio" id="p126-1" name="pregunta126" value="1"><label for="p126-1" class="puntito"><pr>b) Indeciso</pr></label>
+    <input type="radio" id="p126-2" name="pregunta126" value="0"><label for="p126-2" class="puntito"><pr>c) Navegante o piloto</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>127.- "Mejor" es a "peor" como "más lento" es a:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p127-0" name="pregunta127" value="0"><label for="p127-0" class="puntito"><pr>a) Rápido</pr></label>
+    <input type="radio" id="p127-1" name="pregunta127" value="0"><label for="p127-1" class="puntito"><pr>b) Óptimo</pr></label>
+    <input type="radio" id="p127-2" name="pregunta127" value="1"><label for="p127-2" class="puntito"><pr>c) Más veloz</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>128.- ¿Cuáles de las siguientes letras deben ir al final de esta lista: xooooxxoooxxx?</strong></label>
+  <div class="escala">
+    <input type="radio" id="p128-0" name="pregunta128" value="0"><label for="p128-0" class="puntito"><pr>a) oxxx</pr></label>
+    <input type="radio" id="p128-1" name="pregunta128" value="1"><label for="p128-1" class="puntito"><pr>b) ooxx</pr></label>
+    <input type="radio" id="p128-2" name="pregunta128" value="0"><label for="p128-2" class="puntito"><pr>c) xooo</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>129.- Cuando se llega la hora de algo que yo había planeado o anticipado, a veces no siento ganas de ir.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p129-0" name="pregunta129" value="0"><label for="p129-0" class="puntito"><pr>a) Cierto</pr></label>
+    <input type="radio" id="p129-1" name="pregunta129" value="1"><label for="p129-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p129-2" name="pregunta129" value="2"><label for="p129-2" class="puntito"><pr>c) Falso</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>130.- Yo puedo trabajar con cuidado en muchas cosas, sin ser molestado por las personas que hacen ruido a mi alrededor.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p130-0" name="pregunta130" value="2"><label for="p130-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p130-1" name="pregunta130" value="1"><label for="p130-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p130-2" name="pregunta130" value="0"><label for="p130-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>131.- A veces platico a personas desconocidas, cosas que me parecen importantes aunque no me las pregunten.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p131-0" name="pregunta131" value="2"><label for="p131-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p131-1" name="pregunta131" value="1"><label for="p131-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p131-2" name="pregunta131" value="0"><label for="p131-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>132.- Yo paso mucho de mi tiempo libre platicando con amigos sobre reuniones sociales en las que nos divertimos en el pasado.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p132-0" name="pregunta132" value="2"><label for="p132-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p132-1" name="pregunta132" value="1"><label for="p132-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p132-2" name="pregunta132" value="0"><label for="p132-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>133.- Me agrada hacer cosas temerarias y atrevidas nada más por gusto.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p133-0" name="pregunta133" value="2"><label for="p133-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p133-1" name="pregunta133" value="1"><label for="p133-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p133-2" name="pregunta133" value="0"><label for="p133-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>134.- La escena de un cuarto desarreglado me molesta.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p134-0" name="pregunta134" value="2"><label for="p134-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p134-1" name="pregunta134" value="1"><label for="p134-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p134-2" name="pregunta134" value="0"><label for="p134-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>135.- Me considero una persona muy sociable con la que es fácil llevarse.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p135-0" name="pregunta135" value="2"><label for="p135-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p135-1" name="pregunta135" value="1"><label for="p135-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p135-2" name="pregunta135" value="0"><label for="p135-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>136.- En mi trato social:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p136-0" name="pregunta136" value="2"><label for="p136-0" class="puntito"><pr>a) Demuestro mis emociones como quiero</pr></label>
+    <input type="radio" id="p136-1" name="pregunta136" value="1"><label for="p136-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p136-2" name="pregunta136" value="0"><label for="p136-2" class="puntito"><pr>c) Me guardo mis emociones</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>137.- Me gusta la música:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p137-0" name="pregunta137" value="0"><label for="p137-0" class="puntito"><pr>a) Alegre, ligera y animada</pr></label>
+    <input type="radio" id="p137-1" name="pregunta137" value="1"><label for="p137-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p137-2" name="pregunta137" value="2"><label for="p137-2" class="puntito"><pr>c) Emotiva y sentimental</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>138.- Yo admiro más la belleza de un hermoso poema que la belleza de un arma bien hecha.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p138-0" name="pregunta138" value="2"><label for="p138-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p138-1" name="pregunta138" value="1"><label for="p138-1" class="puntito"><pr>b) Indeciso</pr></label>
+    <input type="radio" id="p138-2" name="pregunta138" value="0"><label for="p138-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>139.- Si nadie se da cuenta de una buena observación mía:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p139-0" name="pregunta139" value="0"><label for="p139-0" class="puntito"><pr>a) No le doy importancia</pr></label>
+    <input type="radio" id="p139-1" name="pregunta139" value="1"><label for="p139-1" class="puntito"><pr>b) Indeciso</pr></label>
+    <input type="radio" id="p139-2" name="pregunta139" value="2"><label for="p139-2" class="puntito"><pr>c) Repito la frase para que la gente pueda escucharla nuevamente</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>140.- Me gustaría trabajar como vigilante con criminales que estuvieran en libertad bajo palabra.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p140-0" name="pregunta140" value="2"><label for="p140-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p140-1" name="pregunta140" value="1"><label for="p140-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p140-2" name="pregunta140" value="0"><label for="p140-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<button onclick="mostrarSeccion('seccion8')"><strong>Siguientes preguntas </strong></button>
+
+      
+
+    </div>
+</div>
+        
+
+
+<div id="seccion8" class="seccion">
+
+<div class="pregunta">
+  <label><strong>141.- Uno debe tener cuidado al mezclarse con toda clase de extraños, por el peligro de una infección.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p141-0" name="pregunta141" value="0"><label for="p141-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p141-1" name="pregunta141" value="1"><label for="p141-1" class="puntito"><pr>b) Indeciso</pr></label>
+    <input type="radio" id="p141-2" name="pregunta141" value="2"><label for="p141-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>142.- En un viaje al extranjero, yo preferiría ir en un "tour" planeado con un conductor de viajes experimentado, que planear por mí mismo los lugares que desearía visitar.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p142-0" name="pregunta142" value="2"><label for="p142-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p142-1" name="pregunta142" value="1"><label for="p142-1" class="puntito"><pr>b) Indeciso</pr></label>
+    <input type="radio" id="p142-2" name="pregunta142" value="0"><label for="p142-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>143.- Me consideran, acertadamente, como una persona trabajadora y de mediano éxito.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p143-0" name="pregunta143" value="2"><label for="p143-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p143-1" name="pregunta143" value="1"><label for="p143-1" class="puntito"><pr>b) Indeciso</pr></label>
+    <input type="radio" id="p143-2" name="pregunta143" value="0"><label for="p143-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>144.- Si las personas abusan de mi amistad, no lo resiento y lo olvido pronto.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p144-0" name="pregunta144" value="0"><label for="p144-0" class="puntito"><pr>a) Cierto</pr></label>
+    <input type="radio" id="p144-1" name="pregunta144" value="1"><label for="p144-1" class="puntito"><pr>b) Indeciso</pr></label>
+    <input type="radio" id="p144-2" name="pregunta144" value="2"><label for="p144-2" class="puntito"><pr>c) Falso</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>145.- Si se desarrolla una discusión acalorada entre los miembros de un grupo, yo:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p145-0" name="pregunta145" value="2"><label for="p145-0" class="puntito"><pr>a) Quisiera ver a un "ganador"</pr></label>
+    <input type="radio" id="p145-1" name="pregunta145" value="1"><label for="p145-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p145-2" name="pregunta145" value="0"><label for="p145-2" class="puntito"><pr>c) Desearía que se calmaran rápidamente</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>146.- Me gusta hacer mis planes yo solo, sin que nadie me interrumpa para aconsejarme.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p146-0" name="pregunta146" value="2"><label for="p146-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p146-1" name="pregunta146" value="1"><label for="p146-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p146-2" name="pregunta146" value="0"><label for="p146-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>147.- A veces dejo que mis acciones se vean influidas por mis celos.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p147-0" name="pregunta147" value="0"><label for="p147-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p147-1" name="pregunta147" value="1"><label for="p147-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p147-2" name="pregunta147" value="2"><label for="p147-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>148.- Yo creo firmemente que "el jefe pudiera no tener la razón, pero siempre tendrá la razón por ser el jefe".</strong></label>
+  <div class="escala">
+    <input type="radio" id="p148-0" name="pregunta148" value="2"><label for="p148-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p148-1" name="pregunta148" value="1"><label for="p148-1" class="puntito"><pr>b) Indeciso</pr></label>
+    <input type="radio" id="p148-2" name="pregunta148" value="0"><label for="p148-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>149.- Me pongo tenso cuando pienso en todas las cosas que me aquejan.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p149-0" name="pregunta149" value="2"><label for="p149-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p149-1" name="pregunta149" value="1"><label for="p149-1" class="puntito"><pr>b) A veces</pr></label>
+    <input type="radio" id="p149-2" name="pregunta149" value="0"><label for="p149-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>150.- No me desconcierta que la gente me grite lo que tengo que hacer cuando estoy jugando.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p150-0" name="pregunta150" value="0"><label for="p150-0" class="puntito"><pr>a) Cierto</pr></label>
+    <input type="radio" id="p150-1" name="pregunta150" value="1"><label for="p150-1" class="puntito"><pr>b) Indeciso</pr></label>
+    <input type="radio" id="p150-2" name="pregunta150" value="2"><label for="p150-2" class="puntito"><pr>c) Falso</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>151.- Preferiría la vida de:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p151-0" name="pregunta151" value="0"><label for="p151-0" class="puntito"><pr>a) Un artista</pr></label>
+    <input type="radio" id="p151-1" name="pregunta151" value="1"><label for="p151-1" class="puntito"><pr>b) Indeciso</pr></label>
+    <input type="radio" id="p151-2" name="pregunta151" value="2"><label for="p151-2" class="puntito"><pr>c) Secretario de un club social</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>152.- ¿Cuál de las siguientes palabras no corresponde a las otras dos?</strong></label>
+  <div class="escala">
+    <input type="radio" id="p152-0" name="pregunta152" value="1"><label for="p152-0" class="puntito"><pr>a) Alguno</pr></label>
+    <input type="radio" id="p152-1" name="pregunta152" value="0"><label for="p152-1" class="puntito"><pr>b) Unos</pr></label>
+    <input type="radio" id="p152-2" name="pregunta152" value="0"><label for="p152-2" class="puntito"><pr>c) Muchos</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>153.- "Llama" es a "calor" como "rosa" es a:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p153-0" name="pregunta153" value="0"><label for="p153-0" class="puntito"><pr>a) Espina</pr></label>
+    <input type="radio" id="p153-1" name="pregunta153" value="0"><label for="p153-1" class="puntito"><pr>b) Pétalo rojo</pr></label>
+    <input type="radio" id="p153-2" name="pregunta153" value="1"><label for="p153-2" class="puntito"><pr>c) Perfume</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>154.- Tengo sueños tan intensos que me inquietan cuando duermo.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p154-0" name="pregunta154" value="0"><label for="p154-0" class="puntito"><pr>a) A menudo</pr></label>
+    <input type="radio" id="p154-1" name="pregunta154" value="1"><label for="p154-1" class="puntito"><pr>b) En ocasiones</pr></label>
+    <input type="radio" id="p154-2" name="pregunta154" value="2"><label for="p154-2" class="puntito"><pr>c) Casi nunca</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>155.- Aunque las probabilidades de que algo tenga éxito estén completamente en contra, sigo pensando en aceptar el riesgo.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p155-0" name="pregunta155" value="2"><label for="p155-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p155-1" name="pregunta155" value="1"><label for="p155-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p155-2" name="pregunta155" value="0"><label for="p155-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>156.- Me agrada saber bien lo que el grupo tiene que hacer para que así sea yo el que manda.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p156-0" name="pregunta156" value="2"><label for="p156-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p156-1" name="pregunta156" value="1"><label for="p156-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p156-2" name="pregunta156" value="0"><label for="p156-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>157.- Preferiría vestirme sencilla y correctamente, y no con un estilo peculiar y llamativo.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p157-0" name="pregunta157" value="0"><label for="p157-0" class="puntito"><pr>a) Cierto</pr></label>
+    <input type="radio" id="p157-1" name="pregunta157" value="1"><label for="p157-1" class="puntito"><pr>b) Indeciso</pr></label>
+    <input type="radio" id="p157-2" name="pregunta157" value="2"><label for="p157-2" class="puntito"><pr>c) Falso</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>158.- Me llama más la atención pasar una tarde con un pasatiempo tranquilo que en una fiesta animada.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p158-0" name="pregunta158" value="0"><label for="p158-0" class="puntito"><pr>a) Cierto</pr></label>
+    <input type="radio" id="p158-1" name="pregunta158" value="1"><label for="p158-1" class="puntito"><pr>b) Indeciso</pr></label>
+    <input type="radio" id="p158-2" name="pregunta158" value="2"><label for="p158-2" class="puntito"><pr>c) Falso</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>159.- No hago caso a las sugerencias bien intencionadas de los demás, aunque pienso que debería.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p159-0" name="pregunta159" value="0"><label for="p159-0" class="puntito"><pr>a) En ocasiones</pr></label>
+    <input type="radio" id="p159-1" name="pregunta159" value="1"><label for="p159-1" class="puntito"><pr>b) Casi nunca</pr></label>
+    <input type="radio" id="p159-2" name="pregunta159" value="2"><label for="p159-2" class="puntito"><pr>c) Nunca</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>160.- Siempre mi criterio para cualquier decisión se basa en los principios del bien y el mal.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p160-0" name="pregunta160" value="2"><label for="p160-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p160-1" name="pregunta160" value="1"><label for="p160-1" class="puntito"><pr>b) Indeciso</pr></label>
+    <input type="radio" id="p160-2" name="pregunta160" value="0"><label for="p160-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<button onclick="mostrarSeccion('seccion9')"><strong>Siguientes preguntas </strong></button>
+
+      
+
+    </div>
+</div>
+        
+
+
+<div id="seccion9" class="seccion">
+
+<div class="pregunta">
+  <label><strong>161.- Me disgusta un poco que un grupo me observe cuando trabajo.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p161-0" name="pregunta161" value="0"><label for="p161-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p161-1" name="pregunta161" value="1"><label for="p161-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p161-2" name="pregunta161" value="2"><label for="p161-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>162.- A veces es necesario usar la fuerza.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p162-0" name="pregunta162" value="0"><label for="p162-0" class="puntito"><pr>a) Cierto</pr></label>
+    <input type="radio" id="p162-1" name="pregunta162" value="1"><label for="p162-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p162-2" name="pregunta162" value="2"><label for="p162-2" class="puntito"><pr>c) Falso</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>163.- En la escuela prefiero (o preferí):</strong></label>
+  <div class="escala">
+    <input type="radio" id="p163-0" name="pregunta163" value="2"><label for="p163-0" class="puntito"><pr>a) Español y Literatura</pr></label>
+    <input type="radio" id="p163-1" name="pregunta163" value="1"><label for="p163-1" class="puntito"><pr>b) Indeciso</pr></label>
+    <input type="radio" id="p163-2" name="pregunta163" value="0"><label for="p163-2" class="puntito"><pr>c) Aritmética y matemáticas</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>164.- A veces me causa problemas que la gente hable mal de mí a mis espaldas.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p164-0" name="pregunta164" value="2"><label for="p164-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p164-1" name="pregunta164" value="1"><label for="p164-1" class="puntito"><pr>b) Indeciso</pr></label>
+    <input type="radio" id="p164-2" name="pregunta164" value="0"><label for="p164-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>165.- Platicar con la gente convencional, común y corriente:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p165-0" name="pregunta165" value="0"><label for="p165-0" class="puntito"><pr>a) Es a menudo interesante e importante</pr></label>
+    <input type="radio" id="p165-1" name="pregunta165" value="1"><label for="p165-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p165-2" name="pregunta165" value="2"><label for="p165-2" class="puntito"><pr>c) Me molesta porque dicen cosas tontas</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>166.- Algunas cosas me enojan tanto que prefiero no hablar de ellas.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p166-0" name="pregunta166" value="0"><label for="p166-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p166-1" name="pregunta166" value="1"><label for="p166-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p166-2" name="pregunta166" value="2"><label for="p166-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>167.- Es muy importante en la educación:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p167-0" name="pregunta167" value="2"><label for="p167-0" class="puntito"><pr>a) Dar suficiente afecto a los niños</pr></label>
+    <input type="radio" id="p167-1" name="pregunta167" value="1"><label for="p167-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p167-2" name="pregunta167" value="0"><label for="p167-2" class="puntito"><pr>c) Que los niños aprendan hábitos convenientes</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>168.- La gente me considera una persona estable ante las altas y bajas de la vida.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p168-0" name="pregunta168" value="0"><label for="p168-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p168-1" name="pregunta168" value="1"><label for="p168-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p168-2" name="pregunta168" value="2"><label for="p168-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>169.- Pienso que la sociedad debe crear nuevas costumbres y eliminar viejas tradiciones.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p169-0" name="pregunta169" value="2"><label for="p169-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p169-1" name="pregunta169" value="1"><label for="p169-1" class="puntito"><pr>b) Indeciso</pr></label>
+    <input type="radio" id="p169-2" name="pregunta169" value="0"><label for="p169-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>170.- Yo pienso que en el mundo actual es más importante resolver:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p170-0" name="pregunta170" value="0"><label for="p170-0" class="puntito"><pr>a) Los asuntos sobre moralidad</pr></label>
+    <input type="radio" id="p170-1" name="pregunta170" value="1"><label for="p170-1" class="puntito"><pr>b) Indeciso</pr></label>
+    <input type="radio" id="p170-2" name="pregunta170" value="2"><label for="p170-2" class="puntito"><pr>c) Las dificultades políticas</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>171.- Yo aprendo mejor:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p171-0" name="pregunta171" value="2"><label for="p171-0" class="puntito"><pr>a) Leyendo un libro bien escrito</pr></label>
+    <input type="radio" id="p171-1" name="pregunta171" value="1"><label for="p171-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p171-2" name="pregunta171" value="0"><label for="p171-2" class="puntito"><pr>c) Participando en una discusión de grupo</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>172.- Prefiero guiarme yo mismo en lugar de actuar según las reglas aprobadas.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p172-0" name="pregunta172" value="0"><label for="p172-0" class="puntito"><pr>a) Cierto</pr></label>
+    <input type="radio" id="p172-1" name="pregunta172" value="1"><label for="p172-1" class="puntito"><pr>b) Indeciso</pr></label>
+    <input type="radio" id="p172-2" name="pregunta172" value="2"><label for="p172-2" class="puntito"><pr>c) Falso</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>173.- Prefiero esperar hasta que estoy seguro que es correcto lo que pienso decir, antes de exponer mis razones.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p173-0" name="pregunta173" value="2"><label for="p173-0" class="puntito"><pr>a) Siempre</pr></label>
+    <input type="radio" id="p173-1" name="pregunta173" value="1"><label for="p173-1" class="puntito"><pr>b) En general</pr></label>
+    <input type="radio" id="p173-2" name="pregunta173" value="0"><label for="p173-2" class="puntito"><pr>c) Sólo si es posible</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>174.- Algunas cosas que no tienen importancia, "me ponen los nervios de punta".</strong></label>
+  <div class="escala">
+    <input type="radio" id="p174-0" name="pregunta174" value="2"><label for="p174-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p174-1" name="pregunta174" value="1"><label for="p174-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p174-2" name="pregunta174" value="0"><label for="p174-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>175.- Pocas veces digo cosas que pienso sin reflexionar y que después tengo que lamentar grandemente.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p175-0" name="pregunta175" value="0"><label for="p175-0" class="puntito"><pr>a) Cierto</pr></label>
+    <input type="radio" id="p175-1" name="pregunta175" value="1"><label for="p175-1" class="puntito"><pr>b) Indeciso</pr></label>
+    <input type="radio" id="p175-2" name="pregunta175" value="2"><label for="p175-2" class="puntito"><pr>c) Falso</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>176.- Si me pidieran que trabajara en una obra de caridad:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p176-0" name="pregunta176" value="2"><label for="p176-0" class="puntito"><pr>a) Aceptaría</pr></label>
+    <input type="radio" id="p176-1" name="pregunta176" value="1"><label for="p176-1" class="puntito"><pr>b) Indeciso</pr></label>
+    <input type="radio" id="p176-2" name="pregunta176" value="0"><label for="p176-2" class="puntito"><pr>c) Diría con cortesía que estoy ocupado</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>177.- ¿Cuál de las siguientes palabras es distinta a las otras dos?</strong></label>
+  <div class="escala">
+    <input type="radio" id="p177-0" name="pregunta177" value="1"><label for="p177-0" class="puntito"><pr>a) Ancho</pr></label>
+    <input type="radio" id="p177-1" name="pregunta177" value="0"><label for="p177-1" class="puntito"><pr>b) Zig-zag</pr></label>
+    <input type="radio" id="p177-2" name="pregunta177" value="0"><label for="p177-2" class="puntito"><pr>c) Derecho</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>178.- "Pronto" es a "nunca", como "cerca" es a:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p178-0" name="pregunta178" value="1"><label for="p178-0" class="puntito"><pr>a) Nada</pr></label>
+    <input type="radio" id="p178-1" name="pregunta178" value="0"><label for="p178-1" class="puntito"><pr>b) Lejos</pr></label>
+    <input type="radio" id="p178-2" name="pregunta178" value="0"><label for="p178-2" class="puntito"><pr>c) Fuera</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>179.- Cuando cometo una torpeza social, yo puedo olvidarla pronto.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p179-0" name="pregunta179" value="2"><label for="p179-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p179-1" name="pregunta179" value="1"><label for="p179-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p179-2" name="pregunta179" value="0"><label for="p179-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>180.- Me reconocen como un "hombre de ideas".</strong></label>
+  <div class="escala">
+    <input type="radio" id="p180-0" name="pregunta180" value="2"><label for="p180-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p180-1" name="pregunta180" value="1"><label for="p180-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p180-2" name="pregunta180" value="0"><label for="p180-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>181.- Yo creo que me muestro más:</strong></label>
+  <div class="escala">
+    <input type="radio" id="p181-0" name="pregunta181" value="2"><label for="p181-0" class="puntito"><pr>a) Animado en reuniones de crítica y propuesta</pr></label>
+    <input type="radio" id="p181-1" name="pregunta181" value="1"><label for="p181-1" class="puntito"><pr>b) Indeciso</pr></label>
+    <input type="radio" id="p181-2" name="pregunta181" value="0"><label for="p181-2" class="puntito"><pr>c) Tolerante a los deseos de otras personas</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>182.- Me consideran como una persona muy entusiasta.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p182-0" name="pregunta182" value="2"><label for="p182-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p182-1" name="pregunta182" value="1"><label for="p182-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p182-2" name="pregunta182" value="0"><label for="p182-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>183.- Prefiero un trabajo con variedad, viajes y cambios aunque tenga riesgos.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p183-0" name="pregunta183" value="2"><label for="p183-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p183-1" name="pregunta183" value="1"><label for="p183-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p183-2" name="pregunta183" value="0"><label for="p183-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>184.- Soy una persona bastante estricta que insiste siempre en hacer las cosas tan correctamente como sea posible.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p184-0" name="pregunta184" value="2"><label for="p184-0" class="puntito"><pr>a) Cierto</pr></label>
+    <input type="radio" id="p184-1" name="pregunta184" value="1"><label for="p184-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p184-2" name="pregunta184" value="0"><label for="p184-2" class="puntito"><pr>c) Falso</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>185.- Me agradan los trabajos que requieren concentración y habilidades precisas.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p185-0" name="pregunta185" value="2"><label for="p185-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p185-1" name="pregunta185" value="1"><label for="p185-1" class="puntito"><pr>b) Intermedio</pr></label>
+    <input type="radio" id="p185-2" name="pregunta185" value="0"><label for="p185-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>186.- Me considero un tipo enérgico que se mantiene activo.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p186-0" name="pregunta186" value="2"><label for="p186-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p186-1" name="pregunta186" value="1"><label for="p186-1" class="puntito"><pr>b) Indeciso</pr></label>
+    <input type="radio" id="p186-2" name="pregunta186" value="0"><label for="p186-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label><strong>187.- Estoy seguro de haber contestado correctamente, y de no haber dejado ninguna pregunta sin contestar.</strong></label>
+  <div class="escala">
+    <input type="radio" id="p187-0" name="pregunta187" value="2"><label for="p187-0" class="puntito"><pr>a) Sí</pr></label>
+    <input type="radio" id="p187-1" name="pregunta187" value="1"><label for="p187-1" class="puntito"><pr>b) Indeciso</pr></label>
+    <input type="radio" id="p187-2" name="pregunta187" value="0"><label for="p187-2" class="puntito"><pr>c) No</pr></label>
+  </div>
+</div>
+
+<!-- PREGUNTAS -->
+
+<button onclick="mostrarSeccion('FINAL');"> 
+<strong>TERMINAR</strong> </button> 
+</div>	
+</div>
+<div id="FINAL" class="seccion">
+<button onclick="mostrarSeccion('resultado'); resultadosparciales();"> 
+<strong>Resultados por pregunta</strong> </button>
+
+<button onclick="mostrarSeccion('resultado'); mostrarResultadosFinal();"> 
+<strong>Resumen de resultados</strong> </button>
+
+</div>
+<!-- Sección de resultados --> 
+<div id="resultado" class="seccion">
+
+
+
+<button onclick="mostrarSeccion('resultado'); resultadosparciales();"> 
+<strong>Resultados por pregunta</strong> </button>
+
+<button onclick="mostrarSeccion('resultado'); mostrarResultadosFinal();"> 
+<strong>Resumen de resultados</strong> </button>
+
+
+</div>
+
+<script>
+   function mostrarSeccion(id) {
+      // Oculta todas las secciones
+      var secciones = document.querySelectorAll('.seccion');
+window.scrollTo(0, 0);      
+secciones.forEach(function(seccion) {
+        seccion.classList.remove('activa');
+      });
+
+      // Muestra la sección seleccionada
+      var seccionActiva = document.getElementById(id);
+      seccionActiva.classList.add('activa');
+    }
+
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+function obtenerLetra(valor) {
+  if (valor == 2) return "a";
+  if (valor == 1) return "b";
+  if (valor == 0) return "c";
+  return "-";
+}
+
+function construirTablaFactor(nombre, preguntas) {
+
+  let total = 0;
+  let filas = "";
+
+  preguntas.forEach(num => {
+    const seleccion = document.querySelector(`input[name="pregunta${num}"]:checked`);
+
+    if (seleccion) {
+      const valor = parseInt(seleccion.value);
+      const letra = obtenerLetra(valor);
+      total += valor;
+
+      filas += `
+        <tr>
+          <td>${num}</td>
+          <td>${letra}</td>
+          <td>${valor}</td>
+        </tr>
+      `;
+    } else {
+      filas += `
+        <tr>
+          <td>${num}</td>
+          <td>No contestada</td>
+          <td>0</td>
+        </tr>
+      `;
+    }
+  });
+
+  return `
+    <h2>${nombre}</h2>
+    <table border="1" cellpadding="8" style="border-collapse: collapse; margin-bottom:40px;">
+      <thead>
+        <tr>
+          <th>No. Pregunta</th>
+          <th>Respuesta dada</th>
+          <th>Puntaje</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${filas}
+        <tr>
+          <td colspan="2"><strong>Total</strong></td>
+          <td><strong>${total}</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  `;
+}
+function resultadoFactorA() {
+  const preguntasA = [3, 26, 27, 51, 52, 76, 101, 126, 151, 176];
+  return construirTablaFactor("Factor A: Expresividad emocional", preguntasA);
+}
+
+function resultadoFactorB() {
+  const preguntasB = [28, 53, 54, 77, 78, 102, 103, 127, 128, 152, 153, 177, 178];
+  return construirTablaFactor("Factor B: Inteligencia", preguntasB);
+}
+
+function resultadoFactorC() {
+  const preguntasC = [4, 5, 29, 30, 55, 79, 80, 104, 105, 129, 130, 154, 179];
+  return construirTablaFactor("Factor C: Fuerza del yo", preguntasC);
+}
+
+function resultadoFactorE() {
+  const preguntasE = [6, 7, 31, 32, 56, 57, 81, 106, 131, 155, 156, 180, 181];
+  return construirTablaFactor("Factor E: Dominancia", preguntasE);
+}
+
+function resultadoFactorF() {
+  const preguntasF = [8, 33, 58, 82, 83, 107, 108, 132, 133, 157, 158, 182, 183];
+  return construirTablaFactor("Factor F: Impulsividad", preguntasF);
+}
+
+function resultadoFactorG() {
+  const preguntasG = [9, 34, 59, 84, 109, 134, 159, 160, 184, 185];
+  return construirTablaFactor("Factor G: Lealtad grupal", preguntasG);
+}
+
+function resultadoFactorH() {
+  const preguntasH = [10, 35, 36, 60, 61, 85, 86, 110, 111, 135, 136, 161, 186];
+  return construirTablaFactor("Factor H: Actitud situacional", preguntasH);
+}
+
+function resultadoFactorI() {
+  const preguntasI = [11, 12, 37, 62, 87, 112, 137, 138, 162, 163];
+  return construirTablaFactor("Factor I: Emotividad", preguntasI);
+}
+
+function resultadoFactorL() {
+  const preguntasL = [13, 38, 63, 64, 88, 89, 113, 114, 139, 164];
+  return construirTablaFactor("Factor L: Credibilidad", preguntasL);
+}
+
+function resultadoFactorM() {
+  const preguntasM = [14, 15, 39, 40, 65, 90, 91, 115, 116, 140, 141, 165, 166];
+  return construirTablaFactor("Factor M: Actitud cognitiva", preguntasM);
+}
+
+function resultadoFactorN() {
+  const preguntasN = [16, 17, 41, 42, 66, 67, 92, 117, 142, 167];
+  return construirTablaFactor("Factor N: Sutileza", preguntasN);
+}
+
+function resultadoFactorQ1() {
+  const preguntasQ1 = [20, 21, 45, 46, 70, 95, 120, 145, 169, 170];
+  return construirTablaFactor("Factor Q1: Posición social", preguntasQ1);
+}
+
+function resultadoFactorQ2() {
+  const preguntasQ2 = [22, 47, 71, 72, 96, 97, 121, 122, 146, 171];
+  return construirTablaFactor("Factor Q2: Certeza individual", preguntasQ2);
+}
+
+function resultadoFactorQ3() {
+  const preguntasQ3 = [23, 24, 48, 73, 98, 123, 147, 148, 172, 173];
+  return construirTablaFactor("Factor Q3: Autoestima", preguntasQ3);
+}
+
+function resultadoFactorQ4() {
+  const preguntasQ4 = [25, 49, 50, 74, 75, 99, 100, 124, 125, 149, 150, 174, 175];
+  return construirTablaFactor("Factor Q4: Estado de ansiedad", preguntasQ4);
+}
+
+function resultadosparciales(){
+  const datos = obtenerDatosGenerales();
+
+  // Mostrar la sección resultado
+  mostrarSeccion('resultado');
+
+  // Construir contenido parcial
+  document.getElementById("resultado").innerHTML = `
+    <div style="text-align:center;">
+      
+      ${resultadoFactorA()}
+      ${resultadoFactorB()}
+      ${resultadoFactorC()}
+      ${resultadoFactorE()}
+      ${resultadoFactorF()}
+      ${resultadoFactorG()}
+      ${resultadoFactorH()}
+      ${resultadoFactorI()}
+      ${resultadoFactorL()}
+      ${resultadoFactorM()}
+      ${resultadoFactorN()}
+      ${resultadoFactorQ1()}
+      ${resultadoFactorQ2()}
+      ${resultadoFactorQ3()}
+      ${resultadoFactorQ4()}
+
+      <div style="
+        margin-top:50px;
+        padding:20px;
+        border-top:2px solid black;
+        font-size:16px;
+      ">
+        <p><strong>Nombre del evaluado:</strong> ${datos.nombre}</p>
+        <p><strong>Fecha de evaluación:</strong> ${datos.fecha}</p>
+        <p><strong>Carrera Aspirada:</strong> ${datos.carreraaspirante}</p>
+      </div>
+<button onclick="mostrarSeccion('resultado'); mostrarResultadosFinal();"> 
+<strong>Resumen de Resultados</strong> </button>
+
+      
+      <button onclick="imprimirResultados()" 
+        style="
+          margin-top:30px;
+          padding:10px 20px;
+          font-size:16px;
+          background:black;
+          color:white;
+          border:none;
+          cursor:pointer;
+        ">
+        Imprimir / Guardar en PDF
+      </button>
+
+    </div>
+  `;
+}
+
+
+function mostrarResultadosFinal() {
+
+  const datos = obtenerDatosGenerales();
+
+  document.getElementById("resultado").innerHTML = `
+    <div style="text-align:center;">
+      
+      
+      ${construirPerfilEsten()}
+
+      <div style="
+        margin-top:50px;
+        padding:20px;
+        border-top:2px solid black;
+        font-size:16px;
+      ">
+        <p><strong>Nombre del evaluado:</strong> ${datos.nombre}</p>
+        <p><strong>Fecha de evaluación:</strong> ${datos.fecha}</p>
+        <p><strong>Carrera Aspirada:</strong> ${datos.carreraaspirante}</p>
+        <p><strong>Código:</strong> ${datos.codigo}</p>
+
+      </div>
+      <button onclick="mostrarSeccion('resultado'); resultadosparciales();"> 
+<strong>Resultados por pregunta</strong> </button>
+      <button onclick="imprimirResultados()" 
+        style="
+          margin-top:30px;
+          padding:10px 20px;
+          font-size:16px;
+          background:black;
+          color:white;
+          border:none;
+          cursor:pointer;
+        ">
+        Imprimir / Guardar en PDF
+      </button>
+
+    </div>
+  `;
+
+  mostrarSeccion('resultado');
+}
+
+
+function convertirAEsten(bruto, maximo) {
+  let esten = Math.round((bruto / maximo) * 10);
+
+  if (esten < 1) esten = 1;
+  if (esten > 10) esten = 10;
+
+  return esten;
+}
+
+function construirPerfilEsten() {
+
+const factores = [
+  { nombre: "A", preguntas: [3,26,27,51,52,76,101,126,151,176],
+    alta: "Expresivo, afectuoso, complaciente, participante. (Sociabilidad)",
+    baja: "Reservado, discreto, crítico, apartado, inflexible. (Soliloquia)" },
+
+  { nombre: "B", preguntas: [28,53,54,77,78,102,103,127,128,152,153,177,178],
+    alta: "Más inteligente, pensamiento abstracto, brillante. (Alta capacidad mental escolar)",
+    baja: "Menos inteligente, pensamiento concreto. (Baja capacidad mental escolar)" },
+
+  { nombre: "C", preguntas: [4,5,29,30,55,79,80,104,105,129,130,154,179],
+    alta: "Emocionalmente estable, maduro, se enfrenta a la realidad. (Fuerte superior del yo)",
+    baja: "Afectado por sentimientos, menor estabilidad emocional, perturbable. (Debilidad del yo)" },
+
+  { nombre: "E", preguntas: [6,7,31,32,56,57,81,106,131,155,156,180,181],
+    alta: "Afirmativo, agresivo, terco, competitivo. (Dominante)",
+    baja: "Sumiso, indulgente, obediente, dócil, servicial. (Sumisión)" },
+
+  { nombre: "F", preguntas: [8,33,58,82,83,107,108,132,133,157,158,182,183],
+    alta: "Despreocupado, entusiasta. (Impetuosidad)",
+    baja: "Sobrio, taciturno, serio. (Retraimiento)" },
+
+  { nombre: "G", preguntas: [9,34,59,84,109,134,159,160,184,185],
+    alta: "Escrupuloso, persistente, moralista, juicioso. (Superyó fuerte)",
+    baja: "Activo, desacata las reglas. (Superyó débil)" },
+
+  { nombre: "H", preguntas: [10,35,36,60,61,85,86,110,111,135,136,161,186],
+    alta: "Aventurado, desinhibido, gusto por conocer gente. (Audacia)",
+    baja: "Recatado, tímido, reprimido. (Timidez)" },
+
+  { nombre: "I", preguntas: [11,12,37,62,87,112,137,138,162,163],
+    alta: "Afectuoso, sensitivo, dependiente, sobreprotegido. (Sensibilidad emocional)",
+    baja: "Calculador, confiado en sí mismo, realista. (Severidad)" },
+
+  { nombre: "L", preguntas: [13,38,63,64,88,89,113,114,139,164],
+    alta: "Desconfiado, suspicaz. (Desconfianza)",
+    baja: "Confiado, acepta condiciones. (Confianza)" },
+
+  { nombre: "M", preguntas: [14,15,39,40,65,90,91,115,116,140,141,165,166],
+    alta: "Imaginativo, bohemio, distraído. (Subjetividad)",
+    baja: "Práctico, tiene preocupaciones reales. (Objetividad)" },
+
+  { nombre: "N", preguntas: [16,17,41,42,66,67,92,117,142,167],
+    alta: "Astuto, cultivado, socialmente consciente. (Astucia)",
+    baja: "Ingenuo, sin pretensiones, sincero pero socialmente torpe. (Ingenuidad)" },
+
+  { nombre: "O", preguntas: [18,19,43,44,68,69,93,94,118,119,143,144,168],
+    alta: "Aprensivo, autorrecriminante, inseguro, preocupado. (Propensión a la culpabilidad)",
+    baja: "Seguro de sí mismo, apacible, seguro, complaciente, sereno. (Adecuación sereno)" },
+
+  { nombre: "Q1", preguntas: [20,21,45,46,70,95,120,145,169,170],
+    alta: "Experimentador, liberal, pensamiento libre. (Radicalismo)",
+    baja: "Conservador, respetuoso de las ideas establecidas. (Conservadurismo)" },
+
+  { nombre: "Q2", preguntas: [22,47,71,72,96,97,121,122,146,171],
+    alta: "Autosuficiente, rico en recursos, prefiere sus propias decisiones. (Autosuficiencia)",
+    baja: "Dependiente del grupo, se 'adhiere', y es un seguidor ejemplar. (Dependencia grupal)" },
+
+  { nombre: "Q3", preguntas: [23,24,48,73,98,123,147,148,172,173],
+    alta: "Controlado, firme fuerza de voluntad, escrupuloso socialmente, compulsivo. (Control)",
+    baja: "Incontrolado, flojo, sigue sus propios impulsos, indiferente a las reglas. (Indiferencia)" },
+
+  { nombre: "Q4", preguntas: [25,49,50,74,75,99,100,124,125,149,150,174,175],
+    alta: "Tenso, frustrado, impulsivo, sobreexcitado. (Tensión)",
+    baja: "Relajado, tranquilo, no frustrado, sereno. (Tranquilidad)" }
+];
+
+
+  function convertirAEsten(bruto, maximo) {
+    let esten = Math.round((bruto / maximo) * 10);
+    if (esten < 1) esten = 1;
+    if (esten > 10) esten = 10;
+    return esten;
+  }
+
+  let filas = "";
+
+  factores.forEach(f => {
+
+    let total = 0;
+
+    f.preguntas.forEach(num => {
+      const seleccion = document.querySelector(`input[name="pregunta${num}"]:checked`);
+      if (seleccion) total += parseInt(seleccion.value);
+    });
+
+    const maximo = f.preguntas.length * 2;
+    const esten = convertirAEsten(total, maximo);
+    const estandar = esten; // calificación estándar = esten
+
+ let escala = "";
+for (let i = 1; i <= 10; i++) {
+  if (i === 6) {
+    // Insertar el nombre del factor justo antes de la columna 6
+    escala += `
+      <td style="
+        width:40px;
+        text-align:center;
+        font-weight:bold;
+        background:#f0f0f0;
+      ">
+        ${f.nombre}
+      </td>
+    `;
+  }
+  escala += `
+    <td style="
+      width:25px;
+      height:25px;
+      border:1px solid #000;
+      ${i === esten ? 'background:black;' : ''}
+    "></td>
+  `;
+}
+
+
+   filas += `
+  <tr>
+    <td><b>${f.nombre}</b></td>
+    <td>${total}</td>
+    <td>${esten}</td>
+    <td>${estandar}</td>
+    <td style="text-align:left; padding:5px; font-size:13px;">
+      ${f.baja}
+    </td>
+    ${escala}
+    <td style="text-align:left; padding:5px; font-size:13px;">
+      ${f.alta}
+    </td>
+  </tr>
+`;
+
+  });
+
+  return `
+    <h2 style="margin-top:40px;">Perfil en Estenes</h2>
+    <table style="border-collapse:collapse; margin:auto; text-align:center; font-size:14px;">
+<thead>
+  <tr>
+    <th>Factor</th>
+    <th>Bruto</th>
+    <th>Esten</th>
+    <th>Estándar</th>
+    <th>Baja puntuación - Descripción</th>
+    <th>1</th>
+    <th>2</th>
+    <th>3</th>
+    <th>4</th>
+    <th>5</th>
+    <th>Factor</th>
+    <th>6</th>
+    <th>7</th>
+    <th>8</th>
+    <th>9</th>
+    <th>10</th>
+    <th>Alta puntuación - Descripción</th>
+  </tr>
+</thead>
+
+
+      <tbody>
+        ${filas}
+      </tbody>
+    </table>
+  `;
+}
+
+function obtenerDatosGenerales() {
+  const nombre = document.getElementById("nombreEvaluado").value;
+  const fecha = document.getElementById("fechaEvaluacion").value;
+  const carreraaspirante = document.getElementById("nombreCarrera").value;
+
+  // Generar iniciales
+  let iniciales = "-";
+  if (nombre) {
+    iniciales = nombre
+      .split(" ")
+      .map(p => p.charAt(0).toUpperCase())
+      .join("");
+  }
+
+  // Construir código
+  let codigo = `${iniciales}-${fecha}-${carreraaspirante}`;
+
+  return {
+    nombre,
+    fecha,
+    carreraaspirante,
+    codigo
+  };
+}
+
+
+function procesarDatos() {
+  
+  const nombre = document.getElementById("nombreEvaluado").value;
+  const fecha = document.getElementById("fechaEvaluacion").value;
+  const carreraaspirante = document.getElementById("nombreCarrera").value;
+
+  // Generar iniciales del nombre
+  let iniciales = "-";
+  if (nombre) {
+    iniciales = nombre
+      .split(" ")
+      .map(p => p.charAt(0).toUpperCase())
+      .join("");
+  }
+
+  // Construir código
+  let codigo = `${iniciales}-${fecha}-${carreraaspirante}`;
+
+  // Mostrar resultados en pantalla
+  document.getElementById("inicialesFinal").textContent = iniciales;
+  document.getElementById("fechaFinal").textContent = fecha || "-";
+  document.getElementById("AspiranteFinal").textContent = carreraaspirante || "-";
+  document.getElementById("codigoFinal").textContent = codigo || "-";
+}
+
+
+function imprimirResultados() {
+  const datos = obtenerDatosGenerales();
+  const contenido = document.getElementById("resultado").innerHTML;
+
+  const ventana = window.open('', '', 'height=800,width=1000');
+
+  ventana.document.write(`
+    <html>
+      <head>
+        <title>${datos.codigo}</title>
+        <style>
+          body { font-family: Arial; padding: 20px; }
+          table { border-collapse: collapse; width: 100%; }
+          th, td { border: 1px solid black; padding: 5px; text-align: center; }
+          th { background: #eee; }
+        </style>
+      </head>
+      <body>
+        <h2 style="text-align:center;">${datos.codigo}</h2>
+        ${contenido}
+      </body>
+    </html>
+  `);
+
+  ventana.document.close();
+  ventana.focus();
+  ventana.print();
+}
+
+
+
+function generarCasoPrueba() {
+  // Simular respuestas para 186 preguntas (según tu test)
+  for (let i = 1; i <= 186; i++) {
+    // Crear un input ficticio marcado como si fuera la respuesta
+    let valor = Math.floor(Math.random() * 3); // 0, 1 o 2
+    let input = document.querySelector(`input[name="pregunta${i}"][value="${valor}"]`);
+    if (input) {
+      input.checked = true;
+    }
+  }
+}
+
+
+
+</script>
+
+</body>
+</html>

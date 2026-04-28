@@ -1,0 +1,3527 @@
+<!DOCTYPE html>
+<html lang="es">
+<!-- TODO tu contenido HTML arriba -->
+<div id="seccionFinalResultados" style="margin-top:40px;">
+
+
+</body>
+
+<head>
+    <meta charset="UTF-8">
+    <title>TERMAN</title>
+
+    <style>
+
+
+  /* Encabezado columna 1 */
+  #tablaResultados th:first-child {
+    background-color: #101d61;
+    color: white;
+  }
+
+  /* Encabezado columna 2 */
+  #tablaResultados th:nth-child(2) {
+    background-color: #d0112b;
+    color: white;
+  }
+
+  /* Encabezado columna 1 */
+  #tablaResultadosFinal th:first-child {
+    background-color: #101d61;
+    color: white;
+  }
+  /* Encabezado columna 2 */
+  #tablaResultadosFinal th:nth-child() {
+    background-color: #d0112b;
+    color: white;
+  }
+
+
+  .seccion {
+    display: none; /* Oculta todas las secciones por defecto */
+    padding: 20px;
+    border: 1px solid #ccc;
+    margin-bottom: 20px;
+  }
+  .seccion.activa {
+    display: block; /* Muestra la sección activa */
+  }
+       body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, comic-sans;
+    	}
+        .pregunta {
+            margin: 5px 0;
+        }
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+            padding: 5px;
+            text-align: center;
+        }
+        table {
+            margin-bottom: 20px;
+        }
+    .bloque {
+        border: 1px solid #ccc;
+        padding: 10px;
+        margin-bottom: 20px;
+        border-radius: 10px;
+        background-color: #ffffff;
+    }
+    .pregunta {
+        margin-bottom: 8px;
+	      background-color: #ffffff;
+        font-weight:bold;
+    }
+.seccion {
+      display: none;
+      padding: 40px 20px;
+      text-align: left;
+    }
+/*ADD*/
+
+  #tablaResultados {
+    margin-left: auto;
+    margin-right: auto;
+    border-collapse: collapse;
+    text-align: center;
+    border: 1px solid #ccc; /* opcional para borde */
+  }
+
+  #tablaResultados th, #tablaResultados td {
+    padding: 8px 12px;
+    border: 1px solid #ccc; /* opcional para borde */
+  }
+
+  #tablaResultadosFinal {
+    margin-left: auto;
+    margin-right: auto;
+    border-collapse: collapse;
+    text-align: center;
+    border: 1px solid #ccc; /* opcional para borde */
+  }
+
+  #tablaResultadosFinal th, #tablaResultados td {
+    padding: 8px 12px;
+    border: 1px solid #ccc; /* opcional para borde */
+  }
+
+.escala-con-labels {
+  text-align: center;
+  margin-bottom: 20px;
+}
+    .escala {
+    display: flex;
+    justify-content: left; /*left o center para las respuestas*/
+    gap: 15px;
+    margin-top: 10px;
+    flex-wrap: wrap; 
+  }
+
+  .puntito {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 4px;
+    background: #D3D3D3;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: lighter;
+    min-width: 40px; 
+    text-align: center;
+  }
+
+
+  input[type="radio"]:checked + .puntito {
+    background: #3C6996; 
+    color: white; /* Cambiamos la letra a blanco para que resalte */
+    box-shadow: 0 0 5px #3574BA;
+  }
+    
+
+  .puntito:hover {
+    background: #99CAEA;
+  }
+
+
+h1 {
+  font-size: 4rem;
+  color: #FFFFFF; /*COlor de letra */
+  margin-bottom: 20px;
+  background-color: #101d61; /* color de fondo */
+  padding: 20px 40px;
+  border-radius: 12px;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1); /* opcional: sombra suave */
+  text-align: center;
+}
+
+ha{
+font-size: 4rem;
+  color: #000000; /*COlor de letra */
+  margin-bottom: 20px;
+  padding: 20px 40px;
+  border-radius: 12px;
+}
+
+center{
+  text-align: center;
+}
+    h3 {
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+      color: #000000;
+      background-color: #d0d0d0; /* color de fondo */
+    }
+  pr {
+    position: relative;
+    top: 4px; /* Desplaza el elemento 4px hacia abajo */
+  }
+ .logo-esquina {
+      position: fixed;
+      top: 100px;
+      left: 100px;
+      width: 800px; /* Ajusta el tamaño según necesites */
+      height: auto;
+      z-index: 1000;
+    }
+
+p {
+  text-align: center;
+  max-width: 800px;
+  color: #333;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-left: auto;
+  margin-right: auto;
+  background-color: #f0f0f0; /* gris clarito */
+  padding: 20px 40px;
+  border-radius: 12px;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1); /* opcional: sombra suave */
+}
+.correcta {
+  background-color: #c8f7c5; /* verde suave */
+  font-weight: bold;
+}
+
+    button {
+      margin-top: 30px;
+      padding: 12px 24px;
+      font-size: 1rem;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      background-color: #2c3e50;
+      color: white;
+      transition: background-color 0.3s ease;
+      text-align: center;
+    }
+
+    button:hover {
+      background-color: #1a242f;
+    }
+    </style>
+</head>
+<body>
+ <img src="https://drive.google.com/uc?export=view&id=1SdEm3WEGVWy1eb-Z00XB5mwn0PDRoI83">
+<center>
+<ha>
+UNIVERSIDAD LA SALLE
+</ha>
+</center>
+
+ <div id="seccion0" class="seccion activa">
+<center>
+<label>Nombre:</label>
+<input type="text" id="nombreAlumno">
+
+<label style="margin-left:20px;">Fecha:</label>
+<input type="date" id="fechaAplicacion">
+
+
+<label style="margin-left:20px;",for="tipoAspirante">Aspirante:</label> 
+<select id="tipoAspirante"> 
+  <option value="ALUMNO">Aspirante de Licenciatura</option> 
+  <option value="Aspirante Laboral">Aspirante Laboral</option> 
+</select>
+
+<br>
+<br>
+<label>Carrera o puesto al que aspira:</label>
+<input type="text" id="nombrePuesto">
+
+    <h1>TERMAN</h1>
+
+
+</center>
+
+    <p>
+     <strong>INSTRUCCIONES:</strong><br> Presione el boton de abajo para comenzar con el cuestionario:<br>
+
+    <center><button onclick="iniciarSecciones(0)"><strong>EMPEZAR</strong></button></center>
+  </div>
+<!--SECCION 1-->
+  <div id="seccion1" class="seccion">
+<h1>SERIE 1</h1>
+<h3> Instrucciones: Lea cada cuestión y seleccione la letra correspondiente a la mejor respuesta.</h3>
+ <div class="bloque">
+
+       <div class="pregunta">
+  <label>Pregunta 1.- La gasolina se extrae de:</label>
+  <div class="escala">
+    <input type="radio" id="p1-0" name="pregunta1" value="0">
+    <label for="p1-0" class="puntito"><pr>a) Granos</pr></label>
+
+    <input type="radio" id="p1-1" name="pregunta1" value="1">
+    <label for="p1-1" class="puntito"><pr>b) Petróleo</pr></label>
+
+    <input type="radio" id="p1-2" name="pregunta1" value="0">
+    <label for="p1-2" class="puntito"><pr>c) Trementina</pr></label>
+
+    <input type="radio" id="p1-3" name="pregunta1" value="0">
+    <label for="p1-3" class="puntito"><pr>d) Semillas</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label>Pregunta 2.- Una tonelada tiene:</label>
+  <div class="escala">
+    <input type="radio" id="p2-0" name="pregunta2" value="1">
+    <label for="p2-0" class="puntito"><pr>a) 1,000 kg.</pr></label>
+
+    <input type="radio" id="p2-1" name="pregunta2" value="0">
+    <label for="p2-1" class="puntito"><pr>b) 2,000 kg.</pr></label>
+
+    <input type="radio" id="p2-2" name="pregunta2" value="0">
+    <label for="p2-2" class="puntito"><pr>c) 3,000 kg.</pr></label>
+
+    <input type="radio" id="p2-3" name="pregunta2" value="0">
+    <label for="p2-3" class="puntito"><pr>d) 4,000 kg.</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label>Pregunta 3.- La mayoría de nuestras exportaciones salen por:</label>
+  <div class="escala">
+    <input type="radio" id="p3-0" name="pregunta3" value="0">
+    <label for="p3-0" class="puntito"><pr>a) Mazatlán</pr></label>
+
+    <input type="radio" id="p3-1" name="pregunta3" value="0">
+    <label for="p3-1" class="puntito"><pr>b) Acapulco</pr></label>
+
+    <input type="radio" id="p3-2" name="pregunta3" value="0">
+    <label for="p3-2" class="puntito"><pr>c) Progreso</pr></label>
+
+    <input type="radio" id="p3-3" name="pregunta3" value="1">
+    <label for="p3-3" class="puntito"><pr>d) Veracruz</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label>Pregunta 4.- El nervio óptico sirve para:</label>
+  <div class="escala">
+    <input type="radio" id="p4-0" name="pregunta4" value="1">
+    <label for="p4-0" class="puntito"><pr>a) Ver</pr></label>
+
+    <input type="radio" id="p4-1" name="pregunta4" value="0">
+    <label for="p4-1" class="puntito"><pr>b) Oír</pr></label>
+
+    <input type="radio" id="p4-2" name="pregunta4" value="0">
+    <label for="p4-2" class="puntito"><pr>c) Probar</pr></label>
+
+    <input type="radio" id="p4-3" name="pregunta4" value="0">
+    <label for="p4-3" class="puntito"><pr>d) Sentir</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label>Pregunta 5.- El café es una especie de:</label>
+  <div class="escala">
+    <input type="radio" id="p5-0" name="pregunta5" value="0">
+    <label for="p5-0" class="puntito"><pr>a) Corteza</pr></label>
+
+    <input type="radio" id="p5-1" name="pregunta5" value="1">
+    <label for="p5-1" class="puntito"><pr>b) Fruto</pr></label>
+
+    <input type="radio" id="p5-2" name="pregunta5" value="0">
+    <label for="p5-2" class="puntito"><pr>c) Hoja</pr></label>
+
+    <input type="radio" id="p5-3" name="pregunta5" value="0">
+    <label for="p5-3" class="puntito"><pr>d) Raíz</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label>Pregunta 6.- El jamón es carne de:</label>
+  <div class="escala">
+    <input type="radio" id="p6-0" name="pregunta6" value="0">
+    <label for="p6-0" class="puntito"><pr>a) Carnero</pr></label>
+
+    <input type="radio" id="p6-1" name="pregunta6" value="0">
+    <label for="p6-1" class="puntito"><pr>b) Vaca</pr></label>
+
+    <input type="radio" id="p6-2" name="pregunta6" value="0">
+    <label for="p6-2" class="puntito"><pr>c) Gallina</pr></label>
+
+    <input type="radio" id="p6-3" name="pregunta6" value="1">
+    <label for="p6-3" class="puntito"><pr>d) Cerdo</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label>Pregunta 7.- La laringe está en:</label>
+  <div class="escala">
+    <input type="radio" id="p7-0" name="pregunta7" value="0">
+    <label for="p7-0" class="puntito"><pr>a) Abdómen</pr></label>
+
+    <input type="radio" id="p7-1" name="pregunta7" value="0">
+    <label for="p7-1" class="puntito"><pr>b) Cabeza</pr></label>
+
+    <input type="radio" id="p7-2" name="pregunta7" value="1">
+    <label for="p7-2" class="puntito"><pr>c) Garganta</pr></label>
+
+    <input type="radio" id="p7-3" name="pregunta7" value="0">
+    <label for="p7-3" class="puntito"><pr>d) Espalda</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label>Pregunta 8.- La guillotina causa:</label>
+  <div class="escala">
+    <input type="radio" id="p8-0" name="pregunta8" value="1">
+    <label for="p8-0" class="puntito"><pr>a) Muerte</pr></label>
+
+    <input type="radio" id="p8-1" name="pregunta8" value="0">
+    <label for="p8-1" class="puntito"><pr>b) Enfermedad</pr></label>
+
+    <input type="radio" id="p8-2" name="pregunta8" value="0">
+    <label for="p8-2" class="puntito"><pr>c) Fiebre</pr></label>
+
+    <input type="radio" id="p8-3" name="pregunta8" value="0">
+    <label for="p8-3" class="puntito"><pr>d) Malestar</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label>Pregunta 9.- La grúa se usa para:</label>
+  <div class="escala">
+    <input type="radio" id="p9-0" name="pregunta9" value="0">
+    <label for="p9-0" class="puntito"><pr>a) Perforar</pr></label>
+
+    <input type="radio" id="p9-1" name="pregunta9" value="0">
+    <label for="p9-1" class="puntito"><pr>b) Cortar</pr></label>
+
+    <input type="radio" id="p9-2" name="pregunta9" value="1">
+    <label for="p9-2" class="puntito"><pr>c) Levantar</pr></label>
+
+    <input type="radio" id="p9-3" name="pregunta9" value="0">
+    <label for="p9-3" class="puntito"><pr>d) Exprimir</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label>Pregunta 10.- Una figura de seis lados se llama:</label>
+  <div class="escala">
+    <input type="radio" id="p10-0" name="pregunta10" value="0">
+    <label for="p10-0" class="puntito"><pr>a) Pentágono</pr></label>
+
+    <input type="radio" id="p10-1" name="pregunta10" value="0">
+    <label for="p10-1" class="puntito"><pr>b) Paralelogramo</pr></label>
+
+    <input type="radio" id="p10-2" name="pregunta10" value="1">
+    <label for="p10-2" class="puntito"><pr>c) Hexágono</pr></label>
+
+    <input type="radio" id="p10-3" name="pregunta10" value="0">
+    <label for="p10-3" class="puntito"><pr>d) Trapecio</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label>Pregunta 11.- El kilowatt mide:</label>
+  <div class="escala">
+    <input type="radio" id="p11-0" name="pregunta11" value="0">
+    <label for="p11-0" class="puntito"><pr>a) Lluvia</pr></label>
+
+    <input type="radio" id="p11-1" name="pregunta11" value="0">
+    <label for="p11-1" class="puntito"><pr>b) Viento</pr></label>
+
+    <input type="radio" id="p11-2" name="pregunta11" value="1">
+    <label for="p11-2" class="puntito"><pr>c) Electricidad</pr></label>
+
+    <input type="radio" id="p11-3" name="pregunta11" value="0">
+    <label for="p11-3" class="puntito"><pr>d) Presión</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label>Pregunta 12.- La pauta se usa en:</label>
+  <div class="escala">
+    <input type="radio" id="p12-0" name="pregunta12" value="0">
+    <label for="p12-0" class="puntito"><pr>a) Agricultura</pr></label>
+
+    <input type="radio" id="p12-1" name="pregunta12" value="1">
+    <label for="p12-1" class="puntito"><pr>b) Música</pr></label>
+
+    <input type="radio" id="p12-2" name="pregunta12" value="0">
+    <label for="p12-2" class="puntito"><pr>c) Fotografía</pr></label>
+
+    <input type="radio" id="p12-3" name="pregunta12" value="0">
+    <label for="p12-3" class="puntito"><pr>d) Estenografía</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label>Pregunta 13.- Las esmeraldas son:</label>
+  <div class="escala">
+    <input type="radio" id="p13-0" name="pregunta13" value="0">
+    <label for="p13-0" class="puntito"><pr>a) Azules</pr></label>
+
+    <input type="radio" id="p13-1" name="pregunta13" value="1">
+    <label for="p13-1" class="puntito"><pr>b) Verdes</pr></label>
+
+    <input type="radio" id="p13-2" name="pregunta13" value="0">
+    <label for="p13-2" class="puntito"><pr>c) Grises</pr></label>
+
+    <input type="radio" id="p13-3" name="pregunta13" value="0">
+    <label for="p13-3" class="puntito"><pr>d) Amarillas</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label>Pregunta 14.- El metro es aproximadamente igual a:</label>
+  <div class="escala">
+    <input type="radio" id="p14-0" name="pregunta14" value="0">
+    <label for="p14-0" class="puntito"><pr>a) Pié</pr></label>
+
+    <input type="radio" id="p14-1" name="pregunta14" value="1">
+    <label for="p14-1" class="puntito"><pr>b) Yarda</pr></label>
+
+    <input type="radio" id="p14-2" name="pregunta14" value="0">
+    <label for="p14-2" class="puntito"><pr>c) Pulgada</pr></label>
+
+    <input type="radio" id="p14-3" name="pregunta14" value="0">
+    <label for="p14-3" class="puntito"><pr>d) Milla</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label>Pregunta 15.- Las esponjas se obtienen de:</label>
+  <div class="escala">
+    <input type="radio" id="p15-0" name="pregunta15" value="1">
+    <label for="p15-0" class="puntito"><pr>a) Animales</pr></label>
+
+    <input type="radio" id="p15-1" name="pregunta15" value="0">
+    <label for="p15-1" class="puntito"><pr>b) Hierbas</pr></label>
+
+    <input type="radio" id="p15-2" name="pregunta15" value="0">
+    <label for="p15-2" class="puntito"><pr>c) Bosques</pr></label>
+
+    <input type="radio" id="p15-3" name="pregunta15" value="0">
+    <label for="p15-3" class="puntito"><pr>d) Minas</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label>Pregunta 16.- Fraude es un término usado en:</label>
+  <div class="escala">
+    <input type="radio" id="p16-0" name="pregunta16" value="0">
+    <label for="p16-0" class="puntito"><pr>a) Medicina</pr></label>
+
+    <input type="radio" id="p16-1" name="pregunta16" value="0">
+    <label for="p16-1" class="puntito"><pr>b) Teología</pr></label>
+
+    <input type="radio" id="p16-2" name="pregunta16" value="1">
+    <label for="p16-2" class="puntito"><pr>c) Leyes</pr></label>
+
+    <input type="radio" id="p16-3" name="pregunta16" value="0">
+    <label for="p16-3" class="puntito"><pr>d) Pedagogía</pr></label>
+  </div>
+</div>
+</div>
+
+	<center><button onclick="iniciarSecciones(1);"><strong>SIGUIENTE</strong></button></center>
+ 
+</div>
+<!--SECCION 1-->
+<!--SECCION 2-->
+  <div id="seccion2" class="seccion">
+    <center>
+      
+<h1>SERIE 2</h1>
+
+    </center>
+<h3> Instrucciones: Lea cada cuestión y seleccione la letra correspondiente a la mejor respuesta.</h3>
+ <div class="bloque">
+<div class="pregunta">
+  <label>Pregunta 1.- Si la tierra estuviera más cerca del sol…</label>
+  <div class="escala">
+    <input type="radio" id="p17-0" name="pregunta17" value="0">
+    <label for="p17-0" class="puntito"><pr>a) las estrellas desaparecerían</pr></label>
+
+    <input type="radio" id="p17-1" name="pregunta17" value="0">
+    <label for="p17-1" class="puntito"><pr>b) los meses serían más largos</pr></label>
+
+    <input type="radio" id="p17-2" name="pregunta17" value="1">
+    <label for="p17-2" class="puntito"><pr>c) la tierra estaría más caliente</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label>Pregunta 2.- Los rayos de una rueda están frecuentemente hechos de nogal porque…</label>
+  <div class="escala">
+    <input type="radio" id="p18-0" name="pregunta18" value="1">
+    <label for="p18-0" class="puntito"><pr>a) el nogal es fuerte</pr></label>
+
+    <input type="radio" id="p18-1" name="pregunta18" value="0">
+    <label for="p18-1" class="puntito"><pr>b) se corta fácilmente</pr></label>
+
+    <input type="radio" id="p18-2" name="pregunta18" value="0">
+    <label for="p18-2" class="puntito"><pr>c) sus frenos no son buenos</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label>Pregunta 3.- Un tren se detiene con más dificultad que un automóvil porque…</label>
+  <div class="escala">
+    <input type="radio" id="p19-0" name="pregunta19" value="0">
+    <label for="p19-0" class="puntito"><pr>a) tiene más ruedas</pr></label>
+
+    <input type="radio" id="p19-1" name="pregunta19" value="1">
+    <label for="p19-1" class="puntito"><pr>b) es más pesado</pr></label>
+
+    <input type="radio" id="p19-2" name="pregunta19" value="0">
+    <label for="p19-2" class="puntito"><pr>c) sus frenos no son buenos</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label>Pregunta 4.- “A golpecitos se derriba un roble” quiere decir que…</label>
+  <div class="escala">
+    <input type="radio" id="p20-0" name="pregunta20" value="0">
+    <label for="p20-0" class="puntito"><pr>a) los robles son débiles</pr></label>
+
+    <input type="radio" id="p20-1" name="pregunta20" value="0">
+    <label for="p20-1" class="puntito"><pr>b) son mejores los golpes pequeños</pr></label>
+
+    <input type="radio" id="p20-2" name="pregunta20" value="1">
+    <label for="p20-2" class="puntito"><pr>c) el esfuerzo constante logra resultados sorprendentes</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label>Pregunta 5.- “Una olla vigilada nunca hierve” quiere decir que…</label>
+  <div class="escala">
+    <input type="radio" id="p21-0" name="pregunta21" value="0">
+    <label for="p21-0" class="puntito"><pr>a) no debemos vigilarla cuando está en el fuego</pr></label>
+
+    <input type="radio" id="p21-1" name="pregunta21" value="0">
+    <label for="p21-1" class="puntito"><pr>b) tarda en hervir</pr></label>
+
+    <input type="radio" id="p21-2" name="pregunta21" value="1">
+    <label for="p21-2" class="puntito"><pr>c) el tiempo se alarga cuando esperamos algo</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label>Pregunta 6.- “Siembra pasto mientras haya sol” quiere decir que…</label>
+  <div class="escala">
+    <input type="radio" id="p22-0" name="pregunta22" value="0">
+    <label for="p22-0" class="puntito"><pr>a) el pasto se siembra en el verano</pr></label>
+
+    <input type="radio" id="p22-1" name="pregunta22" value="1">
+    <label for="p22-1" class="puntito"><pr>b) debemos aprovechar nuestras oportunidades</pr></label>
+
+    <input type="radio" id="p22-2" name="pregunta22" value="0">
+    <label for="p22-2" class="puntito"><pr>c) el pasto no debe cortarse en la noche</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label>Pregunta 7.- “Zapatero a tus zapatos” quiere decir que…</label>
+  <div class="escala">
+    <input type="radio" id="p23-0" name="pregunta23" value="0">
+    <label for="p23-0" class="puntito"><pr>a) un zapatero no debe abandonar sus zapatos</pr></label>
+
+    <input type="radio" id="p23-1" name="pregunta23" value="0">
+    <label for="p23-1" class="puntito"><pr>b) los zapateros no deben estar ociosos</pr></label>
+
+    <input type="radio" id="p23-2" name="pregunta23" value="1">
+    <label for="p23-2" class="puntito"><pr>c) debemos trabajar en lo que podamos hacer mejor</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label>Pregunta 8.- “La cuña para que apriete tiene que ser del mismo palo” quiere decir que…</label>
+  <div class="escala">
+    <input type="radio" id="p24-0" name="pregunta24" value="0">
+    <label for="p24-0" class="puntito"><pr>a) el palo sirve para apretar</pr></label>
+
+    <input type="radio" id="p24-1" name="pregunta24" value="0">
+    <label for="p24-1" class="puntito"><pr>b) las cuñas siempre son de madera</pr></label>
+
+    <input type="radio" id="p24-2" name="pregunta24" value="1">
+    <label for="p24-2" class="puntito"><pr>c) nos exigen más las personas que nos conocen</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label>Pregunta 9.- Un acorazado de acero flota porque…</label>
+  <div class="escala">
+    <input type="radio" id="p25-0" name="pregunta25" value="0">
+    <label for="p25-0" class="puntito"><pr>a) la máquina lo hace flotar</pr></label>
+
+    <input type="radio" id="p25-1" name="pregunta25" value="1">
+    <label for="p25-1" class="puntito"><pr>b) tiene grandes espacios huecos</pr></label>
+
+    <input type="radio" id="p25-2" name="pregunta25" value="0">
+    <label for="p25-2" class="puntito"><pr>c) contiene algo de madera</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label>Pregunta 10.- Las plumas de las alas ayudan al pájaro a volar porque…</label>
+  <div class="escala">
+    <input type="radio" id="p26-0" name="pregunta26" value="1">
+    <label for="p26-0" class="puntito"><pr>a) las alas ofrecen una amplia superficie</pr></label>
+
+    <input type="radio" id="p26-1" name="pregunta26" value="0">
+    <label for="p26-1" class="puntito"><pr>b) mantienen el aire fuera del cuerpo</pr></label>
+
+    <input type="radio" id="p26-2" name="pregunta26" value="0">
+    <label for="p26-2" class="puntito"><pr>c) disminuye su peso</pr></label>
+  </div>
+</div>
+
+<div class="pregunta">
+  <label>Pregunta 11.- “Una golondrina no hace verano” quiere decir que…</label>
+  <div class="escala">
+    <input type="radio" id="p27-0" name="pregunta27" value="0">
+    <label for="p27-0" class="puntito"><pr>a) las golondrinas regresan</pr></label>
+
+    <input type="radio" id="p27-1" name="pregunta27" value="1">
+    <label for="p27-1" class="puntito"><pr>b) un simple dato no es prueba suficiente</pr></label>
+
+    <input type="radio" id="p27-2" name="pregunta27" value="0">
+    <label for="p27-2" class="puntito"><pr>c) los pájaros se agregan a nuestros placeres de verano</pr></label>
+  </div>
+</div>
+
+</div>
+
+<center><button onclick="iniciarSecciones(2);">
+  <strong>SIGUIENTE</strong>
+</button></center>
+
+</div>
+
+  <div id="seccion3" class="seccion">
+<h1>SERIE 3</h1>
+<h3>Instrucciones: Lea cada par de palabras, si significan lo mismo seleccione "y"; pero si significan lo contrario seleccione "o".</h3>
+ <div class="bloque">
+
+<div class="pregunta">
+<label>Pregunta 1.- Salado ………… Dulce</label>
+<div class="escala">
+<input type="radio" id="p28-y" name="pregunta28" value="0">
+<label for="p28-y" class="puntito"><pr>y</pr></label>
+<input type="radio" id="p28-o" name="pregunta28" value="1">
+<label for="p28-o" class="puntito"><pr>o</pr></label>
+</div>
+</div>
+
+<div class="pregunta">
+<label>Pregunta 2.- Alegre ………… Regocijarse</label>
+<div class="escala">
+<input type="radio" id="p29-y" name="pregunta29" value="1">
+<label for="p29-y" class="puntito"><pr>y</pr></label>
+<input type="radio" id="p29-o" name="pregunta29" value="0">
+<label for="p29-o" class="puntito"><pr>o</pr></label>
+</div>
+</div>
+
+<div class="pregunta">
+<label>Pregunta 3.- Mayor ………… Menor</label>
+<div class="escala">
+<input type="radio" id="p30-y" name="pregunta30" value="0">
+<label for="p30-y" class="puntito"><pr>y</pr></label>
+<input type="radio" id="p30-o" name="pregunta30" value="1">
+<label for="p30-o" class="puntito"><pr>o</pr></label>
+</div>
+</div>
+
+<div class="pregunta">
+<label>Pregunta 4.- Sentarse ………… Pararse</label>
+<div class="escala">
+<input type="radio" id="p31-y" name="pregunta31" value="0">
+<label for="p31-y" class="puntito"><pr>y</pr></label>
+<input type="radio" id="p31-o" name="pregunta31" value="1">
+<label for="p31-o" class="puntito"><pr>o</pr></label>
+</div>
+</div>
+
+<div class="pregunta">
+<label>Pregunta 5.- Desperdiciar ………… Aprovechar</label>
+<div class="escala">
+<input type="radio" id="p32-y" name="pregunta32" value="0">
+<label for="p32-y" class="puntito"><pr>y</pr></label>
+<input type="radio" id="p32-o" name="pregunta32" value="1">
+<label for="p32-o" class="puntito"><pr>o</pr></label>
+</div>
+</div>
+
+<div class="pregunta">
+<label>Pregunta 6.- Conceder ………… Negar</label>
+<div class="escala">
+<input type="radio" id="p33-y" name="pregunta33" value="0">
+<label for="p33-y" class="puntito"><pr>y</pr></label>
+<input type="radio" id="p33-o" name="pregunta33" value="1">
+<label for="p33-o" class="puntito"><pr>o</pr></label>
+</div>
+</div>
+
+<div class="pregunta">
+<label>Pregunta 7.- Tónico ………… Estimulante</label>
+<div class="escala">
+<input type="radio" id="p34-y" name="pregunta34" value="1">
+<label for="p34-y" class="puntito"><pr>y</pr></label>
+<input type="radio" id="p34-o" name="pregunta34" value="0">
+<label for="p34-o" class="puntito"><pr>o</pr></label>
+</div>
+</div>
+
+<div class="pregunta">
+<label>Pregunta 8.- Rebajar ………… Denigrar</label>
+<div class="escala">
+<input type="radio" id="p35-y" name="pregunta35" value="1">
+<label for="p35-y" class="puntito"><pr>y</pr></label>
+<input type="radio" id="p35-o" name="pregunta35" value="0">
+<label for="p35-o" class="puntito"><pr>o</pr></label>
+</div>
+</div>
+
+<div class="pregunta">
+<label>Pregunta 9.- Prohibir ………… Permitir</label>
+<div class="escala">
+<input type="radio" id="p36-y" name="pregunta36" value="0">
+<label for="p36-y" class="puntito"><pr>y</pr></label>
+<input type="radio" id="p36-o" name="pregunta36" value="1">
+<label for="p36-o" class="puntito"><pr>o</pr></label>
+</div>
+</div>
+
+<div class="pregunta">
+<label>Pregunta 10.- Osado ………… Audaz</label>
+<div class="escala">
+<input type="radio" id="p37-y" name="pregunta37" value="1">
+<label for="p37-y" class="puntito"><pr>y</pr></label>
+<input type="radio" id="p37-o" name="pregunta37" value="0">
+<label for="p37-o" class="puntito"><pr>o</pr></label>
+</div>
+</div>
+
+<div class="pregunta">
+<label>Pregunta 11.- Arrebatado ………… Prudente</label>
+<div class="escala">
+<input type="radio" id="p38-y" name="pregunta38" value="0">
+<label for="p38-y" class="puntito"><pr>y</pr></label>
+<input type="radio" id="p38-o" name="pregunta38" value="1">
+<label for="p38-o" class="puntito"><pr>o</pr></label>
+</div>
+</div>
+
+<div class="pregunta">
+<label>Pregunta 12.- Obtuso ………… Agudo</label>
+<div class="escala">
+<input type="radio" id="p39-y" name="pregunta39" value="0">
+<label for="p39-y" class="puntito"><pr>y</pr></label>
+<input type="radio" id="p39-o" name="pregunta39" value="1">
+<label for="p39-o" class="puntito"><pr>o</pr></label>
+</div>
+</div>
+
+<div class="pregunta">
+<label>Pregunta 13.- Inepto ………… Experto</label>
+<div class="escala">
+<input type="radio" id="p40-y" name="pregunta40" value="0">
+<label for="p40-y" class="puntito"><pr>y</pr></label>
+<input type="radio" id="p40-o" name="pregunta40" value="1">
+<label for="p40-o" class="puntito"><pr>o</pr></label>
+</div>
+</div>
+
+<div class="pregunta">
+<label>Pregunta 14.- Esquivar ………… Rehuir</label>
+<div class="escala">
+<input type="radio" id="p41-y" name="pregunta41" value="1">
+<label for="p41-y" class="puntito"><pr>y</pr></label>
+<input type="radio" id="p41-o" name="pregunta41" value="0">
+<label for="p41-o" class="puntito"><pr>o</pr></label>
+</div>
+</div>
+
+<div class="pregunta">
+<label>Pregunta 15.- Revelarse ………… Someterse</label>
+<div class="escala">
+<input type="radio" id="p42-y" name="pregunta42" value="0">
+<label for="p42-y" class="puntito"><pr>y</pr></label>
+<input type="radio" id="p42-o" name="pregunta42" value="1">
+<label for="p42-o" class="puntito"><pr>o</pr></label>
+</div>
+</div>
+
+<div class="pregunta">
+<label>Pregunta 16.- Monotonía ………… Variedad</label>
+<div class="escala">
+<input type="radio" id="p43-y" name="pregunta43" value="0">
+<label for="p43-y" class="puntito"><pr>y</pr></label>
+<input type="radio" id="p43-o" name="pregunta43" value="1">
+<label for="p43-o" class="puntito"><pr>o</pr></label>
+</div>
+</div>
+
+<div class="pregunta">
+<label>Pregunta 17.- Confrontar ………… Consolar</label>
+<div class="escala">
+<input type="radio" id="p44-y" name="pregunta44" value="1">
+<label for="p44-y" class="puntito"><pr>y</pr></label>
+<input type="radio" id="p44-o" name="pregunta44" value="0">
+<label for="p44-o" class="puntito"><pr>o</pr></label>
+</div>
+</div>
+
+<div class="pregunta">
+<label>Pregunta 18.- Expeler ………… Retener</label>
+<div class="escala">
+<input type="radio" id="p45-y" name="pregunta45" value="0">
+<label for="p45-y" class="puntito"><pr>y</pr></label>
+<input type="radio" id="p45-o" name="pregunta45" value="1">
+<label for="p45-o" class="puntito"><pr>o</pr></label>
+</div>
+</div>
+
+<div class="pregunta">
+<label>Pregunta 19.- Dócil ………… Sumiso</label>
+<div class="escala">
+<input type="radio" id="p46-y" name="pregunta46" value="1">
+<label for="p46-y" class="puntito"><pr>y</pr></label>
+<input type="radio" id="p46-o" name="pregunta46" value="0">
+<label for="p46-o" class="puntito"><pr>o</pr></label>
+</div>
+</div>
+
+<div class="pregunta">
+<label>Pregunta 20.- Transitorio ………… Permanente</label>
+<div class="escala">
+<input type="radio" id="p47-y" name="pregunta47" value="0">
+<label for="p47-y" class="puntito"><pr>y</pr></label>
+<input type="radio" id="p47-o" name="pregunta47" value="1">
+<label for="p47-o" class="puntito"><pr>o</pr></label>
+</div>
+</div>
+
+<div class="pregunta">
+<label>Pregunta 21.- Seguridad ………… Riesgo</label>
+<div class="escala">
+<input type="radio" id="p48-y" name="pregunta48" value="0">
+<label for="p48-y" class="puntito"><pr>y</pr></label>
+<input type="radio" id="p48-o" name="pregunta48" value="1">
+<label for="p48-o" class="puntito"><pr>o</pr></label>
+</div>
+</div>
+
+<div class="pregunta">
+<label>Pregunta 22.- Aprobar ………… Objetar</label>
+<div class="escala">
+<input type="radio" id="p49-y" name="pregunta49" value="0">
+<label for="p49-y" class="puntito"><pr>y</pr></label>
+<input type="radio" id="p49-o" name="pregunta49" value="1">
+<label for="p49-o" class="puntito"><pr>o</pr></label>
+</div>
+</div>
+
+<div class="pregunta">
+<label>Pregunta 23.- Expeler ………… Arrojar</label>
+<div class="escala">
+<input type="radio" id="p50-y" name="pregunta50" value="1">
+<label for="p50-y" class="puntito"><pr>y</pr></label>
+<input type="radio" id="p50-o" name="pregunta50" value="0">
+<label for="p50-o" class="puntito"><pr>o</pr></label>
+</div>
+</div>
+
+<div class="pregunta">
+<label>Pregunta 24.- Engaño ………… Impostura</label>
+<div class="escala">
+<input type="radio" id="p51-y" name="pregunta51" value="1">
+<label for="p51-y" class="puntito"><pr>y</pr></label>
+<input type="radio" id="p51-o" name="pregunta51" value="0">
+<label for="p51-o" class="puntito"><pr>o</pr></label>
+</div>
+</div>
+
+<div class="pregunta">
+<label>Pregunta 25.- Mitigar ………… Apaciguar</label>
+<div class="escala">
+<input type="radio" id="p52-y" name="pregunta52" value="1">
+<label for="p52-y" class="puntito"><pr>y</pr></label>
+<input type="radio" id="p52-o" name="pregunta52" value="0">
+<label for="p52-o" class="puntito"><pr>o</pr></label>
+</div>
+</div>
+
+<div class="pregunta">
+<label>Pregunta 26.- Incitar ………… Aplacar</label>
+<div class="escala">
+<input type="radio" id="p53-y" name="pregunta53" value="0">
+<label for="p53-y" class="puntito"><pr>y</pr></label>
+<input type="radio" id="p53-o" name="pregunta53" value="1">
+<label for="p53-o" class="puntito"><pr>o</pr></label>
+</div>
+</div>
+
+<div class="pregunta">
+<label>Pregunta 27.- Reverencia ………… Veneración</label>
+<div class="escala">
+<input type="radio" id="p54-y" name="pregunta54" value="1">
+<label for="p54-y" class="puntito"><pr>y</pr></label>
+<input type="radio" id="p54-o" name="pregunta54" value="0">
+<label for="p54-o" class="puntito"><pr>o</pr></label>
+</div>
+</div>
+
+<div class="pregunta">
+<label>Pregunta 28.- Sobriedad ………… Frugalidad</label>
+<div class="escala">
+<input type="radio" id="p55-y" name="pregunta55" value="1">
+<label for="p55-y" class="puntito"><pr>y</pr></label>
+<input type="radio" id="p55-o" name="pregunta55" value="0">
+<label for="p55-o" class="puntito"><pr>o</pr></label>
+</div>
+</div>
+
+<div class="pregunta">
+<label>Pregunta 29.- Aumentar ………… Menguar</label>
+<div class="escala">
+<input type="radio" id="p56-y" name="pregunta56" value="0">
+<label for="p56-y" class="puntito"><pr>y</pr></label>
+<input type="radio" id="p56-o" name="pregunta56" value="1">
+<label for="p56-o" class="puntito"><pr>o</pr></label>
+</div>
+</div>
+
+<div class="pregunta">
+<label>Pregunta 30.- Incitar ………… Instigar</label>
+<div class="escala">
+<input type="radio" id="p57-y" name="pregunta57" value="1">
+<label for="p57-y" class="puntito"><pr>y</pr></label>
+<input type="radio" id="p57-o" name="pregunta57" value="0">
+<label for="p57-o" class="puntito"><pr>o</pr></label>
+</div>
+</div>
+
+
+</div>
+	<center><button onclick="iniciarSecciones(3)"><strong>SIGUIENTE</strong></button></center>
+</div>
+
+
+<div id="seccion4" class="seccion">
+
+<h1>SERIE 4</h1>
+<h3>Instrucciones: Seleccione las 2 opciones que vayan de acuerdo al sujeto.</h3>
+ <div class="bloque">
+</div>
+
+<!-- 58 -->
+<div class="pregunta">
+<label>Pregunta 1.- Un círculo tiene siempre:</label>
+<div class="escala">
+<input type="checkbox" id="p58-a" name="pregunta58" onclick="limitarCheckboxes('pregunta58')">
+<label class="puntito" for="p58-a"><pr>a) altura</pr></label>
+
+<input type="checkbox" id="p58-b" name="pregunta58" data-correcta="1" onclick="limitarCheckboxes('pregunta58')">
+<label class="puntito" for="p58-b"><pr>b) circunferencia</pr></label>
+
+<input type="checkbox" id="p58-c" name="pregunta58" onclick="limitarCheckboxes('pregunta58')">
+<label class="puntito" for="p58-c"><pr>c) latitud</pr></label>
+
+<input type="checkbox" id="p58-d" name="pregunta58" onclick="limitarCheckboxes('pregunta58')">
+<label class="puntito" for="p58-d"><pr>d) longitud</pr></label>
+
+<input type="checkbox" id="p58-e" name="pregunta58" data-correcta="1" onclick="limitarCheckboxes('pregunta58')">
+<label class="puntito" for="p58-e"><pr>e) radio</pr></label>
+</div>
+</div>
+
+<!-- 59 -->
+<div class="pregunta">
+<label>Pregunta 2.- Un pájaro tiene siempre:</label>
+<div class="escala">
+<input type="checkbox" id="p59-a" name="pregunta59" data-correcta="1" onclick="limitarCheckboxes('pregunta59')">
+<label class="puntito" for="p59-a"><pr>a) huesos</pr></label>
+
+<input type="checkbox" id="p59-b" name="pregunta59" onclick="limitarCheckboxes('pregunta59')">
+<label class="puntito" for="p59-b"><pr>b) huevos</pr></label>
+
+<input type="checkbox" id="p59-c" name="pregunta59" data-correcta="1" onclick="limitarCheckboxes('pregunta59')">
+<label class="puntito" for="p59-c"><pr>c) pico</pr></label>
+
+<input type="checkbox" id="p59-d" name="pregunta59" onclick="limitarCheckboxes('pregunta59')">
+<label class="puntito" for="p59-d"><pr>d) nido</pr></label>
+
+<input type="checkbox" id="p59-e" name="pregunta59" onclick="limitarCheckboxes('pregunta59')">
+<label class="puntito" for="p59-e"><pr>e) canto</pr></label>
+</div>
+</div>
+
+<!-- 60 -->
+<div class="pregunta">
+<label>Pregunta 3.- La música tiene siempre:</label>
+<div class="escala">
+<input type="checkbox" id="p60-a" name="pregunta60" onclick="limitarCheckboxes('pregunta60')">
+<label class="puntito" for="p60-a"><pr>a) oyente</pr></label>
+
+<input type="checkbox" id="p60-b" name="pregunta60" onclick="limitarCheckboxes('pregunta60')">
+<label class="puntito" for="p60-b"><pr>b) piano</pr></label>
+
+<input type="checkbox" id="p60-c" name="pregunta60" data-correcta="1" onclick="limitarCheckboxes('pregunta60')">
+<label class="puntito" for="p60-c"><pr>c) ritmo</pr></label>
+
+<input type="checkbox" id="p60-d" name="pregunta60" data-correcta="1" onclick="limitarCheckboxes('pregunta60')">
+<label class="puntito" for="p60-d"><pr>d) sonido</pr></label>
+
+<input type="checkbox" id="p60-e" name="pregunta60" onclick="limitarCheckboxes('pregunta60')">
+<label class="puntito" for="p60-e"><pr>e) violín</pr></label>
+</div>
+</div>
+
+<!-- 61 -->
+<div class="pregunta">
+<label>Pregunta 4.- Un banquete tiene siempre:</label>
+<div class="escala">
+<input type="checkbox" id="p61-a" name="pregunta61" data-correcta="1" onclick="limitarCheckboxes('pregunta61')">
+<label class="puntito" for="p61-a"><pr>a) alimentos</pr></label>
+
+<input type="checkbox" id="p61-b" name="pregunta61" onclick="limitarCheckboxes('pregunta61')">
+<label class="puntito" for="p61-b"><pr>b) música</pr></label>
+
+<input type="checkbox" id="p61-c" name="pregunta61" data-correcta="1" onclick="limitarCheckboxes('pregunta61')">
+<label class="puntito" for="p61-c"><pr>c) personas</pr></label>
+
+<input type="checkbox" id="p61-d" name="pregunta61" onclick="limitarCheckboxes('pregunta61')">
+<label class="puntito" for="p61-d"><pr>d) discursos</pr></label>
+
+<input type="checkbox" id="p61-e" name="pregunta61" onclick="limitarCheckboxes('pregunta61')">
+<label class="puntito" for="p61-e"><pr>e) anfitrión</pr></label>
+</div>
+</div>
+
+<!-- 62 -->
+<div class="pregunta">
+<label>Pregunta 5.- Un caballo tiene siempre:</label>
+<div class="escala">
+<input type="checkbox" id="p62-a" name="pregunta62" onclick="limitarCheckboxes('pregunta62')">
+<label class="puntito" for="p62-a"><pr>a) arnés</pr></label>
+
+<input type="checkbox" id="p62-b" name="pregunta62" data-correcta="1" onclick="limitarCheckboxes('pregunta62')">
+<label class="puntito" for="p62-b"><pr>b) cascos</pr></label>
+
+<input type="checkbox" id="p62-c" name="pregunta62" onclick="limitarCheckboxes('pregunta62')">
+<label class="puntito" for="p62-c"><pr>c) herraduras</pr></label>
+
+<input type="checkbox" id="p62-d" name="pregunta62" onclick="limitarCheckboxes('pregunta62')">
+<label class="puntito" for="p62-d"><pr>d) establo</pr></label>
+
+<input type="checkbox" id="p62-e" name="pregunta62" data-correcta="1" onclick="limitarCheckboxes('pregunta62')">
+<label class="puntito" for="p62-e"><pr>e) cola</pr></label>
+</div>
+</div>
+
+<!-- 63 -->
+<div class="pregunta">
+<label>Pregunta 6.- Un juego tiene siempre:</label>
+<div class="escala">
+<input type="checkbox" id="p63-a" name="pregunta63" onclick="limitarCheckboxes('pregunta63')">
+<label class="puntito" for="p63-a"><pr>a) cartas</pr></label>
+
+<input type="checkbox" id="p63-b" name="pregunta63" onclick="limitarCheckboxes('pregunta63')">
+<label class="puntito" for="p63-b"><pr>b) multas</pr></label>
+
+<input type="checkbox" id="p63-c" name="pregunta63" data-correcta="1" onclick="limitarCheckboxes('pregunta63')">
+<label class="puntito" for="p63-c"><pr>c) jugadores</pr></label>
+
+<input type="checkbox" id="p63-d" name="pregunta63" onclick="limitarCheckboxes('pregunta63')">
+<label class="puntito" for="p63-d"><pr>d) castigos</pr></label>
+
+<input type="checkbox" id="p63-e" name="pregunta63" data-correcta="1" onclick="limitarCheckboxes('pregunta63')">
+<label class="puntito" for="p63-e"><pr>e) reglas</pr></label>
+</div>
+</div>
+
+<!-- 64 -->
+<div class="pregunta">
+<label>Pregunta 7.- Un objeto tiene siempre:</label>
+<div class="escala">
+<input type="checkbox" id="p64-a" name="pregunta64" onclick="limitarCheckboxes('pregunta64')">
+<label class="puntito" for="p64-a"><pr>a) calor</pr></label>
+
+<input type="checkbox" id="p64-b" name="pregunta64" data-correcta="1" onclick="limitarCheckboxes('pregunta64')">
+<label class="puntito" for="p64-b"><pr>b) tamaño</pr></label>
+
+<input type="checkbox" id="p64-c" name="pregunta64" onclick="limitarCheckboxes('pregunta64')">
+<label class="puntito" for="p64-c"><pr>c) sabor</pr></label>
+
+<input type="checkbox" id="p64-d" name="pregunta64" onclick="limitarCheckboxes('pregunta64')">
+<label class="puntito" for="p64-d"><pr>d) valor</pr></label>
+
+<input type="checkbox" id="p64-e" name="pregunta64" data-correcta="1" onclick="limitarCheckboxes('pregunta64')">
+<label class="puntito" for="p64-e"><pr>e) peso</pr></label>
+</div>
+</div>
+
+<!-- 65 -->
+<div class="pregunta">
+<label>Pregunta 8.- Una conversación tiene siempre:</label>
+<div class="escala">
+<input type="checkbox" id="p65-a" name="pregunta65" onclick="limitarCheckboxes('pregunta65')">
+<label class="puntito" for="p65-a"><pr>a) acuerdo</pr></label>
+
+<input type="checkbox" id="p65-b" name="pregunta65" data-correcta="1" onclick="limitarCheckboxes('pregunta65')">
+<label class="puntito" for="p65-b"><pr>b) personas</pr></label>
+
+<input type="checkbox" id="p65-c" name="pregunta65" onclick="limitarCheckboxes('pregunta65')">
+<label class="puntito" for="p65-c"><pr>c) preguntas</pr></label>
+
+<input type="checkbox" id="p65-d" name="pregunta65" onclick="limitarCheckboxes('pregunta65')">
+<label class="puntito" for="p65-d"><pr>d) ingenio</pr></label>
+
+<input type="checkbox" id="p65-e" name="pregunta65" data-correcta="1" onclick="limitarCheckboxes('pregunta65')">
+<label class="puntito" for="p65-e"><pr>e) palabras</pr></label>
+</div>
+</div>
+
+<!-- 66 -->
+<div class="pregunta">
+<label>Pregunta 9.- Una deuda implica siempre:</label>
+<div class="escala">
+<input type="checkbox" id="p66-a" name="pregunta66" data-correcta="1" onclick="limitarCheckboxes('pregunta66')">
+<label class="puntito" for="p66-a"><pr>a) acreedor</pr></label>
+
+<input type="checkbox" id="p66-b" name="pregunta66" data-correcta="1" onclick="limitarCheckboxes('pregunta66')">
+<label class="puntito" for="p66-b"><pr>b) deudor</pr></label>
+
+<input type="checkbox" id="p66-c" name="pregunta66" onclick="limitarCheckboxes('pregunta66')">
+<label class="puntito" for="p66-c"><pr>c) interés</pr></label>
+
+<input type="checkbox" id="p66-d" name="pregunta66" onclick="limitarCheckboxes('pregunta66')">
+<label class="puntito" for="p66-d"><pr>d) hipócrita</pr></label>
+
+<input type="checkbox" id="p66-e" name="pregunta66" onclick="limitarCheckboxes('pregunta66')">
+<label class="puntito" for="p66-e"><pr>e) pago</pr></label>
+</div>
+</div>
+
+<!-- 67 -->
+<div class="pregunta">
+<label>Pregunta 10.- Un ciudadano tiene siempre:</label>
+<div class="escala">
+<input type="checkbox" id="p67-a" name="pregunta67" data-correcta="1" onclick="limitarCheckboxes('pregunta67')">
+<label class="puntito" for="p67-a"><pr>a) país</pr></label>
+
+<input type="checkbox" id="p67-b" name="pregunta67" onclick="limitarCheckboxes('pregunta67')">
+<label class="puntito" for="p67-b"><pr>b) ocupación</pr></label>
+
+<input type="checkbox" id="p67-c" name="pregunta67" data-correcta="1" onclick="limitarCheckboxes('pregunta67')">
+<label class="puntito" for="p67-c"><pr>c) derechos</pr></label>
+
+<input type="checkbox" id="p67-d" name="pregunta67" onclick="limitarCheckboxes('pregunta67')">
+<label class="puntito" for="p67-d"><pr>d) propiedad</pr></label>
+
+<input type="checkbox" id="p67-e" name="pregunta67" onclick="limitarCheckboxes('pregunta67')">
+<label class="puntito" for="p67-e"><pr>e) voto</pr></label>
+</div>
+</div>
+
+<!-- 68 -->
+<div class="pregunta">
+<label>Pregunta 11.- Un museo tiene siempre:</label>
+<div class="escala">
+<input type="checkbox" id="p68-a" name="pregunta68" onclick="limitarCheckboxes('pregunta68')">
+<label class="puntito" for="p68-a"><pr>a) animales</pr></label>
+
+<input type="checkbox" id="p68-b" name="pregunta68" data-correcta="1" onclick="limitarCheckboxes('pregunta68')">
+<label class="puntito" for="p68-b"><pr>b) orden</pr></label>
+
+<input type="checkbox" id="p68-c" name="pregunta68" data-correcta="1" onclick="limitarCheckboxes('pregunta68')">
+<label class="puntito" for="p68-c"><pr>c) colecciones</pr></label>
+
+<input type="checkbox" id="p68-d" name="pregunta68" onclick="limitarCheckboxes('pregunta68')">
+<label class="puntito" for="p68-d"><pr>d) minerales</pr></label>
+
+<input type="checkbox" id="p68-e" name="pregunta68" onclick="limitarCheckboxes('pregunta68')">
+<label class="puntito" for="p68-e"><pr>e) fósiles</pr></label>
+</div>
+</div>
+
+<!-- 69 -->
+<div class="pregunta">
+<label>Pregunta 12.- Un compromiso implica siempre:</label>
+<div class="escala">
+<input type="checkbox" id="p69-a" name="pregunta69" data-correcta="1" onclick="limitarCheckboxes('pregunta69')">
+<label class="puntito" for="p69-a"><pr>a) obligación</pr></label>
+
+<input type="checkbox" id="p69-b" name="pregunta69" data-correcta="1" onclick="limitarCheckboxes('pregunta69')">
+<label class="puntito" for="p69-b"><pr>b) acuerdo</pr></label>
+
+<input type="checkbox" id="p69-c" name="pregunta69" onclick="limitarCheckboxes('pregunta69')">
+<label class="puntito" for="p69-c"><pr>c) amistad</pr></label>
+
+<input type="checkbox" id="p69-d" name="pregunta69" onclick="limitarCheckboxes('pregunta69')">
+<label class="puntito" for="p69-d"><pr>d) respuesta</pr></label>
+
+<input type="checkbox" id="p69-e" name="pregunta69" onclick="limitarCheckboxes('pregunta69')">
+<label class="puntito" for="p69-e"><pr>e) satisfacción</pr></label>
+</div>
+</div>
+
+<!-- 70 -->
+<div class="pregunta">
+<label>Pregunta 13.- Un bosque tiene siempre:</label>
+<div class="escala">
+<input type="checkbox" id="p70-a" name="pregunta70" onclick="limitarCheckboxes('pregunta70')">
+<label class="puntito" for="p70-a"><pr>a) animales</pr></label>
+
+<input type="checkbox" id="p70-b" name="pregunta70" onclick="limitarCheckboxes('pregunta70')">
+<label class="puntito" for="p70-b"><pr>b) flores</pr></label>
+
+<input type="checkbox" id="p70-c" name="pregunta70" data-correcta="1" onclick="limitarCheckboxes('pregunta70')">
+<label class="puntito" for="p70-c"><pr>c) sombras</pr></label>
+
+<input type="checkbox" id="p70-d" name="pregunta70" onclick="limitarCheckboxes('pregunta70')">
+<label class="puntito" for="p70-d"><pr>d) maleza</pr></label>
+
+<input type="checkbox" id="p70-e" name="pregunta70" data-correcta="1" onclick="limitarCheckboxes('pregunta70')">
+<label class="puntito" for="p70-e"><pr>e) arboleda</pr></label>
+</div>
+</div>
+
+<!-- 71 -->
+<div class="pregunta">
+<label>Pregunta 14.- Los obstáculos tienen siempre:</label>
+<div class="escala">
+<input type="checkbox" id="p71-a" name="pregunta71" data-correcta="1" onclick="limitarCheckboxes('pregunta71')">
+<label class="puntito" for="p71-a"><pr>a) dificultad</pr></label>
+
+<input type="checkbox" id="p71-b" name="pregunta71" onclick="limitarCheckboxes('pregunta71')">
+<label class="puntito" for="p71-b"><pr>b) desaliento</pr></label>
+
+<input type="checkbox" id="p71-c" name="pregunta71" onclick="limitarCheckboxes('pregunta71')">
+<label class="puntito" for="p71-c"><pr>c) fracaso</pr></label>
+
+<input type="checkbox" id="p71-d" name="pregunta71" data-correcta="1" onclick="limitarCheckboxes('pregunta71')">
+<label class="puntito" for="p71-d"><pr>d) impedimento</pr></label>
+
+<input type="checkbox" id="p71-e" name="pregunta71" onclick="limitarCheckboxes('pregunta71')">
+<label class="puntito" for="p71-e"><pr>e) estímulo</pr></label>
+</div>
+</div>
+
+<!-- 72 -->
+<div class="pregunta">
+<label>Pregunta 15.- El aborrecimiento implica siempre:</label>
+<div class="escala">
+<input type="checkbox" id="p72-a" name="pregunta72" data-correcta="1" onclick="limitarCheckboxes('pregunta72')">
+<label class="puntito" for="p72-a"><pr>a) aversión</pr></label>
+
+<input type="checkbox" id="p72-b" name="pregunta72" data-correcta="1" onclick="limitarCheckboxes('pregunta72')">
+<label class="puntito" for="p72-b"><pr>b) desagrado</pr></label>
+
+<input type="checkbox" id="p72-c" name="pregunta72" onclick="limitarCheckboxes('pregunta72')">
+<label class="puntito" for="p72-c"><pr>c) temor</pr></label>
+
+<input type="checkbox" id="p72-d" name="pregunta72" onclick="limitarCheckboxes('pregunta72')">
+<label class="puntito" for="p72-d"><pr>d) ira</pr></label>
+
+<input type="checkbox" id="p72-e" name="pregunta72" onclick="limitarCheckboxes('pregunta72')">
+<label class="puntito" for="p72-e"><pr>e) timidez</pr></label>
+</div>
+</div>
+
+<!-- 73 -->
+<div class="pregunta">
+<label>Pregunta 16.- Una revista tiene siempre:</label>
+<div class="escala">
+<input type="checkbox" id="p73-a" name="pregunta73" onclick="limitarCheckboxes('pregunta73')">
+<label class="puntito" for="p73-a"><pr>a) anuncios</pr></label>
+
+<input type="checkbox" id="p73-b" name="pregunta73" data-correcta="1" onclick="limitarCheckboxes('pregunta73')">
+<label class="puntito" for="p73-b"><pr>b) papel</pr></label>
+
+<input type="checkbox" id="p73-c" name="pregunta73" onclick="limitarCheckboxes('pregunta73')">
+<label class="puntito" for="p73-c"><pr>c) fotografías</pr></label>
+
+<input type="checkbox" id="p73-d" name="pregunta73" onclick="limitarCheckboxes('pregunta73')">
+<label class="puntito" for="p73-d"><pr>d) grabados</pr></label>
+
+<input type="checkbox" id="p73-e" name="pregunta73" data-correcta="1" onclick="limitarCheckboxes('pregunta73')">
+<label class="puntito" for="p73-e"><pr>e) impresión</pr></label>
+</div>
+</div>
+
+<!-- 74 -->
+<div class="pregunta">
+<label>Pregunta 17.- La controversia implica siempre:</label>
+<div class="escala">
+<input type="checkbox" id="p74-a" name="pregunta74" data-correcta="1" onclick="limitarCheckboxes('pregunta74')">
+<label class="puntito" for="p74-a"><pr>a) argumentos</pr></label>
+
+<input type="checkbox" id="p74-b" name="pregunta74" data-correcta="1" onclick="limitarCheckboxes('pregunta74')">
+<label class="puntito" for="p74-b"><pr>b) desacuerdos</pr></label>
+
+<input type="checkbox" id="p74-c" name="pregunta74" onclick="limitarCheckboxes('pregunta74')">
+<label class="puntito" for="p74-c"><pr>c) aversión</pr></label>
+
+<input type="checkbox" id="p74-d" name="pregunta74" onclick="limitarCheckboxes('pregunta74')">
+<label class="puntito" for="p74-d"><pr>d) gritar</pr></label>
+
+<input type="checkbox" id="p74-e" name="pregunta74" onclick="limitarCheckboxes('pregunta74')">
+<label class="puntito" for="p74-e"><pr>e) derrota</pr></label>
+</div>
+</div>
+
+<!-- 75 -->
+<div class="pregunta">
+<label>Pregunta 18.- Un barco tiene siempre:</label>
+<div class="escala">
+<input type="checkbox" id="p75-a" name="pregunta75" onclick="limitarCheckboxes('pregunta75')">
+<label class="puntito" for="p75-a"><pr>a) maquinaria</pr></label>
+
+<input type="checkbox" id="p75-b" name="pregunta75" onclick="limitarCheckboxes('pregunta75')">
+<label class="puntito" for="p75-b"><pr>b) cañones</pr></label>
+
+<input type="checkbox" id="p75-c" name="pregunta75" data-correcta="1" onclick="limitarCheckboxes('pregunta75')">
+<label class="puntito" for="p75-c"><pr>c) quilla</pr></label>
+
+<input type="checkbox" id="p75-d" name="pregunta75" data-correcta="1" onclick="limitarCheckboxes('pregunta75')">
+<label class="puntito" for="p75-d"><pr>d) timón</pr></label>
+
+<input type="checkbox" id="p75-e" name="pregunta75" onclick="limitarCheckboxes('pregunta75')">
+<label class="puntito" for="p75-e"><pr>e) velas</pr></label>
+</div>
+
+</div>
+	<center><button onclick="iniciarSecciones(4)"><strong>SIGUIENTE</strong></button></center>
+</div>
+
+
+<div id="seccion5" class="seccion">
+
+<h1>SERIE 5</h1>
+<h3>Instrucciones: Escriba la respuesta correcta.</h3>
+ <div class="bloque">
+
+<div class="pregunta">
+  <label>Pregunta 1.- A 2 por 5 centavos, ¿cuántos lápices pueden comprarse con 50 centavos?</label>
+  <div class="escala">
+    <input type="number" step="any" name="pregunta76" data-correcta="20">
+  </div>
+</div>
+
+<div class="pregunta">
+  <label>Pregunta 2.- ¿Cuántas horas tardará un automóvil en recorrer 660 kilómetros a una velocidad de 60 kilómetros por hora?</label>
+  <div class="escala">
+    <input type="number" step="any" name="pregunta77" data-correcta="11">
+  </div>
+</div>
+
+<div class="pregunta">
+  <label>Pregunta 3.- Si un hombre gana $20 diarios y gasta $14, ¿cuántos días tardará en ahorrar $300?</label>
+  <div class="escala">
+    <input type="number" step="any" name="pregunta78" data-correcta="50">
+  </div>
+</div>
+
+<div class="pregunta">
+  <label>Pregunta 4.- Si dos pasteles cuestan $0.60 ¿cuántos centavos cuesta la sexta parte de un pastel?</label>
+  <div class="escala">
+    <input type="number" step="any" name="pregunta79" data-correcta="0.05">
+  </div>
+</div>
+
+<div class="pregunta">
+  <label>Pregunta 5.- ¿Cuántas veces más es 2 × 3 × 4 × 6 que 3 × 4?</label>
+  <div class="escala">
+    <input type="number" step="any" name="pregunta80" data-correcta="12">
+  </div>
+</div>
+
+<div class="pregunta">
+  <label>Pregunta 6.- ¿Cuánto es el 16% de $120?</label>
+  <div class="escala">
+    <input type="number" step="any" name="pregunta81" data-correcta="19.2">
+  </div>
+</div>
+
+<div class="pregunta">
+  <label>Pregunta 7.- El 4% de $1,000 es igual al 8% ¿de qué cantidad?</label>
+  <div class="escala">
+    <input type="number" step="any" name="pregunta82" data-correcta="500">
+  </div>
+</div>
+
+<div class="pregunta">
+  <label>Pregunta 8.- La capacidad de un refrigerador rectangular es de 48 m³. Si tiene 6 m de largo y 4 m de ancho, ¿cuál es su altura?</label>
+  <div class="escala">
+    <input type="number" step="any" name="pregunta83" data-correcta="2">
+  </div>
+</div>
+
+<div class="pregunta">
+  <label>Pregunta 9.- Si siete hombres hacen un pozo de 40 metros en dos días, ¿cuántos hombres se necesitan para hacerlo en medio día?</label>
+  <div class="escala">
+    <input type="number" step="any" name="pregunta84" data-correcta="28">
+  </div>
+</div>
+
+
+<div class="pregunta">
+  <label>Pregunta 10.- A tiene 180; B tiene 2/3 de lo que tiene A; y C ½ de lo que tiene B, ¿cuánto tienen todos juntos?</label>
+  <div class="escala">
+    <input type="number" step="any" name="pregunta85" data-correcta="360">
+  </div>
+</div>
+
+<div class="pregunta">
+  <label>Pregunta 11.- Si un hombre corre 100 metros en 10 segundos, ¿cuántos metros recorrerá en promedio en 1/5 de segundo?</label>
+  <div class="escala">
+    <input type="number" step="any" name="pregunta86" data-correcta="2">
+  </div>
+</div>
+
+<div class="pregunta">
+  <label>Pregunta 12.- Un hombre gasta 1/4 de su sueldo en casa y alimentos y 4/8 en otros gastos, ¿qué porcentaje de su sueldo ahorra?</label>
+  <div class="escala">
+    <input type="number" step="any" name="pregunta87" data-correcta="25">
+  </div>
+
+</div>
+
+</div>
+	<center><button onclick="iniciarSecciones(5)"><strong>SIGUIENTE</strong></button></center>
+</div>
+
+
+<div id="seccion6" class="seccion">
+
+<h1>SERIE 6</h1>
+<h3>Instrucciones: Seleccione "SI" o "NO", según corresponda.</h3>
+ <div class="bloque">
+</div>
+
+<!-- 88 -->
+<div class="pregunta">
+  <label>Pregunta 1.- ¿La higiene es esencial para la salud?</label>
+  <div class="escala">
+    <input type="radio" id="p88-si" name="pregunta88" value="1">
+    <label for="p88-si" class="puntito"><pr>SI</pr></label>
+
+    <input type="radio" id="p88-no" name="pregunta88" value="0">
+    <label for="p88-no" class="puntito"><pr>NO</pr></label>
+  </div>
+</div>
+
+<!-- 89 -->
+<div class="pregunta">
+  <label>Pregunta 2.- ¿Los taquígrafos usan el microscopio?</label>
+  <div class="escala">
+    <input type="radio" id="p89-si" name="pregunta89" value="0">
+    <label for="p89-si" class="puntito"><pr>SI</pr></label>
+
+    <input type="radio" id="p89-no" name="pregunta89" value="1">
+    <label for="p89-no" class="puntito"><pr>NO</pr></label>
+  </div>
+</div>
+
+<!-- 90 -->
+<div class="pregunta">
+  <label>Pregunta 3.- ¿Los tiranos son justos con sus inferiores?</label>
+  <div class="escala">
+    <input type="radio" id="p90-si" name="pregunta90" value="0">
+    <label for="p90-si" class="puntito"><pr>SI</pr></label>
+
+    <input type="radio" id="p90-no" name="pregunta90" value="1">
+    <label for="p90-no" class="puntito"><pr>NO</pr></label>
+  </div>
+</div>
+
+<!-- 91 -->
+<div class="pregunta">
+  <label>Pregunta 4.- ¿Las personas desamparadas están sujetas con frecuencia a la caridad?</label>
+  <div class="escala">
+    <input type="radio" id="p91-si" name="pregunta91" value="1">
+    <label for="p91-si" class="puntito"><pr>SI</pr></label>
+
+    <input type="radio" id="p91-no" name="pregunta91" value="0">
+    <label for="p91-no" class="puntito"><pr>NO</pr></label>
+  </div>
+</div>
+
+<!-- 92 -->
+<div class="pregunta">
+  <label>Pregunta 5.- ¿Las personas venerables son por lo común respetadas?</label>
+  <div class="escala">
+    <input type="radio" id="p92-si" name="pregunta92" value="1">
+    <label for="p92-si" class="puntito"><pr>SI</pr></label>
+
+    <input type="radio" id="p92-no" name="pregunta92" value="0">
+    <label for="p92-no" class="puntito"><pr>NO</pr></label>
+  </div>
+</div>
+
+<!-- 93 -->
+<div class="pregunta">
+  <label>Pregunta 6.- ¿Es el escorbuto un medicamento?</label>
+  <div class="escala">
+    <input type="radio" id="p93-si" name="pregunta93" value="0">
+    <label for="p93-si" class="puntito"><pr>SI</pr></label>
+
+    <input type="radio" id="p93-no" name="pregunta93" value="1">
+    <label for="p93-no" class="puntito"><pr>NO</pr></label>
+  </div>
+</div>
+
+<!-- 94 -->
+<div class="pregunta">
+  <label>Pregunta 7.- ¿Es la amonestación una clase de instrumento musical?</label>
+  <div class="escala">
+    <input type="radio" id="p94-si" name="pregunta94" value="0">
+    <label for="p94-si" class="puntito"><pr>SI</pr></label>
+
+    <input type="radio" id="p94-no" name="pregunta94" value="1">
+    <label for="p94-no" class="puntito"><pr>NO</pr></label>
+  </div>
+</div>
+
+<!-- 95 -->
+<div class="pregunta">
+  <label>Pregunta 8.- ¿Son los colores opacos preferidos para las banderas nacionales?</label>
+  <div class="escala">
+    <input type="radio" id="p95-si" name="pregunta95" value="0">
+    <label for="p95-si" class="puntito"><pr>SI</pr></label>
+
+    <input type="radio" id="p95-no" name="pregunta95" value="1">
+    <label for="p95-no" class="puntito"><pr>NO</pr></label>
+  </div>
+</div>
+
+<!-- 96 -->
+<div class="pregunta">
+  <label>Pregunta 9.- ¿Las cosas misteriosas son a veces pavorosas?</label>
+  <div class="escala">
+    <input type="radio" id="p96-si" name="pregunta96" value="1">
+    <label for="p96-si" class="puntito"><pr>SI</pr></label>
+
+    <input type="radio" id="p96-no" name="pregunta96" value="0">
+    <label for="p96-no" class="puntito"><pr>NO</pr></label>
+  </div>
+</div>
+
+<!-- 97 -->
+<div class="pregunta">
+  <label>Pregunta 10.- ¿Las personas conscientes cometen alguna vez errores?</label>
+  <div class="escala">
+    <input type="radio" id="p97-si" name="pregunta97" value="1">
+    <label for="p97-si" class="puntito"><pr>SI</pr></label>
+
+    <input type="radio" id="p97-no" name="pregunta97" value="0">
+    <label for="p97-no" class="puntito"><pr>NO</pr></label>
+  </div>
+</div>
+
+<!-- 98 -->
+<div class="pregunta">
+  <label>Pregunta 11.- ¿Son carnívoros los carneros?</label>
+  <div class="escala">
+    <input type="radio" id="p98-si" name="pregunta98" value="0">
+    <label for="p98-si" class="puntito"><pr>SI</pr></label>
+
+    <input type="radio" id="p98-no" name="pregunta98" value="1">
+    <label for="p98-no" class="puntito"><pr>NO</pr></label>
+  </div>
+</div>
+
+<!-- 99 -->
+<div class="pregunta">
+  <label>Pregunta 12.- ¿Se dan asignaturas a los caballos?</label>
+  <div class="escala">
+    <input type="radio" id="p99-si" name="pregunta99" value="0">
+    <label for="p99-si" class="puntito"><pr>SI</pr></label>
+
+    <input type="radio" id="p99-no" name="pregunta99" value="1">
+    <label for="p99-no" class="puntito"><pr>NO</pr></label>
+  </div>
+</div>
+
+<!-- 100 -->
+<div class="pregunta">
+  <label>Pregunta 13.- ¿Las cartas anónimas llevan alguna vez firma de quien las escribe?</label>
+  <div class="escala">
+    <input type="radio" id="p100-si" name="pregunta100" value="0">
+    <label for="p100-si" class="puntito"><pr>SI</pr></label>
+
+    <input type="radio" id="p100-no" name="pregunta100" value="1">
+    <label for="p100-no" class="puntito"><pr>NO</pr></label>
+  </div>
+</div>
+
+<!-- 101 -->
+<div class="pregunta">
+  <label>Pregunta 14.- ¿Son discontinuos los sonidos intermitentes?</label>
+  <div class="escala">
+    <input type="radio" id="p101-si" name="pregunta101" value="1">
+    <label for="p101-si" class="puntito"><pr>SI</pr></label>
+
+    <input type="radio" id="p101-no" name="pregunta101" value="0">
+    <label for="p101-no" class="puntito"><pr>NO</pr></label>
+  </div>
+</div>
+
+<!-- 102 -->
+<div class="pregunta">
+  <label>Pregunta 15.- ¿Las enfermedades estimulan el buen juicio?</label>
+  <div class="escala">
+    <input type="radio" id="p102-si" name="pregunta102" value="0">
+    <label for="p102-si" class="puntito"><pr>SI</pr></label>
+
+    <input type="radio" id="p102-no" name="pregunta102" value="1">
+    <label for="p102-no" class="puntito"><pr>NO</pr></label>
+  </div>
+</div>
+
+<!-- 103 -->
+<div class="pregunta">
+  <label>Pregunta 16.- ¿Son siempre perversos los hechos premeditados?</label>
+  <div class="escala">
+    <input type="radio" id="p103-si" name="pregunta103" value="0">
+    <label for="p103-si" class="puntito"><pr>SI</pr></label>
+
+    <input type="radio" id="p103-no" name="pregunta103" value="1">
+    <label for="p103-no" class="puntito"><pr>NO</pr></label>
+  </div>
+</div>
+
+<!-- 104 -->
+<div class="pregunta">
+  <label>Pregunta 17.- ¿El contacto social tiende a reducir la timidez?</label>
+  <div class="escala">
+    <input type="radio" id="p104-si" name="pregunta104" value="1">
+    <label for="p104-si" class="puntito"><pr>SI</pr></label>
+
+    <input type="radio" id="p104-no" name="pregunta104" value="0">
+    <label for="p104-no" class="puntito"><pr>NO</pr></label>
+  </div>
+</div>
+
+<!-- 105 -->
+<div class="pregunta">
+  <label>Pregunta 18.- ¿Son enfermas todas las personas que tienen mal carácter?</label>
+  <div class="escala">
+    <input type="radio" id="p105-si" name="pregunta105" value="0">
+    <label for="p105-si" class="puntito"><pr>SI</pr></label>
+
+    <input type="radio" id="p105-no" name="pregunta105" value="1">
+    <label for="p105-no" class="puntito"><pr>NO</pr></label>
+  </div>
+</div>
+
+<!-- 106 -->
+<div class="pregunta">
+  <label>Pregunta 19.- ¿Se caracteriza generalmente el rencor por la persistencia?</label>
+  <div class="escala">
+    <input type="radio" id="p106-si" name="pregunta106" value="1">
+    <label for="p106-si" class="puntito"><pr>SI</pr></label>
+
+    <input type="radio" id="p106-no" name="pregunta106" value="0">
+    <label for="p106-no" class="puntito"><pr>NO</pr></label>
+  </div>
+</div>
+
+<!-- 107 -->
+<div class="pregunta">
+  <label>Pregunta 20.- ¿Meticuloso quiere decir lo mismo que cuidadoso?</label>
+  <div class="escala">
+    <input type="radio" id="p107-si" name="pregunta107" value="1">
+    <label for="p107-si" class="puntito"><pr>SI</pr></label>
+
+    <input type="radio" id="p107-no" name="pregunta107" value="0">
+    <label for="p107-no" class="puntito"><pr>NO</pr></label>
+  </div>
+
+ </div>
+	<center><button onclick="iniciarSecciones(6)"><strong>SIGUIENTE</strong></button></center>
+</div>
+
+
+<div id="seccion7" class="seccion">
+
+<h1>SERIE 7</h1>
+<h3>Instrucciones: Encuentre la relación y complete el enunciado.</h3>
+ <div class="bloque">
+</div>
+
+<!-- 108 -->
+<div class="pregunta">
+  <label>Pregunta 1.- ABRIGO es a USAR como el PAN es a:</label>
+  <div class="escala">
+    <input type="radio" id="p108-a" name="pregunta108" value="0">
+    <label for="p108-a" class="puntito"><pr>a) años</pr></label>
+
+    <input type="radio" id="p108-b" name="pregunta108" value="0">
+    <label for="p108-b" class="puntito"><pr>b) hambre</pr></label>
+
+    <input type="radio" id="p108-c" name="pregunta108" value="0">
+    <label for="p108-c" class="puntito"><pr>c) agua</pr></label>
+
+    <input type="radio" id="p108-d" name="pregunta108" value="1">
+    <label for="p108-d" class="puntito"><pr>d) cocinar</pr></label>
+  </div>
+</div>
+
+<!-- 109 -->
+<div class="pregunta">
+  <label>Pregunta 2.- SEMANA es a MES como MES es a:</label>
+  <div class="escala">
+    <input type="radio" id="p109-a" name="pregunta109" value="1">
+    <label for="p109-a" class="puntito"><pr>a) años</pr></label>
+
+    <input type="radio" id="p109-b" name="pregunta109" value="0">
+    <label for="p109-b" class="puntito"><pr>b) hora</pr></label>
+
+    <input type="radio" id="p109-c" name="pregunta109" value="0">
+    <label for="p109-c" class="puntito"><pr>c) minuto</pr></label>
+
+    <input type="radio" id="p109-d" name="pregunta109" value="0">
+    <label for="p109-d" class="puntito"><pr>d) siglo</pr></label>
+  </div>
+</div>
+
+<!-- 110 -->
+<div class="pregunta">
+  <label>Pregunta 3.- LEÓN es a ANIMAL como ROSA es a:</label>
+  <div class="escala">
+    <input type="radio" id="p110-a" name="pregunta110" value="0">
+    <label for="p110-a" class="puntito"><pr>a) olor</pr></label>
+
+    <input type="radio" id="p110-b" name="pregunta110" value="0">
+    <label for="p110-b" class="puntito"><pr>b) hoja</pr></label>
+
+    <input type="radio" id="p110-c" name="pregunta110" value="1">
+    <label for="p110-c" class="puntito"><pr>c) planta</pr></label>
+
+    <input type="radio" id="p110-d" name="pregunta110" value="0">
+    <label for="p110-d" class="puntito"><pr>d) espina</pr></label>
+  </div>
+</div>
+
+<!-- 111 -->
+<div class="pregunta">
+  <label>Pregunta 4.- LIBERTAD es a INDEPENDENCIA como CAUTIVO es a:</label>
+  <div class="escala">
+    <input type="radio" id="p111-a" name="pregunta111" value="0">
+    <label for="p111-a" class="puntito"><pr>a) negro</pr></label>
+
+    <input type="radio" id="p111-b" name="pregunta111" value="1">
+    <label for="p111-b" class="puntito"><pr>b) esclavitud</pr></label>
+
+    <input type="radio" id="p111-c" name="pregunta111" value="0">
+    <label for="p111-c" class="puntito"><pr>c) libre</pr></label>
+
+    <input type="radio" id="p111-d" name="pregunta111" value="0">
+    <label for="p111-d" class="puntito"><pr>d) sufrir</pr></label>
+  </div>
+</div>
+
+<!-- 112 -->
+<div class="pregunta">
+  <label>Pregunta 5.- DECIR es a DIJO como ESTAR es a:</label>
+  <div class="escala">
+    <input type="radio" id="p112-a" name="pregunta112" value="0">
+    <label for="p112-a" class="puntito"><pr>a) cantar</pr></label>
+
+    <input type="radio" id="p112-b" name="pregunta112" value="1">
+    <label for="p112-b" class="puntito"><pr>b) estuvo</pr></label>
+
+    <input type="radio" id="p112-c" name="pregunta112" value="0">
+    <label for="p112-c" class="puntito"><pr>c) hablando</pr></label>
+
+    <input type="radio" id="p112-d" name="pregunta112" value="0">
+    <label for="p112-d" class="puntito"><pr>d) cantó</pr></label>
+  </div>
+</div>
+
+<!-- 113 -->
+<div class="pregunta">
+  <label>Pregunta 6.- LUNES es a MARTES como VIERNES es a:</label>
+  <div class="escala">
+    <input type="radio" id="p113-a" name="pregunta113" value="0">
+    <label for="p113-a" class="puntito"><pr>a) semana</pr></label>
+
+    <input type="radio" id="p113-b" name="pregunta113" value="0">
+    <label for="p113-b" class="puntito"><pr>b) jueves</pr></label>
+
+    <input type="radio" id="p113-c" name="pregunta113" value="0">
+    <label for="p113-c" class="puntito"><pr>c) día</pr></label>
+
+    <input type="radio" id="p113-d" name="pregunta113" value="1">
+    <label for="p113-d" class="puntito"><pr>d) sábado</pr></label>
+  </div>
+</div>
+
+<!-- 114 -->
+<div class="pregunta">
+  <label>Pregunta 7.- PLOMO es a PESADO como CORCHO es a:</label>
+  <div class="escala">
+    <input type="radio" id="p114-a" name="pregunta114" value="0">
+    <label for="p114-a" class="puntito"><pr>a) botella</pr></label>
+
+    <input type="radio" id="p114-b" name="pregunta114" value="0">
+    <label for="p114-b" class="puntito"><pr>b) peso</pr></label>
+
+    <input type="radio" id="p114-c" name="pregunta114" value="1">
+    <label for="p114-c" class="puntito"><pr>c) ligero</pr></label>
+
+    <input type="radio" id="p114-d" name="pregunta114" value="0">
+    <label for="p114-d" class="puntito"><pr>d) flotar</pr></label>
+  </div>
+</div>
+
+<!-- 115 -->
+<div class="pregunta">
+  <label>Pregunta 8.- ÉXITO es a ALEGRÍA como FRACASO es a:</label>
+  <div class="escala">
+    <input type="radio" id="p115-a" name="pregunta115" value="1">
+    <label for="p115-a" class="puntito"><pr>a) tristeza</pr></label>
+
+    <input type="radio" id="p115-b" name="pregunta115" value="0">
+    <label for="p115-b" class="puntito"><pr>b) suerte</pr></label>
+
+    <input type="radio" id="p115-c" name="pregunta115" value="0">
+    <label for="p115-c" class="puntito"><pr>c) fracasar</pr></label>
+
+    <input type="radio" id="p115-d" name="pregunta115" value="0">
+    <label for="p115-d" class="puntito"><pr>d) trabajo</pr></label>
+  </div>
+</div>
+
+<!-- 116 -->
+<div class="pregunta">
+  <label>Pregunta 9.- GATO es a TIGRE como PERRO es a:</label>
+  <div class="escala">
+    <input type="radio" id="p116-a" name="pregunta116" value="1">
+    <label for="p116-a" class="puntito"><pr>a) lobo</pr></label>
+
+    <input type="radio" id="p116-b" name="pregunta116" value="0">
+    <label for="p116-b" class="puntito"><pr>b) ladrido</pr></label>
+
+    <input type="radio" id="p116-c" name="pregunta116" value="0">
+    <label for="p116-c" class="puntito"><pr>c) mordida</pr></label>
+
+    <input type="radio" id="p116-d" name="pregunta116" value="0">
+    <label for="p116-d" class="puntito"><pr>d) agarrar</pr></label>
+  </div>
+</div>
+
+<!-- 117 -->
+<div class="pregunta">
+  <label>Pregunta 10.- 4 es a 16 como 5 es a:</label>
+  <div class="escala">
+    <input type="radio" id="p117-a" name="pregunta117" value="0">
+    <label for="p117-a" class="puntito"><pr>a) 7</pr></label>
+
+    <input type="radio" id="p117-b" name="pregunta117" value="0">
+    <label for="p117-b" class="puntito"><pr>b) 45</pr></label>
+
+    <input type="radio" id="p117-c" name="pregunta117" value="0">
+    <label for="p117-c" class="puntito"><pr>c) 35</pr></label>
+
+    <input type="radio" id="p117-d" name="pregunta117" value="1">
+    <label for="p117-d" class="puntito"><pr>d) 25</pr></label>
+  </div>
+</div>
+
+<!-- 118 -->
+<div class="pregunta">
+  <label>Pregunta 11.- LLORAR es a REIR como TRISTE es a:</label>
+  <div class="escala">
+    <input type="radio" id="p118-a" name="pregunta118" value="0">
+    <label for="p118-a" class="puntito"><pr>a) muerte</pr></label>
+
+    <input type="radio" id="p118-b" name="pregunta118" value="1">
+    <label for="p118-b" class="puntito"><pr>b) alegría</pr></label>
+
+    <input type="radio" id="p118-c" name="pregunta118" value="0">
+    <label for="p118-c" class="puntito"><pr>c) mortaja</pr></label>
+
+    <input type="radio" id="p118-d" name="pregunta118" value="0">
+    <label for="p118-d" class="puntito"><pr>d) doctor</pr></label>
+  </div>
+</div>
+
+<!-- 119 -->
+<div class="pregunta">
+  <label>Pregunta 12.- VENENO es a MUERTE como ALIMENTO es a:</label>
+  <div class="escala">
+    <input type="radio" id="p119-a" name="pregunta119" value="0">
+    <label for="p119-a" class="puntito"><pr>a) comer</pr></label>
+
+    <input type="radio" id="p119-b" name="pregunta119" value="0">
+    <label for="p119-b" class="puntito"><pr>b) pájaro</pr></label>
+
+    <input type="radio" id="p119-c" name="pregunta119" value="1">
+    <label for="p119-c" class="puntito"><pr>c) vida</pr></label>
+
+    <input type="radio" id="p119-d" name="pregunta119" value="0">
+    <label for="p119-d" class="puntito"><pr>d) malo</pr></label>
+  </div>
+</div>
+
+<!-- 120 -->
+<div class="pregunta">
+  <label>Pregunta 13.- 1 es a 3 como 9 es a:</label>
+  <div class="escala">
+    <input type="radio" id="p120-a" name="pregunta120" value="0">
+    <label for="p120-a" class="puntito"><pr>a) 18</pr></label>
+
+    <input type="radio" id="p120-b" name="pregunta120" value="1">
+    <label for="p120-b" class="puntito"><pr>b) 27</pr></label>
+
+    <input type="radio" id="p120-c" name="pregunta120" value="0">
+    <label for="p120-c" class="puntito"><pr>c) 36</pr></label>
+
+    <input type="radio" id="p120-d" name="pregunta120" value="0">
+    <label for="p120-d" class="puntito"><pr>d) 45</pr></label>
+  </div>
+</div>
+
+<!-- 121 -->
+<div class="pregunta">
+  <label>Pregunta 14.- ALIMENTO es a HAMBRE como AGUA es a:</label>
+  <div class="escala">
+    <input type="radio" id="p121-a" name="pregunta121" value="0">
+    <label for="p121-a" class="puntito"><pr>a) beber</pr></label>
+
+    <input type="radio" id="p121-b" name="pregunta121" value="0">
+    <label for="p121-b" class="puntito"><pr>b) claro</pr></label>
+
+    <input type="radio" id="p121-c" name="pregunta121" value="1">
+    <label for="p121-c" class="puntito"><pr>c) sed</pr></label>
+
+    <input type="radio" id="p121-d" name="pregunta121" value="0">
+    <label for="p121-d" class="puntito"><pr>d) puro</pr></label>
+  </div>
+</div>
+
+<!-- 122 -->
+<div class="pregunta">
+  <label>Pregunta 15.- AQUÍ es a ALLÍ como ÉSTE es a:</label>
+  <div class="escala">
+    <input type="radio" id="p122-a" name="pregunta122" value="0">
+    <label for="p122-a" class="puntito"><pr>a) estos</pr></label>
+
+    <input type="radio" id="p122-b" name="pregunta122" value="1">
+    <label for="p122-b" class="puntito"><pr>b) aquellos</pr></label>
+
+    <input type="radio" id="p122-c" name="pregunta122" value="0">
+    <label for="p122-c" class="puntito"><pr>c) ese</pr></label>
+
+    <input type="radio" id="p122-d" name="pregunta122" value="0">
+    <label for="p122-d" class="puntito"><pr>d) entonces</pr></label>
+  </div>
+</div>
+
+<!-- 123 -->
+<div class="pregunta">
+  <label>Pregunta 16.- TIGRE es a PELO como TRUCHA es a:</label>
+  <div class="escala">
+    <input type="radio" id="p123-a" name="pregunta123" value="0">
+    <label for="p123-a" class="puntito"><pr>a) agua</pr></label>
+
+    <input type="radio" id="p123-b" name="pregunta123" value="0">
+    <label for="p123-b" class="puntito"><pr>b) pez</pr></label>
+
+    <input type="radio" id="p123-c" name="pregunta123" value="1">
+    <label for="p123-c" class="puntito"><pr>c) escama</pr></label>
+
+    <input type="radio" id="p123-d" name="pregunta123" value="0">
+    <label for="p123-d" class="puntito"><pr>d) nadar</pr></label>
+  </div>
+</div>
+
+<!-- 124 -->
+<div class="pregunta">
+  <label>Pregunta 17.- PERVERTIDO es a DEPRAVADO como INCORRUPTO es a:</label>
+  <div class="escala">
+    <input type="radio" id="p124-a" name="pregunta124" value="0">
+    <label for="p124-a" class="puntito"><pr>a) patria</pr></label>
+
+    <input type="radio" id="p124-b" name="pregunta124" value="1">
+    <label for="p124-b" class="puntito"><pr>b) honrado</pr></label>
+
+    <input type="radio" id="p124-c" name="pregunta124" value="0">
+    <label for="p124-c" class="puntito"><pr>c) sanción</pr></label>
+
+    <input type="radio" id="p124-d" name="pregunta124" value="0">
+    <label for="p124-d" class="puntito"><pr>d) estudio</pr></label>
+  </div>
+</div>
+
+<!-- 125 -->
+<div class="pregunta">
+  <label>Pregunta 18.- B es a D como SEGUNDO es a:</label>
+  <div class="escala">
+    <input type="radio" id="p125-a" name="pregunta125" value="0">
+    <label for="p125-a" class="puntito"><pr>a) tercero</pr></label>
+
+    <input type="radio" id="p125-b" name="pregunta125" value="0">
+    <label for="p125-b" class="puntito"><pr>b) último</pr></label>
+
+    <input type="radio" id="p125-c" name="pregunta125" value="1">
+    <label for="p125-c" class="puntito"><pr>c) cuarto</pr></label>
+
+    <input type="radio" id="p125-d" name="pregunta125" value="0">
+    <label for="p125-d" class="puntito"><pr>d) posterior</pr></label>
+  </div>
+</div>
+
+<!-- 126 -->
+<div class="pregunta">
+  <label>Pregunta 19.- ESTADO es a GOBIERNO como EJÉRCITO es a:</label>
+  <div class="escala">
+    <input type="radio" id="p126-a" name="pregunta126" value="0">
+    <label for="p126-a" class="puntito"><pr>a) marina</pr></label>
+
+    <input type="radio" id="p126-b" name="pregunta126" value="0">
+    <label for="p126-b" class="puntito"><pr>b) soldado</pr></label>
+
+    <input type="radio" id="p126-c" name="pregunta126" value="1">
+    <label for="p126-c" class="puntito"><pr>c) general</pr></label>
+
+    <input type="radio" id="p126-d" name="pregunta126" value="0">
+    <label for="p126-d" class="puntito"><pr>d) sargento</pr></label>
+  </div>
+</div>
+
+<!-- 127 -->
+<div class="pregunta">
+  <label>Pregunta 20.- SUJETO es a PREDICADO como NOMBRE es a:</label>
+  <div class="escala">
+    <input type="radio" id="p127-a" name="pregunta127" value="0">
+    <label for="p127-a" class="puntito"><pr>a) pronombre</pr></label>
+
+    <input type="radio" id="p127-b" name="pregunta127" value="0">
+    <label for="p127-b" class="puntito"><pr>b) adverbio</pr></label>
+
+    <input type="radio" id="p127-c" name="pregunta127" value="0">
+    <label for="p127-c" class="puntito"><pr>c) verbo</pr></label>
+
+    <input type="radio" id="p127-d" name="pregunta127" value="1">
+    <label for="p127-d" class="puntito"><pr>d) adjetivo</pr></label>
+  </div>
+
+</div>
+	<center><button onclick="iniciarSecciones(7)"><strong>SIGUIENTE</strong></button></center>
+</div>
+
+
+<div id="seccion8" class="seccion">
+
+<h1>SERIE 8</h1>
+<h3>Instrucciones: Las palabras de cada una de las oraciones siguientes están mezcladas, ordene cada una de las oraciones. Si el significado de la oración es VERDADERO, anote la letra “V”, si el significado es FALSO, anote la letra “F”.</h3>
+ <div class="bloque">
+</div>
+
+
+<!-- 128 -->
+<div class="pregunta">
+  <label>Pregunta 1.- Con crecen los niños edad la</label>
+  <div class="escala">
+    <input type="radio" id="p128-v" name="pregunta128" value="1">
+    <label for="p128-v" class="puntito"><pr>V</pr></label>
+
+    <input type="radio" id="p128-f" name="pregunta128" value="0">
+    <label for="p128-f" class="puntito"><pr>F</pr></label>
+  </div>
+</div>
+
+<!-- 129 -->
+<div class="pregunta">
+  <label>Pregunta 2.- Buena mar beber el para agua de es</label>
+  <div class="escala">
+    <input type="radio" id="p129-v" name="pregunta129" value="0">
+    <label for="p129-v" class="puntito"><pr>V</pr></label>
+
+    <input type="radio" id="p129-f" name="pregunta129" value="1">
+    <label for="p129-f" class="puntito"><pr>F</pr></label>
+  </div>
+</div>
+
+<!-- 130 -->
+<div class="pregunta">
+  <label>Pregunta 3.- Lo es paz la guerra opuesto la a</label>
+  <div class="escala">
+    <input type="radio" id="p130-v" name="pregunta130" value="1">
+    <label for="p130-v" class="puntito"><pr>V</pr></label>
+
+    <input type="radio" id="p130-f" name="pregunta130" value="0">
+    <label for="p130-f" class="puntito"><pr>F</pr></label>
+  </div>
+</div>
+
+<!-- 131 -->
+<div class="pregunta">
+  <label>Pregunta 4.- Caballos automóvil un que caminan los despacio más</label>
+  <div class="escala">
+    <input type="radio" id="p131-v" name="pregunta131" value="1">
+    <label for="p131-v" class="puntito"><pr>V</pr></label>
+
+    <input type="radio" id="p131-f" name="pregunta131" value="0">
+    <label for="p131-f" class="puntito"><pr>F</pr></label>
+  </div>
+</div>
+
+<!-- 132 -->
+<div class="pregunta">
+  <label>Pregunta 5.- Consejo a veces es buen seguir un difícil</label>
+  <div class="escala">
+    <input type="radio" id="p132-v" name="pregunta132" value="1">
+    <label for="p132-v" class="puntito"><pr>V</pr></label>
+
+    <input type="radio" id="p132-f" name="pregunta132" value="0">
+    <label for="p132-f" class="puntito"><pr>F</pr></label>
+  </div>
+</div>
+
+<!-- 133 -->
+<div class="pregunta">
+  <label>Pregunta 6.- Cuatrocientos todos páginas contienen libros los</label>
+  <div class="escala">
+    <input type="radio" id="p133-v" name="pregunta133" value="0">
+    <label for="p133-v" class="puntito"><pr>V</pr></label>
+
+    <input type="radio" id="p133-f" name="pregunta133" value="1">
+    <label for="p133-f" class="puntito"><pr>F</pr></label>
+  </div>
+</div>
+
+<!-- 134 -->
+<div class="pregunta">
+  <label>Pregunta 7.- Crecen las que fresas el más roble</label>
+  <div class="escala">
+    <input type="radio" id="p134-v" name="pregunta134" value="0">
+    <label for="p134-v" class="puntito"><pr>V</pr></label>
+
+    <input type="radio" id="p134-f" name="pregunta134" value="1">
+    <label for="p134-f" class="puntito"><pr>F</pr></label>
+  </div>
+</div>
+
+<!-- 135 -->
+<div class="pregunta">
+  <label>Pregunta 8.- Verdadera comprada no puede amistad ser</label>
+  <div class="escala">
+    <input type="radio" id="p135-v" name="pregunta135" value="1">
+    <label for="p135-v" class="puntito"><pr>V</pr></label>
+
+    <input type="radio" id="p135-f" name="pregunta135" value="0">
+    <label for="p135-f" class="puntito"><pr>F</pr></label>
+  </div>
+</div>
+
+<!-- 136 -->
+<div class="pregunta">
+  <label>Pregunta 9.- Envidia la perjudiciales gula son y la</label>
+  <div class="escala">
+    <input type="radio" id="p136-v" name="pregunta136" value="1">
+    <label for="p136-v" class="puntito"><pr>V</pr></label>
+
+    <input type="radio" id="p136-f" name="pregunta136" value="0">
+    <label for="p136-f" class="puntito"><pr>F</pr></label>
+  </div>
+</div>
+
+<!-- 137 -->
+<div class="pregunta">
+  <label>Pregunta 10.- Nunca acciones premiadas las deben buenas ser</label>
+  <div class="escala">
+    <input type="radio" id="p137-v" name="pregunta137" value="0">
+    <label for="p137-v" class="puntito"><pr>V</pr></label>
+
+    <input type="radio" id="p137-f" name="pregunta137" value="1">
+    <label for="p137-f" class="puntito"><pr>F</pr></label>
+  </div>
+</div>
+
+<!-- 138 -->
+<div class="pregunta">
+  <label>Pregunta 11.- Exteriores engañan nunca apariencias las nos</label>
+  <div class="escala">
+    <input type="radio" id="p138-v" name="pregunta138" value="0">
+    <label for="p138-v" class="puntito"><pr>V</pr></label>
+
+    <input type="radio" id="p138-f" name="pregunta138" value="1">
+    <label for="p138-f" class="puntito"><pr>F</pr></label>
+  </div>
+</div>
+
+<!-- 139 -->
+<div class="pregunta">
+  <label>Pregunta 12.- Nunca es hombre las que acciones demuestran un lo</label>
+  <div class="escala">
+    <input type="radio" id="p139-v" name="pregunta139" value="0">
+    <label for="p139-v" class="puntito"><pr>V</pr></label>
+
+    <input type="radio" id="p139-f" name="pregunta139" value="1">
+    <label for="p139-f" class="puntito"><pr>F</pr></label>
+  </div>
+</div>
+
+<!-- 140 -->
+<div class="pregunta">
+  <label>Pregunta 13.- Cierta siempre muerte de causan clase enfermedades</label>
+  <div class="escala">
+    <input type="radio" id="p140-v" name="pregunta140" value="1">
+    <label for="p140-v" class="puntito"><pr>V</pr></label>
+
+    <input type="radio" id="p140-f" name="pregunta140" value="0">
+    <label for="p140-f" class="puntito"><pr>F</pr></label>
+  </div>
+</div>
+
+<!-- 141 -->
+<div class="pregunta">
+  <label>Pregunta 14.- Odio indeseables aversión sentimientos el son la y</label>
+  <div class="escala">
+    <input type="radio" id="p141-v" name="pregunta141" value="1">
+    <label for="p141-v" class="puntito"><pr>V</pr></label>
+
+    <input type="radio" id="p141-f" name="pregunta141" value="0">
+    <label for="p141-f" class="puntito"><pr>F</pr></label>
+  </div>
+</div>
+
+<!-- 142 -->
+<div class="pregunta">
+  <label>Pregunta 15.- Frecuentemente por juzgar podemos acciones hombres nosotros sus a los</label>
+  <div class="escala">
+    <input type="radio" id="p142-v" name="pregunta142" value="1">
+    <label for="p142-v" class="puntito"><pr>V</pr></label>
+
+    <input type="radio" id="p142-f" name="pregunta142" value="0">
+    <label for="p142-f" class="puntito"><pr>F</pr></label>
+  </div>
+</div>
+
+<!-- 143 -->
+<div class="pregunta">
+  <label>Pregunta 16.- Una es sábana zarapes tan nunca los calientes como</label>
+  <div class="escala">
+    <input type="radio" id="p143-v" name="pregunta143" value="1">
+    <label for="p143-v" class="puntito"><pr>V</pr></label>
+
+    <input type="radio" id="p143-f" name="pregunta143" value="0">
+    <label for="p143-f" class="puntito"><pr>F</pr></label>
+  </div>
+</div>
+
+<!-- 144 -->
+<div class="pregunta">
+  <label>Pregunta 17.- Nunca que descuidados los tropiezan son</label>
+  <div class="escala">
+    <input type="radio" id="p144-v" name="pregunta144" value="0">
+    <label for="p144-v" class="puntito"><pr>V</pr></label>
+
+    <input type="radio" id="p144-f" name="pregunta144" value="1">
+    <label for="p144-f" class="puntito"><pr>F</pr></label>
+  </div>
+
+
+</div>
+	<center><button onclick="iniciarSecciones(8)"><strong>SIGUIENTE</strong></button></center>
+</div>
+
+
+<div id="seccion9" class="seccion">
+
+<h1>SERIE 9</h1>
+<h3>Instrucciones: Seleccione la palabra que no corresponda con las demás del renglón.</h3>
+ <div class="bloque">
+</div>
+
+<!-- 145 -->
+<div class="pregunta">
+  <label>Pregunta 1.-</label>
+  <div class="escala">
+    <input type="radio" id="p145-a" name="pregunta145" value="0"><label for="p145-a" class="puntito">a) saltar</label>
+    <input type="radio" id="p145-b" name="pregunta145" value="0"><label for="p145-b" class="puntito">b) correr</label>
+    <input type="radio" id="p145-c" name="pregunta145" value="0"><label for="p145-c" class="puntito">c) brincar</label>
+    <input type="radio" id="p145-d" name="pregunta145" value="1"><label for="p145-d" class="puntito">d) pararse</label>
+    <input type="radio" id="p145-e" name="pregunta145" value="0"><label for="p145-e" class="puntito">e) caminar</label>
+  </div>
+</div>
+
+<!-- 146 -->
+<div class="pregunta">
+  <label>Pregunta 2.-</label>
+  <div class="escala">
+    <input type="radio" id="p146-a" name="pregunta146" value="0"><label class="puntito" for="p146-a">a) monarquista</label>
+    <input type="radio" id="p146-b" name="pregunta146" value="0"><label class="puntito" for="p146-b">b) comunista</label>
+    <input type="radio" id="p146-c" name="pregunta146" value="0"><label class="puntito" for="p146-c">c) demócrata</label>
+    <input type="radio" id="p146-d" name="pregunta146" value="0"><label class="puntito" for="p146-d">d) anarquista</label>
+    <input type="radio" id="p146-e" name="pregunta146" value="1"><label class="puntito" for="p146-e">e) católico</label>
+  </div>
+</div>
+
+<!-- 147 -->
+<div class="pregunta">
+  <label>Pregunta 3.-</label>
+  <div class="escala">
+    <input type="radio" id="p147-a" name="pregunta147" value="0"><label class="puntito" for="p147-a">a) muerte</label>
+    <input type="radio" id="p147-b" name="pregunta147" value="0"><label class="puntito" for="p147-b">b) duelo</label>
+    <input type="radio" id="p147-c" name="pregunta147" value="1"><label class="puntito" for="p147-c">c) paseo</label>
+    <input type="radio" id="p147-d" name="pregunta147" value="0"><label class="puntito" for="p147-d">d) pobreza</label>
+    <input type="radio" id="p147-e" name="pregunta147" value="0"><label class="puntito" for="p147-e">e) tristeza</label>
+  </div>
+</div>
+
+<!-- 148 -->
+<div class="pregunta">
+  <label>Pregunta 4.-</label>
+  <div class="escala">
+    <input type="radio" id="p148-a" name="pregunta148" value="1"><label class="puntito" for="p148-a">a) carpintero</label>
+    <input type="radio" id="p148-b" name="pregunta148" value="0"><label class="puntito" for="p148-b">b) doctor</label>
+    <input type="radio" id="p148-c" name="pregunta148" value="0"><label class="puntito" for="p148-c">c) abogado</label>
+    <input type="radio" id="p148-d" name="pregunta148" value="0"><label class="puntito" for="p148-d">d) ingeniero</label>
+    <input type="radio" id="p148-e" name="pregunta148" value="0"><label class="puntito" for="p148-e">e) profesor</label>
+  </div>
+</div>
+
+<!-- 149 -->
+<div class="pregunta">
+  <label>Pregunta 5.-</label>
+  <div class="escala">
+    <input type="radio" id="p149-a" name="pregunta149" value="0"><label class="puntito" for="p149-a">a) cama</label>
+    <input type="radio" id="p149-b" name="pregunta149" value="0"><label class="puntito" for="p149-b">b) silla</label>
+    <input type="radio" id="p149-c" name="pregunta149" value="1"><label class="puntito" for="p149-c">c) plato</label>
+    <input type="radio" id="p149-d" name="pregunta149" value="0"><label class="puntito" for="p149-d">d) sofá</label>
+    <input type="radio" id="p149-e" name="pregunta149" value="0"><label class="puntito" for="p149-e">e) mesa</label>
+  </div>
+</div>
+
+<!-- 150 -->
+<div class="pregunta">
+  <label>Pregunta 6.-</label>
+  <div class="escala">
+    <input type="radio" id="p150-a" name="pregunta150" value="0"><label class="puntito" for="p150-a">a) Francisco</label>
+    <input type="radio" id="p150-b" name="pregunta150" value="0"><label class="puntito" for="p150-b">b) Santiago</label>
+    <input type="radio" id="p150-c" name="pregunta150" value="0"><label class="puntito" for="p150-c">c) Juan</label>
+    <input type="radio" id="p150-d" name="pregunta150" value="1"><label class="puntito" for="p150-d">d) Sara</label>
+    <input type="radio" id="p150-e" name="pregunta150" value="0"><label class="puntito" for="p150-e">e) Guillermo</label>
+  </div>
+</div>
+
+<!-- 151 -->
+<div class="pregunta">
+  <label>Pregunta 7.-</label>
+  <div class="escala">
+    <input type="radio" id="p151-a" name="pregunta151" value="0"><label class="puntito" for="p151-a">a) duro</label>
+    <input type="radio" id="p151-b" name="pregunta151" value="0"><label class="puntito" for="p151-b">b) áspero</label>
+    <input type="radio" id="p151-c" name="pregunta151" value="0"><label class="puntito" for="p151-c">c) liso</label>
+    <input type="radio" id="p151-d" name="pregunta151" value="0"><label class="puntito" for="p151-d">d) suave</label>
+    <input type="radio" id="p151-e" name="pregunta151" value="1"><label class="puntito" for="p151-e">e) dulce</label>
+  </div>
+</div>
+
+<!-- 152 -->
+<div class="pregunta">
+  <label>Pregunta 8.-</label>
+  <div class="escala">
+    <input type="radio" id="p152-a" name="pregunta152" value="1"><label class="puntito" for="p152-a">a) digestión</label>
+    <input type="radio" id="p152-b" name="pregunta152" value="0"><label class="puntito" for="p152-b">b) oído</label>
+    <input type="radio" id="p152-c" name="pregunta152" value="0"><label class="puntito" for="p152-c">c) vista</label>
+    <input type="radio" id="p152-d" name="pregunta152" value="0"><label class="puntito" for="p152-d">d) olfato</label>
+    <input type="radio" id="p152-e" name="pregunta152" value="0"><label class="puntito" for="p152-e">e) tacto</label>
+  </div>
+</div>
+
+<!-- 153 -->
+<div class="pregunta">
+  <label>Pregunta 9.-</label>
+  <div class="escala">
+    <input type="radio" id="p153-a" name="pregunta153" value="0"><label class="puntito" for="p153-a">a) automóvil</label>
+    <input type="radio" id="p153-b" name="pregunta153" value="0"><label class="puntito" for="p153-b">b) bicicleta</label>
+    <input type="radio" id="p153-c" name="pregunta153" value="0"><label class="puntito" for="p153-c">c) guayín</label>
+    <input type="radio" id="p153-d" name="pregunta153" value="1"><label class="puntito" for="p153-d">d) teléfono</label>
+    <input type="radio" id="p153-e" name="pregunta153" value="0"><label class="puntito" for="p153-e">e) tren</label>
+  </div>
+</div>
+
+<!-- 154 -->
+<div class="pregunta">
+  <label>Pregunta 10.-</label>
+  <div class="escala">
+    <input type="radio" id="p154-a" name="pregunta154" value="0"><label class="puntito" for="p154-a">a) abajo</label>
+    <input type="radio" id="p154-b" name="pregunta154" value="0"><label class="puntito" for="p154-b">b) acá</label>
+    <input type="radio" id="p154-c" name="pregunta154" value="1"><label class="puntito" for="p154-c">c) reciente</label>
+    <input type="radio" id="p154-d" name="pregunta154" value="0"><label class="puntito" for="p154-d">d) arriba</label>
+    <input type="radio" id="p154-e" name="pregunta154" value="0"><label class="puntito" for="p154-e">e) allá</label>
+  </div>
+</div>
+
+<!-- 155 -->
+<div class="pregunta">
+  <label>Pregunta 11.-</label>
+  <div class="escala">
+    <input type="radio" id="p155-a" name="pregunta155" value="0"><label class="puntito" for="p155-a">a) Hidalgo</label>
+    <input type="radio" id="p155-b" name="pregunta155" value="0"><label class="puntito" for="p155-b">b) Morelos</label>
+    <input type="radio" id="p155-c" name="pregunta155" value="0"><label class="puntito" for="p155-c">c) Bravo</label>
+    <input type="radio" id="p155-d" name="pregunta155" value="0"><label class="puntito" for="p155-d">d) Matamoros</label>
+    <input type="radio" id="p155-e" name="pregunta155" value="1"><label class="puntito" for="p155-e">e) Bolívar</label>
+  </div>
+</div>
+
+<!-- 156 -->
+<div class="pregunta">
+  <label>Pregunta 12.-</label>
+  <div class="escala">
+    <input type="radio" id="p156-a" name="pregunta156" value="0"><label class="puntito" for="p156-a">a) danés</label>
+    <input type="radio" id="p156-b" name="pregunta156" value="0"><label class="puntito" for="p156-b">b) galgo</label>
+    <input type="radio" id="p156-c" name="pregunta156" value="0"><label class="puntito" for="p156-c">c) buldog</label>
+    <input type="radio" id="p156-d" name="pregunta156" value="0"><label class="puntito" for="p156-d">d) pekinés</label>
+    <input type="radio" id="p156-e" name="pregunta156" value="1"><label class="puntito" for="p156-e">e) longhorn</label>
+  </div>
+</div>
+
+<!-- 157 -->
+<div class="pregunta">
+  <label>Pregunta 13.-</label>
+  <div class="escala">
+    <input type="radio" id="p157-a" name="pregunta157" value="1"><label class="puntito" for="p157-a">a) tela</label>
+    <input type="radio" id="p157-b" name="pregunta157" value="0"><label class="puntito" for="p157-b">b) algodón</label>
+    <input type="radio" id="p157-c" name="pregunta157" value="0"><label class="puntito" for="p157-c">c) lino</label>
+    <input type="radio" id="p157-d" name="pregunta157" value="0"><label class="puntito" for="p157-d">d) seda</label>
+    <input type="radio" id="p157-e" name="pregunta157" value="0"><label class="puntito" for="p157-e">e) lana</label>
+  </div>
+</div>
+
+<!-- 158 -->
+<div class="pregunta">
+  <label>Pregunta 14.-</label>
+  <div class="escala">
+    <input type="radio" id="p158-a" name="pregunta158" value="0"><label class="puntito" for="p158-a">a) ira</label>
+    <input type="radio" id="p158-b" name="pregunta158" value="0"><label class="puntito" for="p158-b">b) odio</label>
+    <input type="radio" id="p158-c" name="pregunta158" value="0"><label class="puntito" for="p158-c">c) alegría</label>
+    <input type="radio" id="p158-d" name="pregunta158" value="0"><label class="puntito" for="p158-d">d) piedad</label>
+    <input type="radio" id="p158-e" name="pregunta158" value="1"><label class="puntito" for="p158-e">e) razón</label>
+  </div>
+</div>
+
+<!-- 159 -->
+<div class="pregunta">
+  <label>Pregunta 15.-</label>
+  <div class="escala">
+    <input type="radio" id="p159-a" name="pregunta159" value="0"><label class="puntito" for="p159-a">a) Edison</label>
+    <input type="radio" id="p159-b" name="pregunta159" value="0"><label class="puntito" for="p159-b">b) Franklin</label>
+    <input type="radio" id="p159-c" name="pregunta159" value="0"><label class="puntito" for="p159-c">c) Marconi</label>
+    <input type="radio" id="p159-d" name="pregunta159" value="0"><label class="puntito" for="p159-d">d) Fulton</label>
+    <input type="radio" id="p159-e" name="pregunta159" value="1"><label class="puntito" for="p159-e">e) Shakespeare</label>
+  </div>
+</div>
+
+<!-- 160 -->
+<div class="pregunta">
+  <label>Pregunta 16.-</label>
+  <div class="escala">
+    <input type="radio" id="p160-a" name="pregunta160" value="1"><label class="puntito" for="p160-a">a) mariposa</label>
+    <input type="radio" id="p160-b" name="pregunta160" value="0"><label class="puntito" for="p160-b">b) halcón</label>
+    <input type="radio" id="p160-c" name="pregunta160" value="0"><label class="puntito" for="p160-c">c) avestruz</label>
+    <input type="radio" id="p160-d" name="pregunta160" value="0"><label class="puntito" for="p160-d">d) petirrojo</label>
+    <input type="radio" id="p160-e" name="pregunta160" value="0"><label class="puntito" for="p160-e">e) golondrina</label>
+  </div>
+</div>
+
+<!-- 161 -->
+<div class="pregunta">
+  <label>Pregunta 17.-</label>
+  <div class="escala">
+    <input type="radio" id="p161-a" name="pregunta161" value="0"><label class="puntito" for="p161-a">a) dar</label>
+    <input type="radio" id="p161-b" name="pregunta161" value="0"><label class="puntito" for="p161-b">b) prestar</label>
+    <input type="radio" id="p161-c" name="pregunta161" value="0"><label class="puntito" for="p161-c">c) perder</label>
+    <input type="radio" id="p161-d" name="pregunta161" value="1"><label class="puntito" for="p161-d">d) ahorrar</label>
+    <input type="radio" id="p161-e" name="pregunta161" value="0"><label class="puntito" for="p161-e">e) derrochar</label>
+  </div>
+</div>
+
+<!-- 162 -->
+<div class="pregunta">
+  <label>Pregunta 18.-</label>
+  <div class="escala">
+    <input type="radio" id="p162-a" name="pregunta162" value="0"><label class="puntito" for="p162-a">a) Australia</label>
+    <input type="radio" id="p162-b" name="pregunta162" value="0"><label class="puntito" for="p162-b">b) Cuba</label>
+    <input type="radio" id="p162-c" name="pregunta162" value="0"><label class="puntito" for="p162-c">c) Córcega</label>
+    <input type="radio" id="p162-d" name="pregunta162" value="0"><label class="puntito" for="p162-d">d) Irlanda</label>
+    <input type="radio" id="p162-e" name="pregunta162" value="1"><label class="puntito" for="p162-e">e) España</label>
+  </div>
+
+</div>
+	<center><button onclick="iniciarSecciones(9)"><strong>SIGUIENTE</strong></button></center>
+</div>
+
+<div id="seccion10" class="seccion">
+
+<h1>SERIE 10</h1>
+<h3>Instrucciones: Encuentre la lógica que sigue cada una de las series que se presentan a continuación, y escriba en las líneas correspondientes los números que faltan.</h3>
+ <div class="bloque">
+</div>
+<div class="pregunta">
+<label>Pregunta 163.-</label>
+<p>a) 8 7 6 5 4 3 
+<input type="number" step="any" class="respuesta-abierta" data-pregunta="164" data-correcta="2">
+<input type="number" step="any" class="respuesta-abierta" data-pregunta="164" data-correcta="1">
+</p>
+</div>
+
+<div class="pregunta">
+<label>Pregunta 164.-</label>
+<p>b) 3 8 13 18 23 28 
+<input type="number" step="any" class="respuesta-abierta" data-pregunta="165" data-correcta="33">
+<input type="number" step="any" class="respuesta-abierta" data-pregunta="165" data-correcta="38">
+</p>
+</div>
+
+<div class="pregunta">
+<label>Pregunta 165.-</label>
+<p>c) 1 2 4 8 16 32 
+<input type="number" step="any" class="respuesta-abierta" data-pregunta="166" data-correcta="64">
+<input type="number" step="any" class="respuesta-abierta" data-pregunta="166" data-correcta="128">
+</p>
+</div>
+
+<div class="pregunta">
+<label>Pregunta 166.-</label>
+<p>d) 8 8 6 6 4 4 
+<input type="number" step="any" class="respuesta-abierta" data-pregunta="167" data-correcta="2">
+<input type="number" step="any" class="respuesta-abierta" data-pregunta="167" data-correcta="2">
+</p>
+</div>
+
+<div class="pregunta">
+<label>Pregunta 167.-</label>
+<p>e) 11.75 12 12.25 12.50 12.75 
+<input type="number" step="any" class="respuesta-abierta" data-pregunta="168" data-correcta="13">
+<input type="number" step="any" class="respuesta-abierta" data-pregunta="168" data-correcta="13.25">
+</p>
+</div>
+
+<div class="pregunta">
+<label>Pregunta 168.-</label>
+<p>f) 8 9 12 13 16 17 
+<input type="number" step="any" class="respuesta-abierta" data-pregunta="169" data-correcta="20">
+<input type="number" step="any" class="respuesta-abierta" data-pregunta="169" data-correcta="21">
+</p>
+</div>
+
+<div class="pregunta">
+<label>Pregunta 169.-</label>
+<p>g) 16 8 4 2 1 0.5 
+<input type="number" step="any" class="respuesta-abierta" data-pregunta="170" data-correcta="0.25">
+<input type="number" step="any" class="respuesta-abierta" data-pregunta="170" data-correcta="0.125">
+</p>
+</div>
+
+<div class="pregunta">
+<label>Pregunta 170.-</label>
+<p>h) 31.3 40.3 49.3 58.3 67.3 76.3 
+<input type="number" step="any" class="respuesta-abierta" data-pregunta="171" data-correcta="85.3">
+<input type="number" step="any" class="respuesta-abierta" data-pregunta="171" data-correcta="94.3">
+</p>
+</div>
+
+<div class="pregunta">
+<label>Pregunta 171.-</label>
+<p>i) 3 5 4 6 5 7 
+<input type="number" step="any" class="respuesta-abierta" data-pregunta="172" data-correcta="6">
+<input type="number" step="any" class="respuesta-abierta" data-pregunta="172" data-correcta="8">
+</p>
+</div>
+
+<div class="pregunta">
+<label>Pregunta 172.-</label>
+<p>j) 7 11 15 16 20 24 
+<input type="number" step="any" class="respuesta-abierta" data-pregunta="173" data-correcta="25">
+<input type="number" step="any" class="respuesta-abierta" data-pregunta="173" data-correcta="29">
+</p>
+</div>
+
+<div class="pregunta">
+<label>Pregunta 173.-</label>
+<p>k) 1.25 0.5 1 5 
+<input type="number" step="any" class="respuesta-abierta" data-pregunta="174" data-correcta="25">
+<input type="number" step="any" class="respuesta-abierta" data-pregunta="174" data-correcta="125">
+</p>
+</div>
+<center>
+  <button onclick="mostrarSeccion('Intermedio')"><strong>FINALIZAR TEST</strong></button>
+</center>
+</div>
+<div id="Intermedio" class="seccion">
+
+  <h2>ESPERA INSTRUCCIONES DEL EXAMINADOR</h2>
+
+
+	<center><button onclick=" mostrarResultados(1, 1, 16); mostrarResultados(2, 17, 27); mostrarResultados(3, 28, 57); 
+	mostrarResultados(4, 58, 75); mostrarResultados(5, 76, 87); mostrarResultados(6, 88, 107); mostrarResultados(7, 108, 127); 
+	mostrarResultados(8, 128, 144); mostrarResultados(9, 145, 163); mostrarResultados(10, 164, 174);  
+	mostrarResumen();mostrarSeccion('resultadosporrespuesta');
+  rellenarTablaNiveles(calculadosGlobales, convertirValor(document.getElementById('resultadoFinal').textContent)); 
+rellenarTablaAspectos(calculadosGlobales);
+"><strong>Ver resultados por respuesta</strong></button></center>
+
+	<center><button onclick="mostrarResumen();mostrarSeccion('resultado');
+  rellenarTablaNiveles(calculadosGlobales, convertirValor(document.getElementById('resultadoFinal').textContent)); 
+rellenarTablaAspectos(calculadosGlobales);
+"><strong>Ver resumen de resultados</strong></button></center>
+</div>
+<!--Resultados-->
+
+<div id="resultadosporrespuesta" class="seccion">
+
+ <table border="1" id="tablaResultados">
+  <thead>
+    <tr>
+      <th>Pregunta</th>
+      <th>Valor</th>
+    </tr>
+  </thead>
+  <tbody id="cuerpoTabla1"></tbody>
+  <tfoot>
+    <tr>
+      <th>Total</th>
+      <th id="totalResultado1">0</th>
+    </tr>
+  </tfoot>
+</table>
+
+ <table border="1" id="tablaResultados">
+  <thead>
+    <tr>
+      <th>Pregunta</th>
+      <th>Valor</th>
+    </tr>
+  </thead>
+  <tbody id="cuerpoTabla2"></tbody>
+  <tfoot>
+    <tr>
+      <th>Total</th>
+      <th id="totalResultado2">0</th>
+    </tr>
+  </tfoot>
+</table>
+
+ <table border="1" id="tablaResultados">
+  <thead>
+    <tr>
+      <th>Pregunta</th>
+      <th>Valor</th>
+    </tr>
+  </thead>
+  <tbody id="cuerpoTabla3"></tbody>
+  <tfoot>
+    <tr>
+      <th>Total</th>
+      <th id="totalResultado3">0</th>
+    </tr>
+  </tfoot>
+</table>
+
+ <table border="1" id="tablaResultados">
+  <thead>
+    <tr>
+      <th>Pregunta</th>
+      <th>Valor</th>
+    </tr>
+  </thead>
+  <tbody id="cuerpoTabla4"></tbody>
+  <tfoot>
+    <tr>
+      <th>Total</th>
+      <th id="totalResultado4">0</th>
+    </tr>
+  </tfoot>
+</table>
+
+ <table border="1" id="tablaResultados">
+  <thead>
+    <tr>
+      <th>Pregunta</th>
+      <th>Valor</th>
+    </tr>
+  </thead>
+  <tbody id="cuerpoTabla5"></tbody>
+  <tfoot>
+    <tr>
+      <th>Total</th>
+      <th id="totalResultado5">0</th>
+    </tr>
+  </tfoot>
+</table>
+
+ <table border="1" id="tablaResultados">
+  <thead>
+    <tr>
+      <th>Pregunta</th>
+      <th>Valor</th>
+    </tr>
+  </thead>
+  <tbody id="cuerpoTabla6"></tbody>
+  <tfoot>
+    <tr>
+      <th>Total</th>
+      <th id="totalResultado6">0</th>
+    </tr>
+  </tfoot>
+</table>
+
+ <table border="1" id="tablaResultados">
+  <thead>
+    <tr>
+      <th>Pregunta</th>
+      <th>Valor</th>
+    </tr>
+  </thead>
+  <tbody id="cuerpoTabla7"></tbody>
+  <tfoot>
+    <tr>
+      <th>Total</th>
+      <th id="totalResultado7">0</th>
+    </tr>
+  </tfoot>
+</table>
+
+ <table border="1" id="tablaResultados">
+  <thead>
+    <tr>
+      <th>Pregunta</th>
+      <th>Valor</th>
+    </tr>
+  </thead>
+  <tbody id="cuerpoTabla8"></tbody>
+  <tfoot>
+    <tr>
+      <th>Total</th>
+      <th id="totalResultado8">0</th>
+    </tr>
+  </tfoot>
+</table>
+
+ <table border="1" id="tablaResultados">
+  <thead>
+    <tr>
+      <th>Pregunta</th>
+      <th>Valor</th>
+    </tr>
+  </thead>
+  <tbody id="cuerpoTabla9"></tbody>
+  <tfoot>
+    <tr>
+      <th>Total</th>
+      <th id="totalResultado9">0</th>
+    </tr>
+  </tfoot>
+</table>
+
+ <table border="1" id="tablaResultados">
+  <thead>
+    <tr>
+      <th>Pregunta</th>
+      <th>Valor</th>
+    </tr>
+  </thead>
+  <tbody id="cuerpoTabla10"></tbody>
+  <tfoot>
+    <tr>
+      <th>Total</th>
+      <th id="totalResultado10">0</th>
+    </tr>
+  </tfoot>
+</table>
+<center>
+
+	<center><button onclick="mostrarResumen();mostrarSeccion('resultado');
+  rellenarTablaNiveles(calculadosGlobales, convertirValor(document.getElementById('resultadoFinal').textContent)); 
+rellenarTablaAspectos(calculadosGlobales); procesarDatos();">
+<strong>Ver resumen de resultados</strong></button>
+</center>
+
+</div>
+<div id="resultado" class="seccion">
+  <center>
+<h1>Resumen de resultados</h1> <table border="1" id="tablaResultados"><thead> <tr> 
+</center>
+
+  <th>Sección</th> 
+<th>Resultado</th> </tr> </thead> <tbody id="cuerpoResumen"></tbody> <tfoot>
+<tr> <td><strong>Resultados</strong></td> <td id="resultadoFinal"><strong>0</strong></td> </tr> 
+<tr> <td><strong>Inteligencia</strong></td> <td id="clasificacionFinal"><strong>-</strong></td> </tr> 
+<tr> <td><strong>Coeficiente Intelectual</strong></td> <td id="valorConvertido"><strong>-</strong></td> </tr> 
+<tr> <td><strong>Nombre</strong></td> <td id="nombreFinal"><strong>-</strong></td> </tr> 
+<tr> <td><strong>Fecha</strong></td> <td id="fechaFinal"><strong>-</strong></td> </tr> 
+<tr> <td><strong>Tipo de Aspirante</strong></td> <td id="AspiranteFinal"><strong>-</strong></td> </tr> 
+<tr> <td><strong>Puesto/Carrera</strong></td> <td id="PuestoFinal"><strong>-</strong></td> </tr> 
+<tr> <td><strong>Capacidad de aprendizaje</strong></td> <td id="capacidadFinal"><strong>-</strong></td> </tr> 
+<tr> <td><strong>Codigo de aspirante</strong></td> <td id="codigoFinal"><strong>-</strong></td> </tr> 
+</tfoot>
+</table>
+
+<table border="1" id="tablaResultadosFinal"> 
+<thead> <tr> 
+  <th>Serie -></th> 
+  <th>I</th> 
+  <th>II</th> 
+  <th>III</th> 
+  <th>IV</th> 
+  <th>V</th> 
+  <th>VI</th> 
+  <th>VII</th> 
+  <th>VIII</th> 
+  <th>IX</th> 
+  <th>X</th> 
+  <th>General</th> 
+</tr>
+<thead>
+   <tr> 
+  <th>Nivel ↓</th> 
+  <th>Información</th> 
+  <th>Comprensión</th> 
+  <th>Significado de Palabras</th> 
+  <th>Selección Lógica</th> 
+  <th>Aritmética</th> 
+  <th>Juicio Práctico</th> 
+  <th>Analogías</th> 
+  <th>Ordenar Frases</th> 
+  <th>Clasficación</th> 
+  <th>Seriación</th> 
+  <th>C I</th> 
+</tr>
+</thead> 
+</thead> <tbody id="cuerpoNiveles"></tbody> </table>
+
+<table border="1" id="tablaResultadosFinal">
+  <thead>
+    <tr>
+      <th>Serie</th>
+      <th>Aspectos evaluados</th>
+      <th>MA</th>
+      <th>A</th>
+      <th>PA</th>
+      <th>P</th>
+      <th>PB</th>
+      <th>B</th>
+      <th>MB</th>
+    </tr>
+  </thead>
+  <tbody id="cuerpoAspectos"></tbody>
+</table>
+
+	<center><button onclick=" mostrarResultados(1, 1, 16); mostrarResultados(2, 17, 27); mostrarResultados(3, 28, 57); 
+	mostrarResultados(4, 58, 75); mostrarResultados(5, 76, 87); mostrarResultados(6, 88, 107); mostrarResultados(7, 108, 127); 
+	mostrarResultados(8, 128, 144); mostrarResultados(9, 145, 163); mostrarResultados(10, 164, 174);  
+	mostrarResumen();mostrarSeccion('resultadosporrespuesta');
+"><strong>Ver resultados por respuesta</strong></button></center>
+
+<!-- Botón para imprimir PDF --> 
+<div style="margin-top:20px;"> 
+<center><button onclick="imprimirPDF()"><strong>Imprimir PDF</strong></button></center> 
+</div> 
+</div>
+
+<!--Resultados-->
+
+
+
+<script>
+   function mostrarSeccion(id) {
+      // Oculta todas las secciones
+      var secciones = document.querySelectorAll('.seccion');
+      secciones.forEach(function(seccion) {
+        seccion.classList.remove('activa');
+      });
+
+      // Muestra la sección seleccionada
+      var seccionActiva = document.getElementById(id);
+      seccionActiva.classList.add('activa');
+      // Mueve la pantalla hasta arriba
+      setTimeout(()=>{
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth' // animación suave
+    });
+  },50);/*50MS*/
+
+    }
+
+function mostrarResultados(numTabla, preguntaInicio, preguntaFin) {
+const nombre = document.getElementById("nombreAlumno").value;
+const fecha = document.getElementById("fechaAplicacion").value;
+  let sumaTotal = 0;
+
+  const cuerpoTabla = document.getElementById("cuerpoTabla" + numTabla);
+  const totalResultado = document.getElementById("totalResultado" + numTabla);
+
+  cuerpoTabla.innerHTML = "";
+
+  for (let i = preguntaInicio; i <= preguntaFin; i++) {
+
+    let valorPregunta = 0;
+
+    // =========================
+    // 1️⃣ RADIO / CHECKBOX
+    // =========================
+    const opciones = document.getElementsByName("pregunta" + i);
+
+    if (opciones.length > 0) {
+
+      for (let opcion of opciones) {
+
+        // RADIO
+        if (opcion.type === "radio" && opcion.checked) {
+          valorPregunta = parseFloat(opcion.value);
+          break;
+        }
+
+        // CHECKBOX
+        if (opcion.type === "checkbox" && opcion.checked) {
+          if (opcion.dataset.correcta === "1") {
+            valorPregunta += 0.5;
+          } else {
+            valorPregunta -= 0.5;
+          }
+        }
+
+        // INPUT NUMBER (ABIERTA DE 1 RESPUESTA)
+        if (opcion.type === "number") {
+
+          const respuestaUsuario = parseFloat(opcion.value);
+          const respuestaCorrecta = parseFloat(opcion.dataset.correcta);
+
+          if (!isNaN(respuestaUsuario) && respuestaUsuario === respuestaCorrecta) {
+            valorPregunta = 1; // 🔥 vale 1 punto completo
+          }
+
+        }
+
+      }
+
+    } else {
+
+      // =========================
+      // 2️⃣ ABIERTAS CON 2 RESPUESTAS (0.5 c/u)
+      // =========================
+
+      const inputsAbiertos = document.querySelectorAll(
+        ".respuesta-abierta[data-pregunta='" + i + "']"
+      );
+
+      inputsAbiertos.forEach(input => {
+
+        const respuestaUsuario = parseFloat(input.value);
+        const respuestaCorrecta = parseFloat(input.dataset.correcta);
+
+        if (!isNaN(respuestaUsuario) && respuestaUsuario === respuestaCorrecta) {
+          valorPregunta += 0.5;
+        }
+
+      });
+
+    }
+
+    sumaTotal += valorPregunta;
+
+    const fila = document.createElement("tr");
+
+    if (valorPregunta > 0) {
+      fila.classList.add("correcta");
+    }
+
+    fila.innerHTML = `
+      <td>Pregunta ${i}</td>
+      <td>${valorPregunta}</td>
+    `;
+
+    cuerpoTabla.appendChild(fila);
+  }
+
+  totalResultado.textContent = sumaTotal;
+}
+
+
+
+function mostrarResumen() {
+const nombre = document.getElementById("nombreAlumno").value;
+const fecha = document.getElementById("fechaAplicacion").value;
+const TipoDeAspirante=document.getElementById("tipoAspirante").value;
+const Puesto=document.getElementById("nombrePuesto").value;
+
+document.getElementById("nombreFinal").textContent = nombre || "-";
+document.getElementById("fechaFinal").textContent = fecha || "-";
+document.getElementById("AspiranteFinal").textContent = TipoDeAspirante || "-";
+document.getElementById("PuestoFinal").textContent = Puesto || "-";
+
+// Generar iniciales del nombre
+let iniciales = "-";
+if (nombre) {
+  iniciales = nombre
+    .split(" ")
+    .map(p => p.charAt(0).toUpperCase())
+    .join("");
+}
+
+// Convertir tipo de aspirante
+let tipoFinal = "-";
+if (TipoDeAspirante === "ALUMNO") tipoFinal = "Alu";
+else if (TipoDeAspirante === "LABORAL") tipoFinal = "Labo";
+
+// Construir código único
+let codigoFinal = `${iniciales}-${fecha}-${tipoFinal}-${Puesto}`;
+
+// Mostrarlo en la tabla
+document.getElementById("codigoFinal").textContent = codigoFinal || "-";
+
+  const cuerpoResumen = document.getElementById("cuerpoResumen");
+  cuerpoResumen.innerHTML = "";
+
+  // Aquí tomamos los resultados de cada sección ya calculados
+  // Supongo que cada sección tiene su total en un span con id "totalResultadoX"
+  let resultados = [];
+
+  for (let i = 1; i <= 10; i++) {
+    let valor = parseFloat(document.getElementById("totalResultado" + i).textContent) || 0;
+    resultados.push(valor);
+  }
+
+  // Aplicamos las fórmulas
+  let calculados = [
+    resultados[0],              // Sección 1: a
+    resultados[1] * 2,          // Sección 2: a*2
+    2 * resultados[2] - 30,              // Sección 3: a-e (ya calculado en mostrarResultados)
+    resultados[3],              // Sección 4: c=a
+    resultados[4] * 2,          // Sección 5: c=a*2
+    2 * resultados[5] - 20,              // Sección 6: c=a-e
+    resultados[6],              // Sección 7: c=a
+    2 * resultados[7] - 17,              // Sección 8: c=a-e
+    resultados[8],              // Sección 9: c=a
+    resultados[9] * 2           // Sección 10: c=a*2
+  ];
+
+  // Construimos la tabla
+  for (let i = 0; i < calculados.length; i++) {
+    const fila = document.createElement("tr");
+    fila.innerHTML = ` <td>Serie ${i+1}</td> <td>${calculados[i]}</td> `;
+    cuerpoResumen.appendChild(fila);
+  }
+  // Calculamos la suma total
+  let sumaFinal = calculados.reduce((acc, val) => acc + val, 0);
+
+  // Mostramos la suma en la fila de "Resultados"
+  resultadoFinal.textContent = sumaFinal;
+
+ // Determinamos la clasificación según el rango
+  let clasificacion = "";
+  if (sumaFinal <= 67) clasificacion = "Muy deficiente";
+  else if (sumaFinal <= 75) clasificacion = "Deficiente";
+  else if (sumaFinal <= 83) clasificacion = "Deficiente+";
+  else if (sumaFinal <= 91) clasificacion = "Inferior al término medio";
+  else if (sumaFinal <= 100) clasificacion = "Inferior al término medio+";
+  else if (sumaFinal <= 108) clasificacion = "Normal--";
+  else if (sumaFinal <= 117) clasificacion = "Normal-";
+  else if (sumaFinal <= 127) clasificacion = "Normal";
+  else if (sumaFinal <= 139) clasificacion = "Normal+";
+  else if (sumaFinal <= 151) clasificacion = "Normal++";
+  else if (sumaFinal <= 161) clasificacion = "Superior al término medio";
+  else if (sumaFinal <= 169) clasificacion = "Superior al término medio+";
+  else if (sumaFinal <= 176) clasificacion = "Superior";
+  else if (sumaFinal <= 184) clasificacion = "Superior+";
+  else clasificacion = "Superior++";
+
+  clasificacionFinal.textContent = clasificacion;
+
+  valorConvertido.textContent = convertirValor(sumaFinal);
+rellenarTablaNiveles(calculados, convertirValor(sumaFinal));
+rellenarTablaAspectos(calculados);
+let capacidad = ""; if (sumaFinal < 95) capacidad = "Excesivamente deficiente"; else if (sumaFinal < 102) capacidad = "Deficiente"; else if (sumaFinal < 123) capacidad = "Media inferior"; else if (sumaFinal < 137) capacidad = "Media"; else if (sumaFinal < 151) capacidad = "Media superior"; else if (sumaFinal < 172) capacidad = "Superior"; else if (sumaFinal > 171) capacidad = "Excepcional"; document.getElementById("capacidadFinal").textContent = capacidad;
+}
+
+function convertirValor(valor) {
+// Si el valor es menor a 2, siempre devuelve 46
+  if (valor < 2) {
+    return 46;
+  }else{
+  const mapa = {
+    2:46,3:47,4:47,5:48,6:48,7:49,8:49,9:50,10:51,11:51,12:52,13:52,14:53,
+    15:53,16:54,17:54,18:55,19:55,20:56,21:56,22:57,23:57,24:58,25:58,26:59,
+    27:59,28:60,29:60,30:61,31:61,32:62,33:63,34:63,35:64,36:64,37:65,38:65,
+    39:66,40:66,41:67,42:67,43:68,44:68,45:69,46:69,47:70,48:70,49:70,50:71,
+    51:71,52:72,53:72,54:73,55:73,56:74,57:75,58:75,59:76,60:76,61:76,62:77,
+    63:77,64:78,65:78,66:79,67:79,68:80,69:80,70:80,71:81,72:81,73:82,74:82,
+    75:82,76:83,77:83,78:83,79:84,80:84,81:84,82:85,83:85,84:86,85:86,86:86,
+    87:87,88:87,89:88,90:88,91:88,92:89,93:89,94:89,95:90,96:90,97:90,98:91,
+    99:91,100:91,101:92,102:92,103:92,104:92,105:93,106:94,107:94,108:94,
+    109:95,110:95,111:95,112:96,113:96,114:96,115:96,116:97,117:97,118:98,
+    119:98,120:98,121:98,122:99,123:99,124:100,125:100,126:100,127:100,
+    128:101,129:101,130:101,131:101,132:102,133:102,134:102,135:102,136:103,
+    137:103,138:103,139:103,140:104,141:104,142:104,143:104,144:105,145:105,
+    146:105,147:105,148:106,149:106,150:106,151:106,152:107,153:107,154:107,
+    155:108,156:108,157:108,158:108,159:109,160:109,161:109,162:110,163:110,
+    164:110,165:111,166:111,167:111,168:112,169:112,170:113,171:113,172:114,
+    173:114,174:114,175:115,176:115,177:116,178:116,179:116,180:117,181:117,
+    182:117,183:118,184:118,185:119,186:119,187:119,188:120,189:120,190:121,
+    191:121,192:122,193:122,194:122,195:123,196:123,197:124,198:125,199:125,
+    200:125,201:126,202:126,203:126,204:127
+  };
+  return mapa[valor] || "-";
+}
+}
+
+function rellenarTablaNiveles(calculados, sumaFinalConvertida) {
+  const cuerpo = document.getElementById("cuerpoNiveles");
+  cuerpo.innerHTML = "";
+
+  // Definimos los niveles con sus condiciones (traducción de Excel a JS)
+  const niveles = [
+    { nombre: "Muy alto", condiciones: [
+      v => v[0] >=16, // I
+      v => v[1] >=22,              // II
+      v => v[2] >=29,              // III
+      v => v[3] >=16, // IV
+      v => v[4] >=23,              // V
+      v => v[5] >=20,              // VI
+      v => v[6] >=20,              // VII
+      v => v[7] >=15, // VIII
+      v => v[8] >=18,              // IX
+      v => v[9] >=22,              // X
+      v => sumaFinalConvertida >=123 // General
+    ]},
+    { nombre: "Alto", condiciones: [
+      v => v[0] >=15 && v[0] < 16,
+      v => v[1] >=19 && v[1] < 22,
+      v => v[2] >=28 && v[2] < 29,
+      v => v[3] >=15 && v[3] < 16,
+      v => v[4] >=19 && v[4] < 23,
+      v => v[5] >=18 && v[5] < 20,
+      v => v[6] >=18 && v[6] < 20,
+      v => v[7] >=14 && v[7] < 15,
+      v => v[8] >=17 && v[8] < 18,
+      v => v[9] >=20 && v[9] < 22,
+      v => sumaFinalConvertida >=120 && sumaFinalConvertida < 123
+    ]},
+    { nombre: "Prom alto", condiciones: [
+      v => v[0] >=14 && v[0] < 15,
+      v => v[1] >=17 && v[1] < 19,
+      v => v[2] >=26 && v[2] < 28,
+      v => v[3] >=13 && v[3] < 15,
+      v => v[4] >=15 && v[4] < 19,
+      v => v[5] >=16 && v[5] < 18,
+      v => v[6] >=16 && v[6] < 18,
+      v => v[7] >=12 && v[7] < 14,
+      v => v[8] >=16 && v[8] < 17,
+      v => v[9] >=17 && v[9] < 20,
+      v => sumaFinalConvertida >=112 && sumaFinalConvertida < 120
+    ]},
+    { nombre: "Prom", condiciones: [
+      v => v[0] >=10 && v[0] < 14,
+      v => v[1] >=13 && v[1] < 17,
+      v => v[2] >=19 && v[2] < 26,
+      v => v[3] >=8 && v[3] < 13,
+      v => v[4] >=11 && v[4] < 15,
+      v => v[5] >=13 && v[5] < 16,
+      v => v[6] >=13 && v[6] < 16,
+      v => v[7] >=8 && v[7] < 12,
+      v => v[8] >=13 && v[8] < 16,
+      v => v[9] >=13 && v[9] < 17,
+      v => sumaFinalConvertida >=97 && sumaFinalConvertida < 112
+    ]},
+    { nombre: "Prom bajo", condiciones: [
+      v => v[0] >=8 && v[0] < 10,
+      v => v[1] >=11 && v[1] < 13,
+      v => v[2] >=12 && v[2] < 19,
+      v => v[3] >=6 && v[3] < 8,
+      v => v[4] >=7 && v[4] < 11,
+      v => v[5] >=10 && v[5] < 13,
+      v => v[6] >=10 && v[6] < 13,
+      v => v[7] >=5 && v[7] < 8,
+      v => v[8] >=9 && v[8] < 13,
+      v => v[9] >=9 && v[9] < 13,
+      v => sumaFinalConvertida >=90 && sumaFinalConvertida < 97
+    ]},
+    { nombre: "Bajo", condiciones: [
+      v => v[0] >=6 && v[0] < 8,
+      v => v[1] >=9 && v[1] < 11,
+      v => v[2] >=5 && v[2] < 12,
+      v => v[3] >=4 && v[3] < 6,
+      v => v[4] >=4 && v[4] < 7,
+      v => v[5] >=7 && v[5] < 10,
+      v => v[6] >=7 && v[6] < 10,
+      v => v[7] >=2 && v[7] < 5,
+      v => v[8] >=7 && v[8] < 9,
+      v => v[9] >=5 && v[9] < 9,
+      v => sumaFinalConvertida >=81 && sumaFinalConvertida < 90
+    ]},
+    { nombre: "Muy bajo", condiciones: [
+      v => v[0] < 6,
+      v => v[1] < 9,
+      v => v[2] < 5,
+      v => v[3] < 4,
+      v => v[4] < 3,
+      v => v[5] < 7,
+      v => v[6] < 7,
+      v => v[7] < 2,
+      v => v[8] < 7,
+      v => v[9] < 5,
+      v => sumaFinalConvertida < 81
+    ]}
+  ];
+
+  // Construimos la tabla
+  niveles.forEach(nivel => {
+    const fila = document.createElement("tr");
+    let celdas = `<td>${nivel.nombre}</td>`;
+    nivel.condiciones.forEach(cond => {
+      celdas += `<td>${cond(calculados) ? "●" : ""}</td>`;
+    });
+    fila.innerHTML = celdas;
+    cuerpo.appendChild(fila);
+  });
+}
+
+function rellenarTablaAspectos(calculados) {
+  const cuerpo = document.getElementById("cuerpoAspectos");
+  cuerpo.innerHTML = "";
+
+  // Series con su descripción
+  const series = [
+    { serie: "I", descripcion: "Cultura general y manejo de información adquirida" },
+    { serie: "II", descripcion: "Capacidad de análisis y de síntesis (comprensión)" },
+    { serie: "III", descripcion: "Vocabulario (interés por el medio que le rodea)" },
+    { serie: "IV", descripcion: "Lógica, capacidad de análisis y sentido común" },
+    { serie: "V", descripcion: "Razonamiento abstracto y habilidad numérica" },
+    { serie: "VI", descripcion: "Capacidad de análisis y de síntesis (juicio práctico)" },
+    { serie: "VII", descripcion: "Pensamiento abstracto" },
+    { serie: "VIII", descripcion: "Capacidad de planeación y anticipación" },
+    { serie: "IX", descripcion: "Atención y concentración" },
+    { serie: "X", descripcion: "Capacidad de planeación y anticipación / análisis" }
+  ];
+
+  // Niveles (mapeo directo con tu primera tabla)
+ const niveles = [
+    { nombre: "MA", condiciones: [
+      v => v[0] >=16, // I
+      v => v[1] >=22,              // II
+      v => v[2] >=29,              // III
+      v => v[3] >=16, // IV
+      v => v[4] >=23,              // V
+      v => v[5] >=20,              // VI
+      v => v[6] >=20,              // VII
+      v => v[7] >=15, // VIII
+      v => v[8] >=18,              // IX
+      v => v[9] >=22,              // X
+    ]},
+    { nombre: "A", condiciones: [
+      v => v[0] >=15 && v[0] < 16,
+      v => v[1] >=19 && v[1] < 22,
+      v => v[2] >=28 && v[2] < 29,
+      v => v[3] >=15 && v[3] < 16,
+      v => v[4] >=19 && v[4] < 23,
+      v => v[5] >=18 && v[5] < 20,
+      v => v[6] >=18 && v[6] < 20,
+      v => v[7] >=14 && v[7] < 15,
+      v => v[8] >=17 && v[8] < 18,
+      v => v[9] >=20 && v[9] < 22,
+    ]},
+    { nombre: "P", condiciones: [
+      v => v[0] >=14 && v[0] < 15,
+      v => v[1] >=17 && v[1] < 19,
+      v => v[2] >=26 && v[2] < 28,
+      v => v[3] >=13 && v[3] < 15,
+      v => v[4] >=15 && v[4] < 19,
+      v => v[5] >=16 && v[5] < 18,
+      v => v[6] >=16 && v[6] < 18,
+      v => v[7] >=12 && v[7] < 14,
+      v => v[8] >=16 && v[8] < 17,
+      v => v[9] >=17 && v[9] < 20,
+    ]},
+    { nombre: "P", condiciones: [
+      v => v[0] >=10 && v[0] < 14,
+      v => v[1] >=13 && v[1] < 17,
+      v => v[2] >=19 && v[2] < 26,
+      v => v[3] >=8 && v[3] < 13,
+      v => v[4] >=11 && v[4] < 15,
+      v => v[5] >=13 && v[5] < 16,
+      v => v[6] >=13 && v[6] < 16,
+      v => v[7] >=8 && v[7] < 12,
+      v => v[8] >=13 && v[8] < 16,
+      v => v[9] >=13 && v[9] < 17,
+    ]},
+    { nombre: "PB", condiciones: [
+      v => v[0] >=8 && v[0] < 10,
+      v => v[1] >=11 && v[1] < 13,
+      v => v[2] >=12 && v[2] < 19,
+      v => v[3] >=6 && v[3] < 8,
+      v => v[4] >=7 && v[4] < 11,
+      v => v[5] >=10 && v[5] < 13,
+      v => v[6] >=10 && v[6] < 13,
+      v => v[7] >=5 && v[7] < 8,
+      v => v[8] >=9 && v[8] < 13,
+      v => v[9] >=9 && v[9] < 13,
+    ]},
+    { nombre: "B", condiciones: [
+      v => v[0] >=6 && v[0] < 8,
+      v => v[1] >=9 && v[1] < 11,
+      v => v[2] >=5 && v[2] < 12,
+      v => v[3] >=4 && v[3] < 6,
+      v => v[4] >=4 && v[4] < 7,
+      v => v[5] >=7 && v[5] < 10,
+      v => v[6] >=7 && v[6] < 10,
+      v => v[7] >=2 && v[7] < 5,
+      v => v[8] >=7 && v[8] < 9,
+      v => v[9] >=5 && v[9] < 9,
+    ]},
+    { nombre: "MB", condiciones: [
+      v => v[0] < 6,
+      v => v[1] < 9,
+      v => v[2] < 5,
+      v => v[3] < 4,
+      v => v[4] < 3,
+      v => v[5] < 7,
+      v => v[6] < 7,
+      v => v[7] < 2,
+      v => v[8] < 7,
+      v => v[9] < 5,
+    ]}
+  ];
+
+  // Construimos filas por serie
+  series.forEach((item, index) => {
+    const fila = document.createElement("tr");
+    let celdas = `<td>${item.serie}</td><td>${item.descripcion}</td>`;
+
+    // Para cada nivel, verificamos si la condición de esa serie se cumple
+    niveles.forEach(nivel => {
+      const cond = nivel.condiciones[index]; 
+      celdas += `<td>${cond(calculados) ? "●" : ""}</td>`;
+    });
+
+    fila.innerHTML = celdas;
+    cuerpo.appendChild(fila);
+  });
+}
+
+
+function procesarDatos() {
+  const nombre = document.getElementById("nombreAlumno").value.trim();
+  const fecha = document.getElementById("fechaAplicacion").value;
+  const tipo = document.getElementById("tipoAspirante").value;
+  const puesto = document.getElementById("nombrePuesto").value.trim();
+
+  // Generar iniciales del nombre
+  let iniciales = "-";
+  if (nombre) {
+    iniciales = nombre
+      .split(" ")                // separar por espacios
+      .map(p => p.charAt(0).toUpperCase()) // tomar primera letra
+      .join("");                 // unir
+  }
+
+  // Convertir tipo de aspirante
+  let tipoFinal = "-";
+  if (tipo === "ALUMNO") tipoFinal = "Alu";
+  else if (tipo === "LABORAL") tipoFinal = "Labo";
+
+  // Mostrar resultados
+  document.getElementById("inicialesFinal").textContent = iniciales;
+  document.getElementById("fechaFinal").textContent = fecha || "-";
+  document.getElementById("AspiranteFinal").textContent = tipoFinal;
+  document.getElementById("PuestoFinal").textContent = puesto || "-";
+}
+
+
+// Serie I a X (tiempos en segundos)
+const tiemposSecciones = [
+  120, // I - 2 min
+  120, // II - 2 min
+  120, // III - 2 min
+  180, // IV - 3 min
+  300, // V - 5 min
+  120, // VI - 2 min
+  120, // VII - 2 min
+  180, // VIII - 3 min
+  120, // IX - 2 min
+  240  // X - 4 min
+];
+
+
+let temporizador;
+
+function iniciarSecciones(seccionActual) {
+  
+  const idSeccion = "seccion" + (seccionActual + 1);
+  const tiempo = tiemposSecciones[seccionActual];
+
+  console.log("Iniciando " + idSeccion + " con tiempo " + tiempo + "s");
+  mostrarSeccion(idSeccion);
+
+  clearInterval(temporizador);
+  let tiempoRestante = tiempo;
+
+  temporizador = setInterval(() => {
+    tiempoRestante--;
+
+    if (tiempoRestante <= 0) {
+      clearInterval(temporizador);
+      seccionActual++;
+      if (seccionActual < tiemposSecciones.length) {
+        iniciarSecciones(seccionActual); // pasa a la siguiente sección
+      } else {
+        console.log("Todas las secciones terminadas");
+        mostrarSeccion('Intermedio'); // al final muestra el resumen
+      }
+    }
+  }, 1000);
+}
+
+
+
+
+
+function imprimirPDF() {
+  // Seleccionamos la sección de resultados
+  const contenido = document.getElementById("resultado").innerHTML;
+
+  // Obtenemos el código de aspirante ya generado
+  const codigo = document.getElementById("codigoFinal").textContent || "Resultados";
+
+  // Abrimos una nueva ventana con el contenido
+  const ventana = window.open("", "", "width=800,height=600");
+  ventana.document.write("<html><head><title>" + codigo + "</title></head><body>");
+  ventana.document.write(contenido);
+  ventana.document.write("</body></html>");
+  ventana.document.close();
+
+  // Esperamos a que cargue y lanzamos impresión
+  ventana.focus();
+  ventana.print();
+}
+
+
+</script>
+
+</body>
+</html>
